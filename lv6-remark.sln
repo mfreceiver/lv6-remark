@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.1.11312.151
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lv6.Remark", "src\Lv6.Remark\Lv6.Remark.csproj", "{445C4AF8-8E87-CB94-B4DC-82A6192C680A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lv6.Remark.App", "src\Lv6.Remark.App\Lv6.Remark.App.csproj", "{CB1EB506-3B23-42C7-9851-6E298D2DC7E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lv6.Remark.Tiff", "src\Lv6.Remark.Tiff\Lv6.Remark.Tiff.csproj", "{27669632-1FB7-4698-B6C3-0525C222B38A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lv6.Remark.Tiff.Tests", "tests\Lv6.Remark.Tiff.Tests\Lv6.Remark.Tiff.Tests.csproj", "{6C663D3B-19E2-4740-AC45-149E82DF58C5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lv6.Remark.Tests", "tests\Lv6.Remark.Tests\Lv6.Remark.Tests.csproj", "{F552B025-9643-48EC-B26A-32D5C06DD0EC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{445C4AF8-8E87-CB94-B4DC-82A6192C680A}.Debug|x64.ActiveCfg = Debug|x64
+		{445C4AF8-8E87-CB94-B4DC-82A6192C680A}.Debug|x64.Build.0 = Debug|x64
+		{445C4AF8-8E87-CB94-B4DC-82A6192C680A}.Release|x64.ActiveCfg = Release|x64
+		{445C4AF8-8E87-CB94-B4DC-82A6192C680A}.Release|x64.Build.0 = Release|x64
+		{CB1EB506-3B23-42C7-9851-6E298D2DC7E8}.Debug|x64.ActiveCfg = Debug|x64
+		{CB1EB506-3B23-42C7-9851-6E298D2DC7E8}.Debug|x64.Build.0 = Debug|x64
+		{CB1EB506-3B23-42C7-9851-6E298D2DC7E8}.Release|x64.ActiveCfg = Release|x64
+		{CB1EB506-3B23-42C7-9851-6E298D2DC7E8}.Release|x64.Build.0 = Release|x64
+		{27669632-1FB7-4698-B6C3-0525C222B38A}.Debug|x64.ActiveCfg = Debug|x64
+		{27669632-1FB7-4698-B6C3-0525C222B38A}.Debug|x64.Build.0 = Debug|x64
+		{27669632-1FB7-4698-B6C3-0525C222B38A}.Release|x64.ActiveCfg = Release|x64
+		{27669632-1FB7-4698-B6C3-0525C222B38A}.Release|x64.Build.0 = Release|x64
+		{6C663D3B-19E2-4740-AC45-149E82DF58C5}.Debug|x64.ActiveCfg = Debug|x64
+		{6C663D3B-19E2-4740-AC45-149E82DF58C5}.Debug|x64.Build.0 = Debug|x64
+		{6C663D3B-19E2-4740-AC45-149E82DF58C5}.Release|x64.ActiveCfg = Release|x64
+		{6C663D3B-19E2-4740-AC45-149E82DF58C5}.Release|x64.Build.0 = Release|x64
+		{F552B025-9643-48EC-B26A-32D5C06DD0EC}.Debug|x64.ActiveCfg = Debug|x64
+		{F552B025-9643-48EC-B26A-32D5C06DD0EC}.Debug|x64.Build.0 = Debug|x64
+		{F552B025-9643-48EC-B26A-32D5C06DD0EC}.Release|x64.ActiveCfg = Release|x64
+		{F552B025-9643-48EC-B26A-32D5C06DD0EC}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{6C663D3B-19E2-4740-AC45-149E82DF58C5} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{F552B025-9643-48EC-B26A-32D5C06DD0EC} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4A3F6C36-7B8E-4560-9F5C-123456789ABC}
+	EndGlobalSection
+EndGlobal

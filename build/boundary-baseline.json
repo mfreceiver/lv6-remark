@@ -1,0 +1,842 @@
+{
+  "schema": "lv6-remark.boundary-baseline",
+  "version": 8,
+  "source": {
+    "commit": "cd8e2ef33868",
+    "recorded_on": "2026-12-25T02:07:53Z",
+    "architecture": "ARCHITECTURE.md §1 与 §5",
+    "evaluation": "dotnet build lv6-remark.sln -c Release -p:Platform=x64 --no-incremental -p:ProvideCommandLineArgs=true -p:CustomAfterDirectoryBuildTargets=tools/Lv6.Remark.StaticAudit/Audit.targets（真实编译期 Lv6AuditAnalyzer SARIF v2.1 ＋ 构建回执）",
+    "sdk_version": "11.0.100",
+    "roslyn_version": "5.12.0.0",
+    "suppression_note": "D129: 由 v7 转为同轮 SDK 解析的告警选项与配置投影，保留架构和源码抑制登记"
+  },
+  "projects": {
+    "src/Lv6.Remark.App/Lv6.Remark.App.csproj": {
+      "name": "Lv6.Remark.App",
+      "project_references": [
+        "Lv6.Remark"
+      ],
+      "package_references": [
+        {
+          "include": "Avalonia.Desktop",
+          "version": "12.1.0",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "Avalonia.Fonts.Inter",
+          "version": "12.1.0",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "Avalonia.Themes.Fluent",
+          "version": "12.1.0",
+          "private_assets": "",
+          "aliases": ""
+        }
+      ],
+      "framework_references": [
+        "Microsoft.NETCore.App"
+      ],
+      "references": [],
+      "assembly_references": [],
+      "linked_sources": []
+    },
+    "src/Lv6.Remark.Tiff/Lv6.Remark.Tiff.csproj": {
+      "name": "Lv6.Remark.Tiff",
+      "project_references": [],
+      "package_references": [
+        {
+          "include": "BitMiracle.LibTiff.NET",
+          "version": "2.4.660",
+          "private_assets": "",
+          "aliases": ""
+        }
+      ],
+      "framework_references": [
+        "Microsoft.NETCore.App"
+      ],
+      "references": [],
+      "assembly_references": [],
+      "linked_sources": []
+    },
+    "src/Lv6.Remark/Lv6.Remark.csproj": {
+      "name": "Lv6.Remark",
+      "project_references": [
+        "Lv6.Remark.Tiff"
+      ],
+      "package_references": [
+        {
+          "include": "Avalonia",
+          "version": "12.1.0",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "Avalonia.Controls.ColorPicker",
+          "version": "12.1.0",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "Avalonia.Fonts.Inter",
+          "version": "12.1.0",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "Avalonia.Themes.Fluent",
+          "version": "12.1.0",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "CommunityToolkit.Mvvm",
+          "version": "8.4.2",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "SkiaSharp",
+          "version": "3.119.4",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "SkiaSharp.NativeAssets.Win32",
+          "version": "3.119.4",
+          "private_assets": "",
+          "aliases": ""
+        }
+      ],
+      "framework_references": [
+        "Microsoft.NETCore.App"
+      ],
+      "references": [],
+      "assembly_references": [],
+      "linked_sources": []
+    },
+    "tests/Lv6.Remark.Tests/Lv6.Remark.Tests.csproj": {
+      "name": "Lv6.Remark.Tests",
+      "project_references": [
+        "Lv6.Remark.App"
+      ],
+      "package_references": [
+        {
+          "include": "Avalonia.Headless.XUnit",
+          "version": "12.1.0",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "coverlet.collector",
+          "version": "6.0.4",
+          "private_assets": "all",
+          "aliases": ""
+        },
+        {
+          "include": "Microsoft.NET.Test.Sdk",
+          "version": "17.14.1",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "SkiaSharp.NativeAssets.Linux",
+          "version": "3.119.4",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "xunit.runner.visualstudio",
+          "version": "3.1.4",
+          "private_assets": "all",
+          "aliases": ""
+        },
+        {
+          "include": "xunit.v3",
+          "version": "3.2.2",
+          "private_assets": "",
+          "aliases": ""
+        }
+      ],
+      "framework_references": [
+        "Microsoft.NETCore.App"
+      ],
+      "references": [],
+      "assembly_references": [],
+      "linked_sources": [
+        {
+          "path": "tests/Lv6.Remark.Tiff.Tests/TiffFixture.cs",
+          "include": "../Lv6.Remark.Tiff.Tests/TiffFixture.cs"
+        }
+      ]
+    },
+    "tests/Lv6.Remark.Tiff.Tests/Lv6.Remark.Tiff.Tests.csproj": {
+      "name": "Lv6.Remark.Tiff.Tests",
+      "project_references": [
+        "Lv6.Remark.Tiff"
+      ],
+      "package_references": [
+        {
+          "include": "coverlet.collector",
+          "version": "6.0.4",
+          "private_assets": "all",
+          "aliases": ""
+        },
+        {
+          "include": "Microsoft.NET.Test.Sdk",
+          "version": "17.14.1",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "xunit.runner.visualstudio",
+          "version": "3.1.4",
+          "private_assets": "all",
+          "aliases": ""
+        },
+        {
+          "include": "xunit.v3",
+          "version": "3.2.2",
+          "private_assets": "",
+          "aliases": ""
+        }
+      ],
+      "framework_references": [
+        "Microsoft.NETCore.App"
+      ],
+      "references": [],
+      "assembly_references": [],
+      "linked_sources": []
+    }
+  },
+  "tool_projects": {
+    "tools/Lv6.Remark.StaticAudit/Lv6.Remark.StaticAudit.csproj": {
+      "name": "Lv6.Remark.StaticAudit",
+      "project_references": [],
+      "package_references": [
+        {
+          "include": "Microsoft.Build.Framework",
+          "version": "17.14.28",
+          "private_assets": "",
+          "aliases": ""
+        },
+        {
+          "include": "Microsoft.CodeAnalysis.CSharp",
+          "version": "5.12.0",
+          "private_assets": "",
+          "aliases": ""
+        }
+      ],
+      "framework_references": [],
+      "references": [],
+      "assembly_references": [],
+      "linked_sources": []
+    }
+  },
+  "reverse_dependencies": [
+    {
+      "file": "src/Lv6.Remark/Core/Abstractions/IAnnotationToolbarAdapter.cs",
+      "from": "Core",
+      "to": [
+        "Avalonia.Controls",
+        "Avalonia.Media",
+        "Lv6.Remark.Presentation.ViewModels"
+      ],
+      "targets": [
+        {
+          "target": "Avalonia.Controls",
+          "using": true,
+          "symbols": [
+            "T:Avalonia.Controls.MenuItem"
+          ]
+        },
+        {
+          "target": "Avalonia.Media",
+          "using": true,
+          "symbols": [
+            "T:Avalonia.Media.Color",
+            "T:Avalonia.Media.IBrush"
+          ]
+        },
+        {
+          "target": "Lv6.Remark.Presentation.ViewModels",
+          "using": true,
+          "symbols": [
+            "T:Lv6.Remark.Presentation.ViewModels.AnnotationToolItem"
+          ]
+        }
+      ],
+      "id": 1,
+      "reason": "接口成员含 IBrush、Color、ReadOnlyObservableCollection<MenuItem> 与 ICommand；AnnotationToolItem 来自 Presentation.ViewModels（ARCHITECTURE.md §5 #1）"
+    },
+    {
+      "file": "src/Lv6.Remark/Hosting/Diagnostics/EditorDiagnostics.cs",
+      "from": "Hosting",
+      "to": [
+        "Lv6.Remark.Presentation.Services",
+        "Lv6.Remark.Presentation.ViewModels",
+        "Lv6.Remark.Presentation.Views"
+      ],
+      "targets": [
+        {
+          "target": "Lv6.Remark.Presentation.Services",
+          "using": true,
+          "symbols": [
+            "E:Lv6.Remark.Presentation.Services.ImageSessionService.Changed",
+            "P:Lv6.Remark.Presentation.Services.EditorSession.Id",
+            "P:Lv6.Remark.Presentation.Services.EditorSession.Path",
+            "P:Lv6.Remark.Presentation.Services.EditorSession.Revision",
+            "P:Lv6.Remark.Presentation.Services.ImageSessionService.Active",
+            "T:Lv6.Remark.Presentation.Services.EditorSession",
+            "T:Lv6.Remark.Presentation.Services.ImageSessionService"
+          ]
+        },
+        {
+          "target": "Lv6.Remark.Presentation.ViewModels",
+          "using": true,
+          "symbols": [
+            "P:Lv6.Remark.Presentation.ViewModels.MainViewModel.ActiveTool",
+            "P:Lv6.Remark.Presentation.ViewModels.MainViewModel.ActiveToolName",
+            "P:Lv6.Remark.Presentation.ViewModels.MainViewModel.SelectedAnnotation",
+            "P:Lv6.Remark.Presentation.ViewModels.MainViewModel.SelectedAnnotationCount",
+            "T:Lv6.Remark.Presentation.ViewModels.MainViewModel"
+          ]
+        },
+        {
+          "target": "Lv6.Remark.Presentation.Views",
+          "using": true,
+          "symbols": [
+            "E:Lv6.Remark.Presentation.Views.EditorView.DocumentRevisionChanged",
+            "P:Lv6.Remark.Presentation.Views.EditorView.EditorCore",
+            "T:Lv6.Remark.Presentation.Views.EditorView"
+          ]
+        }
+      ],
+      "id": 3,
+      "reason": "ObserveEditorActions(EditorView, MainViewModel, ImageSessionService) 直接依赖视图与 ViewModel（ARCHITECTURE.md §5 #3）"
+    },
+    {
+      "file": "src/Lv6.Remark/Hosting/ImageEditorOptions.cs",
+      "from": "Hosting",
+      "to": [
+        "Lv6.Remark.Presentation.Services",
+        "Lv6.Remark.Presentation.Theming"
+      ],
+      "targets": [
+        {
+          "target": "Lv6.Remark.Presentation.Services",
+          "using": false,
+          "symbols": [
+            "F:Lv6.Remark.Presentation.Services.ExportFormat.Tiff",
+            "F:Lv6.Remark.Presentation.Services.ExportSettings.DefaultJpegQuality",
+            "T:Lv6.Remark.Presentation.Services.ExportFormat",
+            "T:Lv6.Remark.Presentation.Services.ExportSettings"
+          ]
+        },
+        {
+          "target": "Lv6.Remark.Presentation.Theming",
+          "using": true,
+          "symbols": [
+            "F:Lv6.Remark.Presentation.Theming.ThemeTokens.DefaultAccentHex",
+            "T:Lv6.Remark.Presentation.Theming.ThemeTokens"
+          ]
+        }
+      ],
+      "id": 4,
+      "reason": "使用 ThemeTokens.DefaultAccentHex、ExportSettings.DefaultJpegQuality 与 ExportFormat；后者以相对限定名 Presentation.Services.* 写出（ARCHITECTURE.md §5 #4）"
+    },
+    {
+      "file": "src/Lv6.Remark/Hosting/AvaloniaApp.cs",
+      "from": "Hosting",
+      "to": [
+        "Lv6.Remark.Presentation.Theming"
+      ],
+      "targets": [
+        {
+          "target": "Lv6.Remark.Presentation.Theming",
+          "using": true,
+          "symbols": [
+            "M:Lv6.Remark.Presentation.Theming.MotionSettings.Initialize(Avalonia.Application)",
+            "T:Lv6.Remark.Presentation.Theming.MotionSettings"
+          ]
+        }
+      ],
+      "id": 5,
+      "reason": "Initialize 中加载 Presentation/Theming/Lv6RemarkTheme.axaml、Icons.axaml 并调用 MotionSettings.Initialize(this)（ARCHITECTURE.md §5 #5）"
+    }
+  ],
+  "cross_layer_partials": [
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.ArrowAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "ArrowAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Shapes/ArrowAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/ArrowAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.BaseEffectAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "BaseEffectAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Effects/BaseEffectAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/BaseEffectAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.BlurAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "BlurAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Effects/BlurAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/BlurAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.EllipseAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "EllipseAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Shapes/EllipseAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/EllipseAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.FreehandAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "FreehandAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Shapes/FreehandAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/FreehandAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.HighlightAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "HighlightAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Effects/HighlightAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/HighlightAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.LineAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "LineAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Shapes/LineAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/LineAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.MagnifyAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "MagnifyAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Effects/MagnifyAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/MagnifyAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.NumberAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "NumberAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Text/NumberAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/NumberAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.PixelateAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "PixelateAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Effects/PixelateAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/PixelateAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.RectangleAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "RectangleAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Shapes/RectangleAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/RectangleAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.SpeechBalloonAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "SpeechBalloonAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Text/SpeechBalloonAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/SpeechBalloonAnnotation.TextEditing.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/SpeechBalloonAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    },
+    {
+      "id": "T:Lv6.Remark.Core.Annotations.TextAnnotation",
+      "namespace": "Lv6.Remark.Core.Annotations",
+      "type": "TextAnnotation",
+      "arity": 0,
+      "parts": [
+        "src/Lv6.Remark/Core/Annotations/Text/TextAnnotation.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/TextAnnotation.TextEditing.cs",
+        "src/Lv6.Remark/Presentation/Rendering/AnnotationVisuals/TextAnnotation.Visual.cs"
+      ],
+      "layers": [
+        "core",
+        "presentation"
+      ]
+    }
+  ],
+  "unlayered_files": [
+    "src/Lv6.Remark/Helpers/SkiaCompat.cs",
+    "src/Lv6.Remark/Localization/Strings.Designer.cs",
+    "src/Lv6.Remark/Properties/AssemblyInfo.cs"
+  ],
+  "analyzer_configs": {
+    ".editorconfig": {
+      "root": "true",
+      "global_config": null,
+      "projects": [
+        "Lv6.Remark",
+        "Lv6.Remark.App",
+        "Lv6.Remark.StaticAudit",
+        "Lv6.Remark.Tests",
+        "Lv6.Remark.Tiff",
+        "Lv6.Remark.Tiff.Tests"
+      ],
+      "sections": [],
+      "opaque_sha256": null,
+      "sha256": "8f14ce762cd3547210137cabec63ba7466614ce622e1df8d5dc995353a090f8c"
+    },
+    "sdk:Sdks/Microsoft.NET.Sdk/analyzers/build/config/analysislevel_10_default.globalconfig": {
+      "root": "",
+      "global_config": {
+        "is_global": "true",
+        "global_level": "-100",
+        "effective_level": -100
+      },
+      "projects": [
+        "Lv6.Remark",
+        "Lv6.Remark.App",
+        "Lv6.Remark.Tests",
+        "Lv6.Remark.Tiff",
+        "Lv6.Remark.Tiff.Tests"
+      ],
+      "sections": [
+        {
+          "section": "",
+          "options": [
+            [
+              "dotnet_diagnostic.ca1516.severity",
+              "none"
+            ],
+            [
+              "dotnet_diagnostic.ca1517.severity",
+              "none"
+            ],
+            [
+              "dotnet_diagnostic.ca1876.severity",
+              "none"
+            ],
+            [
+              "dotnet_diagnostic.ca1877.severity",
+              "none"
+            ],
+            [
+              "dotnet_diagnostic.ca2026.severity",
+              "none"
+            ],
+            [
+              "dotnet_diagnostic.ca2027.severity",
+              "none"
+            ],
+            [
+              "dotnet_diagnostic.ca2028.severity",
+              "none"
+            ],
+            [
+              "dotnet_diagnostic.ca2267.severity",
+              "none"
+            ]
+          ]
+        }
+      ],
+      "opaque_sha256": null,
+      "sha256": "185714a5dc1a82dc1331e1c80e1af35813d86d6ab9e67c8d671e35e06bf17f23"
+    }
+  },
+  "diagnostic_policy": {
+    "Lv6.Remark.App/net10.0": {
+      "projection": 1,
+      "arguments": {
+        "level": 10,
+        "nullable": "Enable",
+        "general": "Error",
+        "specific": {
+          "CS1701": "Suppress",
+          "CS1702": "Suppress",
+          "CS8002": "Suppress",
+          "NU1605": "Error",
+          "SYSLIB0011": "Error"
+        }
+      },
+      "properties": {
+        "assemblies": [
+          "Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.NetAnalyzers.dll"
+        ],
+        "modes": [
+          "default"
+        ],
+        "opaque": {}
+      },
+      "configs": [
+        ".editorconfig",
+        "sdk:Sdks/Microsoft.NET.Sdk/analyzers/build/config/analysislevel_10_default.globalconfig",
+        "generated:msbuild",
+        "generated:audit"
+      ]
+    },
+    "Lv6.Remark.StaticAudit/netstandard2.0": {
+      "projection": 1,
+      "arguments": {
+        "level": 4,
+        "nullable": "Enable",
+        "general": "Error",
+        "specific": {
+          "CS1701": "Suppress",
+          "CS1702": "Suppress",
+          "NU1605": "Error"
+        }
+      },
+      "properties": {
+        "assemblies": [],
+        "modes": [],
+        "opaque": {}
+      },
+      "configs": [
+        ".editorconfig",
+        "generated:msbuild"
+      ]
+    },
+    "Lv6.Remark.Tests/net10.0": {
+      "projection": 1,
+      "arguments": {
+        "level": 10,
+        "nullable": "Enable",
+        "general": "Error",
+        "specific": {
+          "CS1701": "Suppress",
+          "CS1702": "Suppress",
+          "CS8002": "Suppress",
+          "NU1605": "Error",
+          "SYSLIB0011": "Error"
+        }
+      },
+      "properties": {
+        "assemblies": [
+          "Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.NetAnalyzers.dll"
+        ],
+        "modes": [
+          "default"
+        ],
+        "opaque": {}
+      },
+      "configs": [
+        ".editorconfig",
+        "sdk:Sdks/Microsoft.NET.Sdk/analyzers/build/config/analysislevel_10_default.globalconfig",
+        "generated:msbuild",
+        "generated:audit"
+      ]
+    },
+    "Lv6.Remark.Tiff.Tests/net10.0": {
+      "projection": 1,
+      "arguments": {
+        "level": 10,
+        "nullable": "Enable",
+        "general": "Error",
+        "specific": {
+          "CS1701": "Suppress",
+          "CS1702": "Suppress",
+          "CS8002": "Suppress",
+          "NU1605": "Error",
+          "SYSLIB0011": "Error"
+        }
+      },
+      "properties": {
+        "assemblies": [
+          "Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.NetAnalyzers.dll"
+        ],
+        "modes": [
+          "default"
+        ],
+        "opaque": {}
+      },
+      "configs": [
+        ".editorconfig",
+        "sdk:Sdks/Microsoft.NET.Sdk/analyzers/build/config/analysislevel_10_default.globalconfig",
+        "generated:msbuild",
+        "generated:audit"
+      ]
+    },
+    "Lv6.Remark.Tiff/net10.0": {
+      "projection": 1,
+      "arguments": {
+        "level": 10,
+        "nullable": "Enable",
+        "general": "Error",
+        "specific": {
+          "CS1701": "Suppress",
+          "CS1702": "Suppress",
+          "CS8002": "Suppress",
+          "NU1605": "Error",
+          "SYSLIB0011": "Error"
+        }
+      },
+      "properties": {
+        "assemblies": [
+          "Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.NetAnalyzers.dll"
+        ],
+        "modes": [
+          "default"
+        ],
+        "opaque": {}
+      },
+      "configs": [
+        ".editorconfig",
+        "sdk:Sdks/Microsoft.NET.Sdk/analyzers/build/config/analysislevel_10_default.globalconfig",
+        "generated:msbuild",
+        "generated:audit"
+      ]
+    },
+    "Lv6.Remark/net10.0": {
+      "projection": 1,
+      "arguments": {
+        "level": 10,
+        "nullable": "Enable",
+        "general": "Error",
+        "specific": {
+          "CS1701": "Suppress",
+          "CS1702": "Suppress",
+          "CS8002": "Suppress",
+          "NU1605": "Error",
+          "SYSLIB0011": "Error"
+        }
+      },
+      "properties": {
+        "assemblies": [
+          "Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.NetAnalyzers.dll"
+        ],
+        "modes": [
+          "default"
+        ],
+        "opaque": {}
+      },
+      "configs": [
+        ".editorconfig",
+        "sdk:Sdks/Microsoft.NET.Sdk/analyzers/build/config/analysislevel_10_default.globalconfig",
+        "generated:msbuild",
+        "generated:audit"
+      ]
+    }
+  },
+  "source_suppressions": [
+    {
+      "project": "Lv6.Remark",
+      "file": "src/Lv6.Remark/Localization/Strings.Designer.cs",
+      "line": 1,
+      "kind": "generated_filename",
+      "codes": "",
+      "detail": "",
+      "scope": "file"
+    },
+    {
+      "project": "Lv6.Remark",
+      "file": "src/Lv6.Remark/Localization/Strings.Designer.cs",
+      "line": 2,
+      "kind": "auto_generated",
+      "codes": "",
+      "detail": "",
+      "scope": "file"
+    },
+    {
+      "project": "Lv6.Remark",
+      "file": "src/Lv6.Remark/Localization/Strings.Designer.cs",
+      "line": 10,
+      "kind": "generated_code_attribute",
+      "codes": "",
+      "detail": "",
+      "scope": "type T:Lv6.Remark.Localization.Strings"
+    }
+  ]
+}

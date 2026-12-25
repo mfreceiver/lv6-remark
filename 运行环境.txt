@@ -1,0 +1,17 @@
+六级截图标注工具（lv6-remark） · Windows 10 或更高版本（x64）
+
+框架依赖版需要 .NET 10 x64 运行时（Microsoft.NETCore.App），补丁版本须为
+10.0.15 或更高的 10.0.x。缺少合适版本时，请先安装 .NET 10 x64 运行时
+（Microsoft.NETCore.App 10.0.15 或更新的 10.0.x）后再打开。本包仅提供框架依赖版。
+
+将 ZIP 解压到任意文件夹，再运行 lv6-remark.exe。可以把图片拖到该文件。
+请将 libSkiaSharp.dll、libHarfBuzzSharp.dll 和 av_libglesv2.dll 与 EXE 放在同一目录。
+启动时直接加载这些库，无需解包。登记文件关联时将图标写入 %LocalAppData%\lv6-remark\icons。
+也可以在资源管理器“打开方式”中选择它。
+
+程序优先将设置写入同目录的 config 文件夹，将诊断写入 logs 文件夹。
+两处分别判断是否可写。对应目录不可写时，程序使用
+%LocalAppData%\lv6-remark 中的用户设置或日志。
+
+本项目按 GPL-3.0-only 分发，许可证见 LICENSE。
+上游来源与第三方声明见 THIRD_PARTY_NOTICES.md。

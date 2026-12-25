@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Lv6.Remark.Presentation.Controls"
+             xmlns:res="using:Lv6.Remark.Localization"
+             xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+             xmlns:vm="using:Lv6.Remark.Presentation.ViewModels"
+             x:Class="Lv6.Remark.Presentation.Settings.SettingsPanel"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.association-failed">
+            <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}"/>
+        </Style>
+    </UserControl.Styles>
+    <Grid RowDefinitions="Auto,*">
+        <Border Classes="settings-heading">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                <TextBlock Text="{x:Static res:Strings.OptionsPanel_Title}" Classes="dialog-title"
+                           TextWrapping="Wrap" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Classes="ghost icon-action" Click="OnClose"
+                        ToolTip.Tip="{x:Static res:Strings.OptionsPanel_Close}"
+                        AutomationProperties.Name="{x:Static res:Strings.OptionsPanel_Close}">
+                    <theming:AppIcon Data="{DynamicResource Icon_Close}"/>
+                </Button>
+            </Grid>
+        </Border>
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="{DynamicResource PaddingPanel}" Spacing="{DynamicResource SpacingS}">
+                <Border Classes="property-group">
+                    <StackPanel Spacing="{DynamicResource SpacingXS}">
+                        <TextBlock Text="{x:Static res:Strings.OptionsPanel_Theme}" Classes="property-group-title"/>
+                        <Grid ColumnDefinitions="Auto,*,*" ColumnSpacing="{DynamicResource SpacingXS}">
+                            <RadioButton x:Name="SystemTheme" GroupName="ThemeMode" Classes="option-toggle"
+                                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                         Content="{x:Static res:Strings.Settings_ThemeSystem}" Click="OnThemeSelected"/>
+                            <RadioButton Grid.Column="1" x:Name="LightTheme" GroupName="ThemeMode" Classes="option-toggle"
+                                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                         Content="{x:Static res:Strings.Settings_ThemeLight}" Click="OnThemeSelected"/>
+                            <RadioButton Grid.Column="2" x:Name="DarkTheme" GroupName="ThemeMode" Classes="option-toggle"
+                                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                         Content="{x:Static res:Strings.Settings_ThemeDark}" Click="OnThemeSelected"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Classes="property-group">
+                    <StackPanel Spacing="{DynamicResource SpacingXS}">
+                        <TextBlock Text="{x:Static res:Strings.Settings_Export}" Classes="property-group-title"/>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                            <TextBlock Text="{x:Static res:Strings.Settings_JpegQuality}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            <controls:RestoringNumericInput Grid.Column="1" x:Name="JpegQualityInput" MinWidth="{DynamicResource OptionsNumberInputWidth}"
+                                        AutomationProperties.Name="{x:Static res:Strings.Settings_JpegQuality}"
+                                        Minimum="0" Maximum="100" Increment="1" FormatString="0" ClipValueToMinMax="True"
+                                        Value="{Binding ExportJpegQuality, Mode=TwoWay}"/>
+                        </Grid>
+                        <TextBlock x:Name="JpegLowWarning" Text="{x:Static res:Strings.Settings_JpegLowWarning}"
+                                   Classes="caption" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                            <TextBlock Text="{x:Static res:Strings.Settings_QuickExportFormat}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            <ComboBox Grid.Column="1" x:Name="QuickExportFormatInput" MinWidth="{DynamicResource OptionsNumberInputWidth}"
+                                      SelectedIndex="{Binding QuickExportFormatIndex, Mode=TwoWay}"
+                                      AutomationProperties.Name="{x:Static res:Strings.Settings_QuickExportFormat}">
+                                <ComboBoxItem Content="TIF"/>
+                                <ComboBoxItem Content="PNG"/>
+                                <ComboBoxItem Content="JPG"/>
+                            </ComboBox>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Classes="property-group">
+                    <StackPanel Spacing="{DynamicResource SpacingXS}">
+                        <TextBlock Text="{x:Static res:Strings.Settings_RecentFiles}" Classes="property-group-title"/>
+                        <TextBlock x:Name="RecentStatus" Classes="caption" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                        <Button x:Name="RecentRecordingAction" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnRecentRecording"/>
+                        <Button x:Name="RecentClearAction" Content="{x:Static res:Strings.Settings_RecentClear}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnClearRecent"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="property-group" x:Name="FileAssociationsGroup" IsVisible="False">
+                    <StackPanel Spacing="{DynamicResource SpacingXS}">
+                        <TextBlock Text="{x:Static res:Strings.Settings_FileAssociations}" Classes="property-group-title"/>
+                        <TextBlock x:Name="FileAssociationsStatus" Classes="caption" TextWrapping="Wrap"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                        <Expander x:Name="FileAssociationDetails" IsVisible="False" Header="{x:Static res:Strings.Settings_AssociationDetails}">
+                            <StackPanel Spacing="{DynamicResource SpacingXS}">
+                                <TextBlock x:Name="FileAssociationDetailText" TextWrapping="Wrap" TextTrimming="None"/>
+                                <Button Content="{x:Static res:Strings.Settings_AssociationCopy}" Click="OnCopyAssociationDetails"/>
+                            </StackPanel>
+                        </Expander>
+                        <Button x:Name="FileAssociationAction" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Height="NaN" MinHeight="{DynamicResource ControlHeight}" Padding="8,6"
+                                Click="OnFileAssociationAction"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_FileAssociationsRegister}"
+                                Content="{x:Static res:Strings.Settings_FileAssociationsRegister}">
+                            <Button.ContentTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </DataTemplate>
+                            </Button.ContentTemplate>
+                        </Button>
+                    </StackPanel>
+                </Border>
+                <Border Classes="property-group">
+                    <StackPanel Spacing="{DynamicResource SpacingXS}">
+                        <TextBlock Text="{x:Static res:Strings.AnnotationToolbar_About}" Classes="property-group-title"/>
+                        <TextBlock x:Name="AboutDetails" TextWrapping="Wrap" Classes="caption"/>
+                        <controls:LogLevelSettingRow x:Name="LogLevelRow" IsVisible="False"/>
+                        <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Content="{x:Static res:Strings.Settings_ThirdPartyButton}" Click="OnThirdParty"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_ThirdPartyButton}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

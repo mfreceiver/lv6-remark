@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Lv6.Remark.Presentation.Controls.ToolDescription"
+    x:Name="DescriptionRoot">
+    <StackPanel Spacing="{DynamicResource SpacingXXS}">
+        <TextBlock Classes="tool-description-title" Text="{Binding #DescriptionRoot.Title}"/>
+        <TextBlock Classes="tool-description-detail" Text="{Binding #DescriptionRoot.Description}"/>
+    </StackPanel>
+</UserControl>

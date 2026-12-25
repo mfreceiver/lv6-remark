@@ -1,0 +1,92 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:converters="using:Lv6.Remark.Presentation.Converters"
+             xmlns:res="using:Lv6.Remark.Localization"
+             xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+             mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="40"
+             x:Class="Lv6.Remark.Presentation.Controls.CornerRadiusPickerDropdown"
+             x:Name="CornerRadiusPickerDropdownRoot">
+
+    <UserControl.Resources>
+        <converters:CornerRadiusPreviewGeometryConverter x:Key="CornerRadiusPreviewGeometry" />
+    </UserControl.Resources>
+    <Grid>
+        <Button x:Name="DropdownButton" Classes="picker-trigger"
+                Classes.open="{Binding #CornerRadiusPopup.IsOpen}"
+                ToolTip.Tip="{Binding #CornerRadiusPickerDropdownRoot.SelectedCornerRadius, StringFormat={x:Static res:Strings.PropertyPanel_PixelValue}}"
+                Click="OnDropdownButtonClick"
+                MinWidth="60"
+                HorizontalContentAlignment="Stretch">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Grid Grid.Column="0"
+                      Width="24"
+                      Height="24"
+                      Margin="0,0,4,0"
+                      VerticalAlignment="Center">
+                    <Path Width="20"
+                          Height="20"
+                          Data="{Binding SelectedCornerRadius, ElementName=CornerRadiusPickerDropdownRoot, Converter={StaticResource CornerRadiusPreviewGeometry}, ConverterParameter=20}"
+                          Stroke="{DynamicResource TextSecondaryBrush}"
+                          StrokeThickness="2.5"
+                          StrokeJoin="Round"
+                          Stretch="None"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"/>
+                </Grid>
+
+                <Border Grid.Column="1"/>
+
+                <theming:AppIcon Grid.Column="2"
+                           Classes="dropdown-chevron"
+                           Classes.open="{Binding #CornerRadiusPopup.IsOpen}"
+                           Data="{DynamicResource Icon_ChevronDown}"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Button>
+
+        <Popup WindowManagerAddShadowHint="False" x:Name="CornerRadiusPopup"
+               PlacementTarget="{Binding #DropdownButton}"
+               Placement="Bottom"
+               IsLightDismissEnabled="True"
+               VerticalOffset="4">
+            <Border Classes="flyout-surface popup-surface"
+                    Classes.open="{Binding #CornerRadiusPopup.IsOpen}">
+                <ItemsControl ItemsSource="{Binding CornerRadiusOptions, ElementName=CornerRadiusPickerDropdownRoot}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="5"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:Int32">
+                            <Button Width="32"
+                                    Height="32"
+                                    Padding="0"
+                                    Classes="picker-item picker-grid"
+                                    Click="OnCornerRadiusSelected"
+                                    CommandParameter="{Binding .}"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    ToolTip.Tip="{Binding ., StringFormat={x:Static res:Strings.PropertyPanel_PixelValue}}">
+                                <Grid Width="24"
+                                      Height="24">
+                                    <Path Width="20"
+                                          Height="20"
+                                          Data="{Binding ., Converter={StaticResource CornerRadiusPreviewGeometry}, ConverterParameter=20}"
+                                          Stroke="{DynamicResource TextSecondaryBrush}"
+                                          StrokeThickness="2.5"
+                                          StrokeJoin="Round"
+                                          Stretch="None"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

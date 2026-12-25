@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="using:Lv6.Remark.Localization"
+             x:Class="Lv6.Remark.Presentation.Controls.LogLevelSettingRow">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+        <TextBlock Text="{x:Static res:Strings.Settings_LogLevel}" VerticalAlignment="Center"/>
+        <ComboBox x:Name="LevelPicker" Grid.Column="1"
+                  AutomationProperties.Name="{x:Static res:Strings.Settings_LogLevel}">
+            <ComboBoxItem Content="{x:Static res:Strings.Settings_LogError}"/>
+            <ComboBoxItem Content="{x:Static res:Strings.Settings_LogInformation}"/>
+            <ComboBoxItem Content="{x:Static res:Strings.Settings_LogDebug}"/>
+        </ComboBox>
+    </Grid>
+</UserControl>

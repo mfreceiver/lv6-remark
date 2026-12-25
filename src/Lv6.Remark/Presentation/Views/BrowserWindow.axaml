@@ -1,0 +1,491 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Lv6.Remark.Presentation.Controls"
+        xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+        xmlns:res="using:Lv6.Remark.Localization"
+        UseLayoutRounding="True"
+        x:Class="Lv6.Remark.Presentation.Views.BrowserWindow"
+        Title="{x:Static res:Strings.BrowserWindow_TitleLabel}"
+        Width="1280" Height="760" MinWidth="780" MinHeight="460"
+        Icon="avares://Lv6.Remark/Assets/app-icon.ico"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackgroundBrush}">
+    <Window.Styles>
+        <Style Selector=":is(Border).browser-thumb">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusL}"/>
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowThumbnail}"/>
+            <Style Selector="^ Border.thumbnail-outline">
+                <Setter Property="CornerRadius" Value="{DynamicResource RadiusL}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+                <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}"/>
+            </Style>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource CardBackgroundHoverBrush}"/>
+                <Setter Property="BoxShadow" Value="{DynamicResource ShadowThumbnailHover}"/>
+            </Style>
+            <Style Selector="^.pressed">
+                <Setter Property="Background" Value="{DynamicResource CardBackgroundPressedBrush}"/>
+            </Style>
+            <Style Selector="^:pointerover Border.thumbnail-outline, ^.pressed Border.thumbnail-outline">
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}"/>
+            </Style>
+            <Style Selector="^.unavailable">
+                <Setter Property="Opacity" Value="0.55"/>
+                <Style Selector="^ TextBlock.thumb-caption">
+                    <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}"/>
+                </Style>
+            </Style>
+            <Style Selector="^.selected">
+                <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+                <Style Selector="^ Border.thumbnail-outline">
+                    <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}"/>
+                    <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessSelection}"/>
+                </Style>
+                <Style Selector="^:pointerover Border.thumbnail-outline, ^.pressed Border.thumbnail-outline">
+                    <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}"/>
+                </Style>
+            </Style>
+        </Style>
+        <Style Selector="Window[IsActive=False] :is(Border).browser-thumb.selected:not(.unavailable):not(:disabled) Border.thumbnail-outline">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundInactiveBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}"/>
+        </Style>
+        <Style Selector="Window[IsActive=True] ListBox.thumbnail-rows:focus-visible :is(Border).browser-thumb.selected">
+            <Setter Property="BoxShadow" Value="{DynamicResource ThumbnailFocusRing}"/>
+        </Style>
+        <!-- 详细信息视图：表头与行 -->
+        <Style Selector="Border.details-header">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+        <Style Selector="Button.details-header-cell">
+            <Setter Property="MinHeight" Value="{DynamicResource ControlHeightS}"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}"/>
+        </Style>
+        <Style Selector=":is(Border).browser-details-row">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}"/>
+            <Setter Property="Padding" Value="4,0"/>
+            <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Transitions" Value="{x:Null}"/>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}"/>
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}"/>
+            </Style>
+            <Style Selector="^.selected">
+                <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}"/>
+                <Style Selector="^:pointerover">
+                    <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}"/>
+                </Style>
+            </Style>
+        </Style>
+        <Style Selector="Window[IsActive=False] :is(Border).browser-details-row.selected">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundInactiveBrush}"/>
+        </Style>
+        <Style Selector="Window[IsActive=True] ListBox.thumbnail-rows:focus-visible :is(Border).browser-details-row.selected">
+            <Setter Property="BoxShadow" Value="{DynamicResource ThumbnailFocusRing}"/>
+        </Style>
+        <Style Selector="TextBlock.details-secondary">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+        </Style>
+        <Style Selector="Border.browser-group-header">
+            <Setter Property="Margin" Value="0,10,0,2"/>
+        </Style>
+        <!-- 左栏预览标题（73 号提案）：整行可点、透明底、中性悬停／按下遮罩；收起时顶边单线由代码设置。 -->
+        <Style Selector="Button.preview-title">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Height" Value="NaN"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+            </Style>
+        </Style>
+        <Style Selector="TextBlock.preview-title-text">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}"/>
+            <Setter Property="LineHeight" Value="{DynamicResource LineHeightBody}"/>
+            <Setter Property="FontWeight" Value="{DynamicResource FontWeightStrong}"/>
+        </Style>
+        <!-- 预览警示条（73 号提案）：舞台下、缩放条上，高 0 或 28–44。 -->
+        <Style Selector="Border.preview-notice">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Style Selector="^ TextBlock">
+                <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}"/>
+                <Setter Property="LineHeight" Value="{DynamicResource LineHeightCaption}"/>
+            </Style>
+        </Style>
+    </Window.Styles>
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Border Grid.Row="0" Background="{DynamicResource ToolbarBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="0,0,0,1" Padding="{DynamicResource PaddingControl}" Height="{DynamicResource ToolbarHeight}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
+                <TextBlock Text="{x:Static res:Strings.Application_Name}" Classes="subtitle" VerticalAlignment="Center"/>
+                <StackPanel x:Name="BrowserActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
+                            Spacing="{DynamicResource SpacingXS}">
+                    <Button x:Name="RefreshButton" Classes="icon-action" Click="OnRefresh"
+                            ToolTip.Tip="{x:Static res:Strings.Browser_RefreshHint}"
+                            AutomationProperties.Name="{x:Static res:Strings.Browser_Refresh}">
+                        <theming:AppIcon Data="{DynamicResource Icon_Refresh}"/>
+                    </Button>
+                    <Button x:Name="ThumbnailSize" Classes="icon-action" Click="OnCycleThumbnailSize">
+                        <theming:AppIcon x:Name="ThumbnailSizeIcon"/>
+                    </Button>
+                    <Button x:Name="ViewToggle" Classes="icon-action" Click="OnToggleView"
+                            ToolTip.Tip="{x:Static res:Strings.Browser_SwitchToDetails}"
+                            AutomationProperties.Name="{x:Static res:Strings.Browser_SwitchToDetails}">
+                        <theming:AppIcon x:Name="ViewToggleIcon" Data="{DynamicResource Icon_List}"/>
+                    </Button>
+                    <Button x:Name="SettingsToggle" Classes="icon-action" Click="OnToggleSettings"
+                            IsEnabled="False"
+                            ToolTip.Tip="{x:Static res:Strings.OptionsPanel_Title}"
+                            AutomationProperties.Name="{x:Static res:Strings.OptionsPanel_Title}">
+                        <theming:AppIcon Data="{DynamicResource Icon_Settings}"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <controls:BrowserBodyGrid x:Name="BrowserBody" Grid.Row="1" SizeChanged="OnBrowserLayoutSizeChanged">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="208" MinWidth="128" MaxWidth="640"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <controls:BrowserColumnBorder x:Name="DirectoryPane" SizeChanged="OnReservedWidthChanged" Background="{DynamicResource PanelBackgroundBrush}">
+                <!-- 左栏（73 号提案）：上目录树 / 下焦点文件预览。行高由代码按物理像素投影：
+                     [*, 6|0, 32, 实际预览高|0]，分隔与标题为固定行，末行下缘与主体下边界重合。 -->
+                <Grid x:Name="DirectoryPaneGrid">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="6" />
+                        <RowDefinition Height="32" />
+                        <controls:BrowserPreviewRow Height="0" />
+                    </Grid.RowDefinitions>
+                    <controls:DirectoryTree x:Name="Folders" Margin="4"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                            ScrollViewer.AllowAutoHide="False"
+                                            AutomationProperties.Name="{x:Static res:Strings.Browser_DirectoryTree}"/>
+                    <controls:PreviewGridSplitter x:Name="PreviewSplitter" Grid.Row="1" SizeChanged="OnReservedWidthChanged"
+                                                  ResizeBehavior="PreviousAndNext" DragIncrement="1" KeyboardIncrement="8"
+                                                  ResizeDirection="Rows" ShowsPreview="False" ToolTip.Tip="{x:Static res:Strings.Browser_ResizePreview}"
+                                                  AutomationProperties.Name="{x:Static res:Strings.Browser_ResizePreview}"/>
+                    <Button x:Name="PreviewToggle" Grid.Row="2" Classes="preview-title" Click="OnTogglePreview"
+                            BorderBrush="{DynamicResource BorderSubtleBrush}"
+                            ToolTip.Tip="{x:Static res:Strings.Browser_CollapsePreview}"
+                            AutomationProperties.Name="{x:Static res:Strings.Browser_CollapsePreview}">
+                        <Panel>
+                            <TextBlock Text="{x:Static res:Strings.Browser_PreviewTitle}" Classes="preview-title-text"
+                                       VerticalAlignment="Center"/>
+                            <theming:AppIcon x:Name="PreviewChevron" Data="{DynamicResource Icon_ChevronDown}" Width="16" Height="16"
+                                             HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Panel>
+                    </Button>
+                    <Grid x:Name="PreviewPanel" Grid.Row="3" RowDefinitions="*,Auto,Auto" MinHeight="0"
+                          Background="{DynamicResource PanelBackgroundBrush}">
+                        <Border x:Name="PreviewStage" Background="{DynamicResource CanvasBackgroundBrush}"
+                                ClipToBounds="True" Focusable="True" SizeChanged="OnPreviewSizeChanged"
+                                AutomationProperties.Name="{x:Static res:Strings.Browser_ReadOnlyPreview}"
+                                ToolTip.Tip="{x:Static res:Strings.Review_PreviewHelp}"
+                                PointerPressed="OnPreviewPressed" PointerMoved="OnPreviewMoved"
+                                PointerReleased="OnPreviewReleased" PointerCaptureLost="OnPreviewCaptureLost"
+                                PointerWheelChanged="OnPreviewWheel">
+                            <Grid>
+                                <Image x:Name="PreviewImage" Stretch="Uniform" HorizontalAlignment="Center"
+                                       RenderOptions.BitmapInterpolationMode="HighQuality"
+                                       VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                <Border Width="{Binding #PreviewImage.Width}" Height="{Binding #PreviewImage.Height}"
+                                        RenderTransform="{Binding #PreviewImage.RenderTransform}"
+                                        IsVisible="{Binding #PreviewFullscreen.IsVisible}"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        BorderBrush="{DynamicResource BorderDefaultBrush}" BorderThickness="1"
+                                        IsHitTestVisible="False"/>
+                                <TextBlock x:Name="PreviewMessage" Text="{x:Static res:Strings.Browser_SelectImage}" TextWrapping="Wrap" Margin="16"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" IsHitTestVisible="False"/>
+                                <Button x:Name="PreviewFullscreen" Classes="compact icon-action floating-icon-action"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                                        Margin="8" IsVisible="False" IsEnabled="False"
+                                        Click="OnOpenFullscreen"
+                                        ToolTip.Tip="{x:Static res:Strings.Browser_Fullscreen}"
+                                        AutomationProperties.Name="{x:Static res:Strings.Browser_Fullscreen}">
+                                    <theming:AppIcon Data="{DynamicResource Icon_Fullscreen}"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+                        <!-- 警示条：舞台下、缩放条上。高 0 或 28–44，超过两行在条内垂直滚动。 -->
+                        <Border x:Name="PreviewNoticeBar" Grid.Row="1" Classes="warning-banner preview-notice"
+                                IsVisible="{Binding #PreviewNotice.IsVisible}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingXS}">
+                                <theming:AppIcon Data="{DynamicResource Icon_Warning}" Width="16" Height="16" VerticalAlignment="Top"
+                                                 Foreground="{DynamicResource WarningTextBrush}"/>
+                                <ScrollViewer Grid.Column="1" MaxHeight="32" VerticalScrollBarVisibility="Auto"
+                                              HorizontalScrollBarVisibility="Disabled">
+                                    <TextBlock x:Name="PreviewNotice" IsVisible="False" TextWrapping="Wrap"/>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                        <!-- 缩放条：无图时隐藏以节省空间；左栏有效宽 < 204 时由代码改为纵向两行（高 60），208 以上单行紧凑（高 32）。 -->
+                        <Border x:Name="PreviewZoomBar" Grid.Row="2" Classes="status-bar" Height="NaN" Padding="4,4"
+                                IsVisible="False"
+                                SizeChanged="OnPreviewZoomBarSizeChanged">
+                            <StackPanel x:Name="PreviewZoomControls" Orientation="Horizontal" HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" Spacing="{DynamicResource SpacingXS}" IsEnabled="False">
+                                <Border Classes="zoom-stepper" Width="96">
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Classes="compact ghost icon-action" Click="OnZoomOut"
+                                                    ToolTip.Tip="{x:Static res:Strings.Browser_ZoomOut}"
+                                                    AutomationProperties.Name="{x:Static res:Strings.Browser_ZoomOut}">
+                                                <theming:AppIcon Data="{DynamicResource Icon_Minus}"/>
+                                            </Button>
+                                            <TextBlock x:Name="ZoomLabel" Classes="zoom-readout" Width="48" TextAlignment="Center" VerticalAlignment="Center"/>
+                                            <Button Classes="compact ghost icon-action" Click="OnZoomIn"
+                                                    ToolTip.Tip="{x:Static res:Strings.Browser_ZoomIn}"
+                                                    AutomationProperties.Name="{x:Static res:Strings.Browser_ZoomIn}">
+                                                <theming:AppIcon Data="{DynamicResource Icon_Plus}"/>
+                                            </Button>
+                                        </StackPanel>
+                                        <Border Classes="zoom-stepper-outline" IsHitTestVisible="False"/>
+                                    </Grid>
+                                </Border>
+                                <StackPanel x:Name="PreviewZoomModes" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                    <RadioButton x:Name="PreviewActual" GroupName="PreviewZoom" Classes="option-toggle compact" Width="46"
+                                                 Padding="2,0" FontSize="{DynamicResource FontSizeCaption}"
+                                                 Content="{x:Static res:Strings.Browser_ActualSizePercent}" Click="OnActualSize"
+                                                 ToolTip.Tip="{x:Static res:Strings.Browser_ActualSizeHint}"/>
+                                    <RadioButton x:Name="PreviewFit" GroupName="PreviewZoom" Classes="option-toggle compact" Width="46"
+                                                 Padding="2,0" FontSize="{DynamicResource FontSizeCaption}"
+                                                 Content="{x:Static res:Strings.Browser_Fit}" Click="OnFit"
+                                                 ToolTip.Tip="{x:Static res:Strings.Browser_FitHint}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </controls:BrowserColumnBorder>
+            <GridSplitter x:Name="DirectorySplitter" SizeChanged="OnReservedWidthChanged" Grid.Column="1"
+                          ResizeBehavior="PreviousAndNext"
+                          ResizeDirection="Columns" ShowsPreview="False" ToolTip.Tip="{x:Static res:Strings.Browser_ResizeDirectoryTree}"
+                          AutomationProperties.Name="{x:Static res:Strings.Browser_ResizeDirectoryTree}"/>
+            <controls:BrowserColumnGrid x:Name="ContentGrid" Grid.Column="2" SizeChanged="OnContentSizeChanged">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="224"/>
+                <controls:BrowserSettingsColumn/>
+            </Grid.ColumnDefinitions>
+            <controls:BrowserFileColumn>
+                <Border x:Name="NarrowPaneToolbar" DockPanel.Dock="Top" IsVisible="False"
+                        Background="{DynamicResource ToolbarBackgroundBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="0,0,0,1"
+                        Padding="8,4">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingS}">
+                        <Button x:Name="DirectoryToggle" Classes="compact ghost" Click="OnToggleDirectoryPane"
+                                Height="{DynamicResource ControlHeightS}" MinHeight="{DynamicResource ControlHeightS}"
+                                Padding="6,0"
+                                ToolTip.Tip="{x:Static res:Strings.Browser_ShowLeftPane}"
+                                AutomationProperties.Name="{x:Static res:Strings.Browser_ShowLeftPane}">
+                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <theming:AppIcon Data="{DynamicResource Icon_FolderOpen}" Width="14" Height="14"/>
+                                <TextBlock x:Name="DirectoryToggleLabel"
+                                           Text="{x:Static res:Strings.Browser_DirectoryAndPreview}"
+                                           FontSize="{DynamicResource FontSizeCaption}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <controls:MiddleEllipsisText x:Name="NarrowCurrentFolder" Grid.Column="1"
+                                                     Text="{x:Static res:Strings.He_Browser_NoFolderSelected}"
+                                                     VerticalAlignment="Center"
+                                                     FontSize="{DynamicResource FontSizeCaption}"
+                                                     Foreground="{DynamicResource TextSecondaryBrush}"
+                                                     AutomationProperties.Name="{x:Static res:Strings.He_Browser_CurrentFolder}"/>
+                    </Grid>
+                </Border>
+                <Border x:Name="FilterBar" DockPanel.Dock="Top"
+                        Background="{DynamicResource AppBackgroundBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="0,0,0,1"
+                        Padding="12,6,4,6"
+                        SizeChanged="OnFilterBarSizeChanged">
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                        <Grid Grid.Row="0" Grid.Column="0" MinWidth="120">
+                            <TextBox x:Name="FilterKeywordBox"
+                                     PlaceholderText="{x:Static res:Strings.Browser_FilterPlaceholder}"
+                                     Height="{DynamicResource ControlHeightS}"
+                                     MinHeight="{DynamicResource ControlHeightS}"
+                                     Padding="8,0,26,0"
+                                     VerticalContentAlignment="Center"
+                                     FontSize="{DynamicResource FontSizeCaption}"
+                                     AutomationProperties.Name="{x:Static res:Strings.Browser_FilterKeywordLabel}"
+                                     TextChanged="OnFilterKeywordChanged"/>
+                            <Button x:Name="FilterClearKeywordButton"
+                                    Classes="compact ghost icon-action"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,2,0"
+                                    IsVisible="False"
+                                    Click="OnClearFilterKeywordClick"
+                                    ToolTip.Tip="{x:Static res:Strings.Browser_FilterClearKeyword}"
+                                    AutomationProperties.Name="{x:Static res:Strings.Browser_FilterClearKeyword}">
+                                <theming:AppIcon Data="{DynamicResource Icon_Close}" Width="12" Height="12"/>
+                            </Button>
+                        </Grid>
+                        <TextBlock x:Name="FilterResultCount" Grid.Row="0" Grid.Column="1"
+                                   Classes="caption details-secondary"
+                                   VerticalAlignment="Center"
+                                   IsVisible="False"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                        <StackPanel x:Name="FilterKindButtons" Grid.Row="0" Grid.Column="2"
+                                    Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
+                                    VerticalAlignment="Center">
+                            <RadioButton x:Name="FilterAllButton" GroupName="BrowserFilterKind"
+                                         Classes="option-toggle compact" IsChecked="True"
+                                         Content="{x:Static res:Strings.Browser_FilterKindAll}"
+                                         IsCheckedChanged="OnFilterKindChecked"/>
+                            <RadioButton x:Name="FilterFtifButton" GroupName="BrowserFilterKind"
+                                         Classes="option-toggle compact"
+                                         Content="{x:Static res:Strings.Browser_FilterKindFtif}"
+                                         IsCheckedChanged="OnFilterKindChecked"/>
+                            <RadioButton x:Name="FilterOriginalButton" GroupName="BrowserFilterKind"
+                                         Classes="option-toggle compact"
+                                         Content="{x:Static res:Strings.Review_BrowserNonFtif}"
+                                         ToolTip.Tip="{x:Static res:Strings.Browser_FilterKindOriginalHint}"
+                                         IsCheckedChanged="OnFilterKindChecked"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <controls:ShortcutHintBar x:Name="ShortcutHints" DockPanel.Dock="Bottom"/>
+                <Grid x:Name="FileListSurface" Background="Transparent" SizeChanged="OnThumbnailViewportSizeChanged">
+                    <Grid.ContextMenu>
+                        <ContextMenu x:Name="ThumbnailGridMenu" Opened="OnThumbnailGridMenuOpened" Closed="OnThumbnailGridMenuClosed">
+                            <MenuItem Header="{x:Static res:Strings.Browser_Refresh}" Click="OnRefresh" InputGesture="F5"/>
+                            <Separator/>
+                            <MenuItem x:Name="GridSortMenu" Header="{x:Static res:Strings.Browser_Sort}">
+                                <MenuItem Header="{x:Static res:Strings.Browser_SortName}" ToggleType="Radio" GroupName="SortKey" Tag="FileName" Click="OnGridSortClick"/>
+                                <MenuItem Header="{x:Static res:Strings.Browser_SortFormat}" ToggleType="Radio" GroupName="SortKey" Tag="Format" Click="OnGridSortClick"/>
+                                <MenuItem Header="{x:Static res:Strings.Browser_SortSize}" ToggleType="Radio" GroupName="SortKey" Tag="Size" Click="OnGridSortClick"/>
+                                <MenuItem Header="{x:Static res:Strings.Browser_SortModified}" ToggleType="Radio" GroupName="SortKey" Tag="ModifiedTime" Click="OnGridSortClick"/>
+                                <Separator/>
+                                <MenuItem x:Name="GridSortAscending" Header="{x:Static res:Strings.Browser_SortAscending}" ToggleType="Radio" GroupName="SortDirection" Click="OnGridDirectionClick"/>
+                                <MenuItem x:Name="GridSortDescending" Header="{x:Static res:Strings.Browser_SortDescending}" ToggleType="Radio" GroupName="SortDirection" Click="OnGridDirectionClick"/>
+                                <Separator/>
+                                <MenuItem x:Name="GridGroupByFormat" Header="{x:Static res:Strings.Browser_GroupByFormat}" ToggleType="CheckBox" Click="OnGridGroupByFormatClick"/>
+                            </MenuItem>
+                            <MenuItem x:Name="GridViewMenu" Header="{x:Static res:Strings.Browser_View}">
+                                <MenuItem Header="{x:Static res:Strings.Browser_ViewThumbnails}" ToggleType="Radio" Tag="Thumbnails" Click="OnGridViewClick"/>
+                                <MenuItem Header="{x:Static res:Strings.Browser_ViewDetails}" ToggleType="Radio" Tag="Details" Click="OnGridViewClick"/>
+                                <Separator/>
+                                <MenuItem x:Name="GridThumbnailSizeMenu" Header="{x:Static res:Strings.Browser_ThumbnailSize}">
+                                    <MenuItem Header="{x:Static res:Strings.Browser_ThumbnailSmall}" ToggleType="Radio" Click="OnGridThumbnailSizeClick"/>
+                                    <MenuItem Header="{x:Static res:Strings.Browser_ThumbnailMedium}" ToggleType="Radio" Click="OnGridThumbnailSizeClick"/>
+                                    <MenuItem Header="{x:Static res:Strings.Browser_ThumbnailLarge}" ToggleType="Radio" Click="OnGridThumbnailSizeClick"/>
+                                </MenuItem>
+                            </MenuItem>
+                            <MenuItem Header="{x:Static res:Strings.Transfer_Paste}" Click="OnPaste" InputGesture="Ctrl+V"/>
+                        </ContextMenu>
+                    </Grid.ContextMenu>
+                    <Image x:Name="BrowserWatermark" Source="avares://lv6-remark/Assets/browser-watermark.png"
+                           Width="0" Height="0" Stretch="Uniform" Opacity="0.5" IsHitTestVisible="False"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           RenderOptions.BitmapInterpolationMode="HighQuality"/>
+                    <controls:ToastHost x:Name="ToastHost" ZIndex="28"/>
+                    <!-- 表头的裁剪容器：可用宽度小于各列最小宽度之和时，表头随列表横向滚动，超出部分裁掉。 -->
+                    <Border x:Name="DetailsHeaderClip" ClipToBounds="True" Margin="12,8,4,0"
+                            VerticalAlignment="Top" IsVisible="False">
+                        <Border x:Name="DetailsHeader" Classes="details-header" Height="28"
+                                HorizontalAlignment="Left" IsVisible="False">
+                            <!-- 列定义由代码按 BrowserWindowDetailsRow.CreateColumns 生成，与数据行共用；
+                                 左右各留 5px，抵消数据行自身的 1px 边框与 4px 内边距，列才与内容对齐。 -->
+                            <Grid x:Name="DetailsHeaderGrid" Margin="5,0"/>
+                        </Border>
+                    </Border>
+                    <ListBox x:Name="ThumbnailRows" Classes="thumbnail-rows" Focusable="True" FocusAdorner="{x:Null}" Background="Transparent" Margin="12,8,4,8"
+                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                             ScrollViewer.VerticalScrollBarVisibility="Visible"
+                             AutomationProperties.Name="{x:Static res:Strings.Browser_ThumbnailGrid}" SizeChanged="OnGridSizeChanged">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.Styles>
+                            <Style Selector="ListBox.thumbnail-rows /template/ ScrollViewer#PART_ScrollViewer">
+                                <Setter Property="Background" Value="Transparent"/>
+                            </Style>
+                            <Style Selector="ListBox.thumbnail-rows ListBoxItem">
+                                <Setter Property="Padding" Value="0,0,0,8"/>
+                                <Setter Property="Focusable" Value="False"/>
+                            </Style>
+                            <Style Selector="ListBox.thumbnail-rows.details ListBoxItem">
+                                <Setter Property="Padding" Value="0,1"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                            <Style Selector="ListBox.thumbnail-rows ListBoxItem /template/ ContentPresenter#PART_ContentPresenter,
+                                             ListBox.thumbnail-rows ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                                             ListBox.thumbnail-rows ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter,
+                                             ListBox.thumbnail-rows ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderBrush" Value="Transparent"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Transitions" Value="{x:Null}"/>
+                            </Style>
+                        </ListBox.Styles>
+                    </ListBox>
+                    <StackPanel x:Name="FolderEmptyPanel" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Spacing="{DynamicResource SpacingS}" Margin="12"
+                                IsVisible="{Binding #FolderMessage.IsVisible}">
+                        <TextBlock x:Name="FolderMessage" HorizontalAlignment="Center"
+                                   Text="{x:Static res:Strings.Browser_SelectOrDropDirectory}" Classes="subtitle"
+                                   TextWrapping="Wrap" TextAlignment="Center"
+                                   Cursor="Hand"
+                                   PointerPressed="OnFolderMessagePressed"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <Button x:Name="FolderChooseButton" Classes="compact" HorizontalAlignment="Center"
+                                Content="{x:Static res:Strings.He_Browser_ChooseFolder}"
+                                ToolTip.Tip="{x:Static res:Strings.He_Browser_ChooseFolderHint}"
+                                AutomationProperties.Name="{x:Static res:Strings.He_Browser_ChooseFolder}"
+                                Click="OnChooseFolderClick"/>
+                    </StackPanel>
+                    <StackPanel x:Name="FilterEmptyPanel" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Spacing="{DynamicResource SpacingS}" IsVisible="False" Margin="12">
+                        <TextBlock Text="{x:Static res:Strings.Browser_FilterEmpty}" Classes="subtitle"
+                                   TextWrapping="Wrap" TextAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <Button x:Name="FilterResetButton" Content="{x:Static res:Strings.Browser_FilterClear}"
+                                Classes="compact" HorizontalAlignment="Center" Click="OnClearFilterClick"/>
+                    </StackPanel>
+                </Grid>
+            </controls:BrowserFileColumn>
+            <!-- 设置面板独占右列（73 号提案）：列宽由 SettingsColumn 投影为 252 物理对齐，关闭时为 0；与左栏预览互斥关系解除。 -->
+            <controls:BrowserColumnBorder x:Name="SettingsPanel" SizeChanged="OnReservedWidthChanged" Grid.Column="1" IsVisible="False"
+                    Width="{DynamicResource EditorSidebarWidth}"
+                    Background="{DynamicResource PanelBackgroundBrush}"/>
+            </controls:BrowserColumnGrid>
+        </controls:BrowserBodyGrid>
+        <Border Grid.Row="2" Classes="status-bar" Padding="12,0">
+            <DockPanel>
+                <TextBlock x:Name="ThumbnailProgress" DockPanel.Dock="Right" Margin="12,0,0,0"
+                           VerticalAlignment="Center"/>
+                <TextBlock x:Name="SelectionStatus" DockPanel.Dock="Right" Margin="12,0,0,0"
+                           VerticalAlignment="Center"/>
+                <TextBlock x:Name="StatusText" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

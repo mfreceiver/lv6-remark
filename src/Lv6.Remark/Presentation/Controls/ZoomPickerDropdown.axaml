@@ -1,0 +1,96 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+             xmlns:res="using:Lv6.Remark.Localization"
+             mc:Ignorable="d" d:DesignWidth="120" d:DesignHeight="40"
+             x:Class="Lv6.Remark.Presentation.Controls.ZoomPickerDropdown"
+             x:Name="ZoomPickerDropdownRoot">
+
+    <Grid>
+        <!-- Dropdown Button -->
+        <Button x:Name="DropdownButton" Classes="picker-trigger"
+                Classes.open="{Binding #ZoomPopup.IsOpen}"
+                Click="OnDropdownButtonClick"
+                MinWidth="96"
+                AutomationProperties.Name="{x:Static res:Strings.ZoomPickerDropdown_Name}"
+                Padding="6,0"
+                HorizontalContentAlignment="Stretch">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <!-- Zoom Icon -->
+                <theming:AppIcon Grid.Column="0"
+                           Data="{DynamicResource Icon_Zoom}"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           VerticalAlignment="Center"
+                           Margin="0,0,4,0"/>
+
+                <!-- Zoom Display -->
+                <TextBlock Grid.Column="1"
+                           Text="{Binding SelectedZoom, ElementName=ZoomPickerDropdownRoot, StringFormat='{}{0:P0}'}"
+                           FontSize="{DynamicResource FontSizeBody}"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"/>
+
+                <!-- Chevron Icon -->
+                <theming:AppIcon Grid.Column="2"
+                           Classes="dropdown-chevron"
+                           Classes.open="{Binding #ZoomPopup.IsOpen}"
+                           Data="{DynamicResource Icon_ChevronDown}"
+                           VerticalAlignment="Center"
+                           Margin="4,0,0,0"/>
+            </Grid>
+        </Button>
+
+        <!-- Popup -->
+        <Popup WindowManagerAddShadowHint="False" x:Name="ZoomPopup"
+               PlacementTarget="{Binding #DropdownButton}"
+               Placement="Bottom"
+               IsLightDismissEnabled="True"
+               VerticalOffset="4">
+            <Border Classes="flyout-surface popup-surface"
+                    Classes.open="{Binding #ZoomPopup.IsOpen}">
+                <StackPanel Orientation="Vertical" Spacing="0">
+                    <ItemsControl ItemsSource="{Binding ZoomLevels, ElementName=ZoomPickerDropdownRoot}"
+                                  HorizontalAlignment="Stretch">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="1"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:Double">
+                                <Button Classes="picker-item"
+                                        MinWidth="60"
+                                        Margin="0"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        Loaded="OnZoomItemLoaded"
+                                        Click="OnZoomSelected"
+                                        CommandParameter="{Binding .}">
+                                    <TextBlock Text="{Binding ., StringFormat='{}{0:P0}'}"
+                                               FontSize="{DynamicResource FontSizeBody}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <!-- Separator -->
+                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="4,4"/>
+                    <!-- Zoom to Fit -->
+                    <Button Classes="picker-item"
+                            MinWidth="60"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Click="OnZoomToFitSelected">
+                        <TextBlock Text="{x:Static res:Strings.ZoomPickerDropdown_ZoomtoFit}"
+                                   FontSize="{DynamicResource FontSizeBody}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

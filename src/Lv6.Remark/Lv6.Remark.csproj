@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Lv6.Remark</RootNamespace>
+    <AssemblyName>Lv6.Remark</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <NeutralLanguage>zh-CN</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Lv6.Remark.Tiff/Lv6.Remark.Tiff.csproj" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" />
+    <AvaloniaResource Include="Assets/*.cur" />
+    <AvaloniaResource Include="../../assets/icons/app-icon.ico" Link="Assets/app-icon.ico" />
+    <AvaloniaResource Include="../../assets/icons/file-ftif-1024.png" Link="Assets/file-ftif.png" />
+    <EmbeddedResource Update="Localization/Strings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+      <LogicalName>Lv6.Remark.Localization.Strings.resources</LogicalName>
+    </EmbeddedResource>
+    <Compile Update="Localization/Strings.Designer.cs">
+      <DesignTime>true</DesignTime><AutoGen>true</AutoGen>
+      <DependentUpon>Strings.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "operations": [
+    { "op": "add", "type": "rectangle", "ref": "area", "x": 10, "y": 20, "width": 100, "height": 60, "color": "#ff0000" },
+    { "op": "move", "ref": "area", "dx": 5, "dy": 10 },
+    { "op": "add", "type": "average", "ref": "mask", "x": 20, "y": 30, "width": 40, "height": 30 },
+    { "op": "reorder", "ref": "mask", "position": "front" }
+  ]
+}

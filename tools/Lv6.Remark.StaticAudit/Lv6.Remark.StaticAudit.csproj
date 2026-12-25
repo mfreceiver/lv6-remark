@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 架构边界门禁工具（D129）：Roslyn 分析器与 MSBuild 回执任务在同一个程序集里。不进 lv6-remark.sln，不进入应用与发布包。 -->
+
+  <PropertyGroup>
+    <!-- 分析器以 netstandard2.0 为目标（D129 裁定）：编译器把它加载进自己的程序集加载上下文。 -->
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <!-- netstandard2.0 的默认语言版本是 7.3；分析器代码用 C# 12 语法（文件范围命名空间、模式匹配、元组）。 -->
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Lv6.Remark.StaticAudit</AssemblyName>
+    <RootNamespace>Lv6.Remark.StaticAudit</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- 分析器发行登记（AnalyzerReleases.Unshipped.md 的 `## Release x.y.z`）必须等于程序集版本，所以这里固定工具自己的版本，不跟随 Directory.Build.props 的产品版本。 -->
+    <Version>1.0.0</Version>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Roslyn 语义分析：由编译器进程加载，按各工程的真实编译提取分层事实。版本在仓库根 Directory.Packages.props 集中登记。 -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+    <!-- 仅编译期：MSBuild 任务契约（ITask / ITaskItem），供 Audit.targets 写构建回执；运行时用 MSBuild 宿主自己的那份。 -->
+    <PackageReference Include="Microsoft.Build.Framework" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 分析器发行登记：EnforceExtendedAnalyzerRules 要求每条规则登记在发行文件里（RS2008）。 -->
+    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+  </ItemGroup>
+
+</Project>

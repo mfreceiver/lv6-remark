@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="using:Lv6.Remark.Localization"
+             x:Class="Lv6.Remark.Presentation.Controls.AnnotationListPanel">
+    <UserControl.Styles>
+        <Style Selector="Border.annotation-row">
+            <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}"/>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}"/>
+            </Style>
+            <Style Selector="^.selected">
+                <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}"/>
+            </Style>
+            <Style Selector="^.selected:pointerover">
+                <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}"/>
+            </Style>
+        </Style>
+        <Style Selector="ToggleButton.annotation-label">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Padding" Value="{DynamicResource PaddingControlCompact}"/>
+            <Style Selector="^:pointerover, ^:pressed, ^:disabled, ^:checked,
+                             ^:checked:pointerover, ^:checked:pressed">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+            </Style>
+        </Style>
+        <Style Selector="Border.annotation-grip">
+            <Setter Property="Width" Value="{DynamicResource ControlHeightS}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Style Selector="^ theming|AppIcon">
+                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            </Style>
+            <Style Selector="^:disabled theming|AppIcon">
+                <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}"/>
+            </Style>
+        </Style>
+        <Style Selector="Border.annotation-row:pointerover Border.annotation-grip:not(:disabled) theming|AppIcon">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="32,*,Auto">
+        <Grid ColumnDefinitions="*,Auto" Margin="{DynamicResource PaddingControlCompact}">
+            <TextBlock Text="{x:Static res:Strings.AnnotationList_Title}" Classes="subtitle"
+                       VerticalAlignment="Center"/>
+            <TextBlock x:Name="AnnotationCountText" Grid.Column="1" Classes="caption"
+                       VerticalAlignment="Center"/>
+        </Grid>
+        <Grid Grid.Row="1" x:Name="ListViewport" ClipToBounds="True">
+            <ScrollViewer x:Name="RowScrollViewer" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="Rows" Spacing="{DynamicResource SpacingXXS}"
+                            Margin="{DynamicResource PaddingControlCompact}"/>
+            </ScrollViewer>
+            <TextBlock x:Name="EmptyHint" Text="{x:Static res:Strings.Review_AnnotationEmpty}"
+                       Margin="8" TextWrapping="Wrap" Classes="caption"/>
+            <Canvas IsHitTestVisible="False">
+                <Border x:Name="InsertionIndicator" Classes="annotation-insertion" IsVisible="False"/>
+            </Canvas>
+        </Grid>
+        <TextBlock Grid.Row="2" x:Name="OrderHint" Text="{x:Static res:Strings.Review_AnnotationOrder}"
+                   Margin="8,2,8,4" TextWrapping="Wrap" Classes="caption"/>
+    </Grid>
+</UserControl>

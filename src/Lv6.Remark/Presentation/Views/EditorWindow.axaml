@@ -1,0 +1,118 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:Lv6.Remark.Presentation.ViewModels"
+        xmlns:views="using:Lv6.Remark.Presentation.Views"
+        xmlns:res="using:Lv6.Remark.Localization"
+        xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
+        UseLayoutRounding="True"
+        x:Class="Lv6.Remark.Presentation.Views.EditorWindow"
+        x:DataType="vm:MainViewModel"
+        Title="{Binding WindowTitle}"
+        Width="1280" Height="800" MinWidth="780" MinHeight="460"
+        Icon="avares://Lv6.Remark/Assets/app-icon.ico"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized">
+
+    <Window.Resources>
+        <Button x:Key="ReturnToBrowserButton" Name="ReturnToBrowserButton" IsVisible="False"
+                Classes="ghost editor-action document-action"
+                Click="OnReturnToBrowser"
+                ToolTip.Tip="{x:Static res:Strings.EditorWindow_ReturnToBrowserHint}"
+                AutomationProperties.Name="{x:Static res:Strings.EditorWindow_ReturnToBrowser}">
+            <StackPanel>
+                <theming:AppIcon Data="{DynamicResource Icon_Grid}"/>
+                <TextBlock Text="{x:Static res:Strings.EditorWindow_ReturnShort}"/>
+            </StackPanel>
+        </Button>
+    </Window.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+        <views:EditorView Name="EditorViewControl"/>
+        <Border Grid.Row="1" x:Name="NavigationStatusBar"
+                Classes="status-bar" Height="NaN" MinHeight="{DynamicResource StatusBarHeight}"
+                Padding="{DynamicResource PaddingControl}"
+                IsEnabled="{Binding !IsModalOpen}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                            Spacing="{DynamicResource SpacingXS}" IsVisible="{Binding HasPreviewImage}">
+                    <Border x:Name="StatusZoomControl" Classes="zoom-stepper" VerticalAlignment="Center">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Classes="compact ghost icon-action" Command="{Binding ZoomOutCommand}"
+                                        ToolTip.Tip="{x:Static res:Strings.EditorStatus_ZoomOut}"
+                                        AutomationProperties.Name="{x:Static res:Strings.EditorStatus_ZoomOut}">
+                                    <theming:AppIcon Data="{DynamicResource Icon_Minus}"/>
+                                </Button>
+                                <Button Classes="compact ghost zoom-readout" x:Name="StatusZoomButton"
+                                        Content="{Binding Zoom, StringFormat='{}{0:0%}'}"
+                                        ToolTip.Tip="{x:Static res:Strings.EditorView_ZoomCtrlWheel}"
+                                        AutomationProperties.Name="{x:Static res:Strings.ZoomPickerDropdown_Name}">
+                                    <Button.Flyout>
+                                        <MenuFlyout Placement="TopEdgeAlignedRight">
+                                            <MenuItem Header="{x:Static res:Strings.ZoomPickerDropdown_ZoomtoFit}" Command="{Binding ZoomToFitCommand}"/>
+                                            <MenuItem Header="{x:Static res:Strings.EditorStatus_ActualSize}" Command="{Binding ResetZoomCommand}"/>
+                                            <Separator/>
+                                            <MenuItem Header="25%" Tag="0.25" Click="OnStatusZoomLevel"/>
+                                            <MenuItem Header="50%" Tag="0.5" Click="OnStatusZoomLevel"/>
+                                            <MenuItem Header="75%" Tag="0.75" Click="OnStatusZoomLevel"/>
+                                            <MenuItem Header="125%" Tag="1.25" Click="OnStatusZoomLevel"/>
+                                            <MenuItem Header="150%" Tag="1.5" Click="OnStatusZoomLevel"/>
+                                            <MenuItem Header="200%" Tag="2" Click="OnStatusZoomLevel"/>
+                                            <MenuItem Header="300%" Tag="3" Click="OnStatusZoomLevel"/>
+                                            <MenuItem Header="400%" Tag="4" Click="OnStatusZoomLevel"/>
+                                        </MenuFlyout>
+                                    </Button.Flyout>
+                                </Button>
+                                <Button Classes="compact ghost icon-action" Command="{Binding ZoomInCommand}"
+                                        ToolTip.Tip="{x:Static res:Strings.EditorStatus_ZoomIn}"
+                                        AutomationProperties.Name="{x:Static res:Strings.EditorStatus_ZoomIn}">
+                                    <theming:AppIcon Data="{DynamicResource Icon_Plus}"/>
+                                </Button>
+                            </StackPanel>
+                            <Border Classes="zoom-stepper-outline" IsHitTestVisible="False"/>
+                        </Grid>
+                    </Border>
+                    <RadioButton x:Name="StatusActualSize" Classes="option-toggle compact" VerticalAlignment="Center" GroupName="EditorZoomMode"
+                                 Content="{x:Static res:Strings.Review_ActualSize}"
+                                 ToolTip.Tip="{x:Static res:Strings.EditorStatus_ActualSizeHint}"
+                                 AutomationProperties.Name="{x:Static res:Strings.EditorStatus_ActualSizeHint}"
+                                 IsChecked="{Binding IsActualSizeZoom, Mode=OneWay}" Command="{Binding ResetZoomCommand}"/>
+                    <RadioButton x:Name="StatusFit" Classes="option-toggle compact" VerticalAlignment="Center" GroupName="EditorZoomMode"
+                                 Content="{x:Static res:Strings.EditorStatus_Fit}"
+                                 ToolTip.Tip="{x:Static res:Strings.ZoomPickerDropdown_ZoomtoFit}"
+                                 AutomationProperties.Name="{x:Static res:Strings.ZoomPickerDropdown_ZoomtoFit}"
+                                 IsChecked="{Binding IsFitZoom, Mode=OneWay}" Command="{Binding ZoomToFitCommand}"/>
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Left" x:Name="ImageStatus" Classes="caption"
+                           Margin="{DynamicResource PaddingControl}" VerticalAlignment="Center"/>
+                <!-- 筛选结果队列的进度与出口（D154）：只在从浏览筛选结果打开时可见；队列上一张/下一张与 Ctrl+←/→、鼠标侧键共用同一个邻项计算，首尾禁用、不循环。 -->
+                <StackPanel DockPanel.Dock="Left" x:Name="QueueStatusBar" Orientation="Horizontal"
+                            Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource PaddingControl}"
+                            VerticalAlignment="Center" IsVisible="False">
+                    <Button Classes="compact ghost icon-action" x:Name="QueuePreviousButton" Click="OnQueuePrevious"
+                            ToolTip.Tip="{x:Static res:Strings.Workflow_QueuePreviousHint}"
+                            AutomationProperties.Name="{x:Static res:Strings.Workflow_QueuePrevious}">
+                        <theming:AppIcon Data="{DynamicResource Icon_ChevronLeft}"/>
+                    </Button>
+                    <TextBlock x:Name="QueueProgress" Classes="caption" VerticalAlignment="Center"
+                               AutomationProperties.LiveSetting="Polite"/>
+                    <Button Classes="compact ghost icon-action" x:Name="QueueNextButton" Click="OnQueueNext"
+                            ToolTip.Tip="{x:Static res:Strings.Workflow_QueueNextHint}"
+                            AutomationProperties.Name="{x:Static res:Strings.Workflow_QueueNext}">
+                        <theming:AppIcon Data="{DynamicResource Icon_ChevronRight}"/>
+                    </Button>
+                    <Button Classes="compact ghost" x:Name="QueueExitButton" Click="OnQueueExit"
+                            Content="{x:Static res:Strings.Workflow_QueueExit}"
+                            ToolTip.Tip="{x:Static res:Strings.Workflow_QueueExitHint}"
+                            AutomationProperties.Name="{x:Static res:Strings.Workflow_QueueExit}"/>
+                </StackPanel>
+                <TextBlock x:Name="NavigationStatus" Classes="caption" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding #NavigationStatus.Text}"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+
+</Window>

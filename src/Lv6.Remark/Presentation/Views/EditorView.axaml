@@ -1,0 +1,247 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Lv6.Remark.Presentation.ViewModels"
+             xmlns:converters="using:Lv6.Remark.Presentation.Converters"
+             xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+             xmlns:controls="using:Lv6.Remark.Presentation.Controls"
+             xmlns:settings="using:Lv6.Remark.Presentation.Settings"
+             xmlns:res="using:Lv6.Remark.Localization"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+             x:Class="Lv6.Remark.Presentation.Views.EditorView"
+             x:Name="EditorViewRoot"
+             x:DataType="vm:MainViewModel"
+             Focusable="True">
+
+    <UserControl.Styles>
+        <Style Selector="Grid.canvas-viewport">
+            <Setter Property="Margin" Value="8"/>
+        </Style>
+        <!-- 内置工具栏固定在编辑区左侧与顶部：画布从工具栏和顶栏之外开始，不被遮挡。 -->
+        <Style Selector="Grid.canvas-viewport.built-in.with-tools">
+            <Setter Property="Margin" Value="{DynamicResource EditorWorkspaceMargin}"/>
+        </Style>
+        <Style Selector="ScrollViewer#CanvasScrollViewer">
+            <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Style Selector="^.fit">
+                <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+                <Setter Property="VerticalScrollBarVisibility" Value="Disabled"/>
+            </Style>
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <converters:EqualsConverter x:Key="EqualsConverter" />
+
+            <ContextMenu x:Key="EditorContextMenu"
+                         Placement="Pointer"
+                         Cursor="Arrow">
+                <MenuItem Header="{x:Static res:Strings.ContextMenu_Undo}" Command="{Binding UndoCommand}" InputGesture="Ctrl+Z">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_Undo}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{x:Static res:Strings.ContextMenu_Redo}" Command="{Binding RedoCommand}" InputGesture="Ctrl+Y">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_Redo}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+
+                <Separator/>
+
+                <MenuItem Header="{x:Static res:Strings.ContextMenu_Cut}" Command="{Binding CutAnnotationCommand}" InputGesture="Ctrl+X">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_Cut}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{x:Static res:Strings.ContextMenu_Copy}" Command="{Binding CopyAnnotationCommand}" InputGesture="Ctrl+C">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_Copy}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{x:Static res:Strings.ContextMenu_Paste}" Command="{Binding PasteCommand}" InputGesture="Ctrl+V">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_Paste}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{x:Static res:Strings.ContextMenu_Duplicate}" Command="{Binding DuplicateSelectedCommand}" InputGesture="Ctrl+D">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_Duplicate}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+
+                <MenuItem Header="{x:Static res:Strings.ContextMenu_CopyImage}" Command="{Binding CopyCommand}"/>
+
+                <Separator/>
+
+                <MenuItem Classes="danger" Header="{x:Static res:Strings.ContextMenu_Delete}" Command="{Binding DeleteSelectedCommand}" InputGesture="Delete">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_Delete}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+
+                <Separator/>
+
+                <MenuItem x:Name="CycleSelectionItem" Header="循环选择" InputGesture="Tab" Click="OnCycleSelectionClick"/>
+                <MenuItem x:Name="BringToFrontItem" Header="{x:Static res:Strings.ContextMenu_BringToFront}" Command="{Binding BringToFrontCommand}" InputGesture="Home">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_BringToFront}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="BringForwardItem" Header="{x:Static res:Strings.ContextMenu_BringForward}" Command="{Binding BringForwardCommand}" InputGesture="PageUp">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_BringForward}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="SendBackwardItem" Header="{x:Static res:Strings.ContextMenu_SendBackward}" Command="{Binding SendBackwardCommand}" InputGesture="PageDown">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_SendBackward}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="SendToBackItem" Header="{x:Static res:Strings.ContextMenu_SendToBack}" Command="{Binding SendToBackCommand}" InputGesture="End">
+                    <MenuItem.Icon>
+                        <theming:AppIcon Data="{DynamicResource Icon_SendToBack}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+
+            </ContextMenu>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+
+        <!-- Image workspace and editor options -->
+        <Grid ColumnDefinitions="*,Auto" Background="{DynamicResource CanvasBackgroundBrush}">
+
+            <!-- Central Preview Canvas -->
+            <Grid Grid.Column="0" RowDefinitions="*,Auto" Classes="canvas-viewport"
+                Classes.built-in="{Binding #EditorViewRoot.UseBuiltInToolbars}"
+                Classes.with-tools="{Binding ShowToolbars}">
+                <ScrollViewer Grid.Row="0" Name="CanvasScrollViewer"
+                              Background="Transparent"
+                              Classes.fit="{Binding IsFitZoom}"
+                              ScrollChanged="OnCanvasScrollChanged"
+                              SizeChanged="OnCanvasSizeChanged"
+                              PointerPressed="OnScrollViewerPointerPressed"
+                              PointerMoved="OnScrollViewerPointerMoved"
+                              PointerReleased="OnScrollViewerPointerReleased">
+                    <LayoutTransformControl HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <LayoutTransformControl.LayoutTransform>
+                            <ScaleTransform ScaleX="{Binding EffectiveZoom}" ScaleY="{Binding EffectiveZoom}" />
+                        </LayoutTransformControl.LayoutTransform>
+                        <!-- Main Canvas Container with Checkered Background and Shadow -->
+                        <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <!-- Checkered Background -->
+                            <Border BorderThickness="1"
+                                    BorderBrush="{DynamicResource BorderDefaultBrush}"
+                                    Background="{DynamicResource CheckerBrush}"/>
+
+                            <Border x:Name="PreviewFrame"
+                                    IsVisible="{Binding HasPreviewImage}"
+                                    PointerPressed="OnCanvasPointerPressed">
+                                <Grid Name="CanvasContainer"
+                                      Background="Transparent"
+                                      Width="{Binding ImageWidth}"
+                                      Height="{Binding ImageHeight}">
+                                    <controls:SKCanvasControl Name="CanvasControl"/>
+                                    <Canvas Name="AnnotationCanvas"
+                                            Background="Transparent"
+                                            Cursor="Arrow"
+                                            PointerMoved="OnCanvasPointerMoved"
+                                            PointerReleased="OnCanvasPointerReleased"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </LayoutTransformControl>
+                </ScrollViewer>
+
+                <Canvas Grid.Row="0" Name="OverlayHost"
+                        ClipToBounds="False"
+                        Panel.ZIndex="10">
+                    <Canvas Name="OverlayCanvas"
+                            Width="0"
+                            Height="0"
+                            ClipToBounds="False"
+                            IsHitTestVisible="True"
+                            Cursor="Arrow"
+                            PointerPressed="OnCanvasPointerPressed"
+                            PointerMoved="OnCanvasPointerMoved"
+                            PointerReleased="OnCanvasPointerReleased">
+                    </Canvas>
+                </Canvas>
+
+                <controls:AnnotationFeedbackOverlay Grid.Row="0" Name="FeedbackOverlay"
+                                                    IsHitTestVisible="False"
+                                                    ClipToBounds="True"
+                                                    ZIndex="11"/>
+                <controls:ToastHost x:Name="ToastHost" Grid.Row="0" Service="{Binding Toast}" ZIndex="28"/>
+                <controls:ShortcutHintBar Grid.Row="1" x:Name="ShortcutHints"
+                                          VerticalAlignment="Bottom"/>
+            </Grid>
+
+            <Border Grid.Column="1" x:Name="RightSidebar" Classes="editor-sidebar"
+                    IsHitTestVisible="False">
+                <Grid>
+                    <Button x:Name="CollapsedPropertiesButton" Classes="ghost icon-action"
+                            IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Top"
+                            Click="OnToggleProperties"
+                            ToolTip.Tip="{x:Static res:Strings.Sidebar_ExpandProperties}"
+                            AutomationProperties.Name="{x:Static res:Strings.Sidebar_ExpandProperties}">
+                        <theming:AppIcon Data="{DynamicResource Icon_Sidebar}"/>
+                    </Button>
+                    <Panel x:Name="SidebarContent" IsVisible="False">
+                        <Grid x:Name="PropertiesAndAnnotations"
+                              IsVisible="{Binding !IsOptionsPanelOpen}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="3*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="2*" MinHeight="32"/>
+                            </Grid.RowDefinitions>
+                            <Panel x:Name="PropertyPanelSlot"/>
+                            <GridSplitter Grid.Row="1" x:Name="AnnotationListSplitter"
+                                          HorizontalAlignment="Stretch"
+                                          ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                                          AutomationProperties.Name="{x:Static res:Strings.AnnotationList_Resize}"/>
+                            <controls:AnnotationListPanel Grid.Row="2" x:Name="AnnotationList"/>
+                        </Grid>
+                        <settings:SettingsPanel x:Name="ApplicationSettings" IsVisible="False"/>
+                    </Panel>
+                </Grid>
+            </Border>
+            <!-- 内置工具栏的宿主放在画布列：顶栏从左侧工具栏延伸到右侧属性栏，止于属性栏。 -->
+            <ContentControl x:Name="BuiltInToolbarsHost" Grid.Column="0"/>
+        </Grid>
+
+        <Border x:Name="InteractionCaptureLayer"
+                Background="Transparent"
+                IsVisible="False"
+                IsHitTestVisible="False"
+                Cursor="Arrow"
+                ZIndex="25"
+                PointerCaptureLost="OnInteractionCaptureLost"
+                PointerPressed="OnCanvasPointerPressed"
+                PointerMoved="OnCanvasPointerMoved"
+                PointerReleased="OnCanvasPointerReleased"/>
+
+        <!-- Editor-owned dialogs only. App dialogs use the shell card so they stay opaque. -->
+        <Border x:Name="EditorModalOverlay"
+                Classes="modal-scrim"
+                IsVisible="{Binding IsEditorModalOpen}"
+                IsHitTestVisible="True">
+            <Grid>
+                <!-- Click outside to close -->
+                <Border Background="Transparent"
+                        PointerPressed="OnModalBackgroundPressed"/>
+
+                <!-- Modal Content -->
+                <ContentControl x:Name="EditorModalContentHost"
+                                Content="{Binding EditorModalContent}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

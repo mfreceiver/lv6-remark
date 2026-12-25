@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 覆盖率采集专用设置（D117）：RunConfiguration 与 test.runsettings 保持一致，改动时两份同步。
+     runsettings 只要声明了 DataCollectionRunSettings，VSTest 即使未显式请求采集也会采集，所以不并入 test.runsettings。 -->
+<RunSettings>
+  <RunConfiguration>
+    <TargetPlatform>x64</TargetPlatform>
+    <TreatNoTestsAsError>true</TreatNoTestsAsError>
+    <!-- 区域固定为 C：fontconfig 的回退字体顺序随 LANG/LC_ALL 变化，会使快照基线因终端而异。 -->
+    <EnvironmentVariables>
+      <LC_ALL>C</LC_ALL>
+      <LANG>C</LANG>
+      <LC_CTYPE>C</LC_CTYPE>
+    </EnvironmentVariables>
+  </RunConfiguration>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Format>cobertura,json</Format>
+          <!-- D176：门禁只使用命中状态，保留全部插桩点，不累计执行频次。 -->
+          <SingleHit>true</SingleHit>
+          <!-- 测试程序集只运行、不参与统计；不要按 CompilerGeneratedAttribute 排除，否则异步的保存流程会被漏计。 -->
+          <Exclude>[Lv6.Remark.Tests]*,[Lv6.Remark.Tiff.Tests]*</Exclude>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

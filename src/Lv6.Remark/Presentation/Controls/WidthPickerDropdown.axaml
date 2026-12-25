@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:res="using:Lv6.Remark.Localization"
+             xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+             mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="40"
+             x:Class="Lv6.Remark.Presentation.Controls.WidthPickerDropdown"
+             x:Name="WidthPickerDropdownRoot">
+    <Grid>
+        <!-- Dropdown Button -->
+        <Button x:Name="DropdownButton" Classes="picker-trigger"
+                Classes.open="{Binding #WidthPopup.IsOpen}"
+                ToolTip.Tip="{Binding #WidthPickerDropdownRoot.SelectedWidth, StringFormat={x:Static res:Strings.PropertyPanel_PixelValue}}"
+                Click="OnDropdownButtonClick"
+                MinWidth="60"
+                HorizontalContentAlignment="Stretch">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <!-- Width Preview Circle -->
+                <Grid Grid.Column="0"
+                      Width="24"
+                      Height="24"
+                      ClipToBounds="True"
+                      VerticalAlignment="Center"
+                      Margin="0,0,4,0">
+                    <Ellipse IsVisible="{Binding #WidthPickerDropdownRoot.HasPositiveWidth}"
+                             Width="{Binding SelectedWidth, ElementName=WidthPickerDropdownRoot}"
+                             Height="{Binding SelectedWidth, ElementName=WidthPickerDropdownRoot}"
+                             MaxWidth="{DynamicResource IconSizeL}" MaxHeight="{DynamicResource IconSizeL}"
+                             Fill="{DynamicResource TextSecondaryBrush}"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"/>
+                    <TextBlock x:Name="ZeroWidthPreview" Classes="caption"
+                               IsVisible="{Binding !#WidthPickerDropdownRoot.HasPositiveWidth}"
+                               Text="0" Foreground="{DynamicResource TextSecondaryBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+
+                <!-- Spacer -->
+                <Border Grid.Column="1"/>
+
+                <!-- Chevron Icon -->
+                <theming:AppIcon Grid.Column="2"
+                           Classes="dropdown-chevron"
+                           Classes.open="{Binding #WidthPopup.IsOpen}"
+                           Data="{DynamicResource Icon_ChevronDown}"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Button>
+
+        <!-- Popup -->
+        <Popup WindowManagerAddShadowHint="False" x:Name="WidthPopup"
+               PlacementTarget="{Binding #DropdownButton}"
+               Placement="Bottom"
+               IsLightDismissEnabled="True"
+               VerticalOffset="4">
+            <Border Classes="flyout-surface popup-surface"
+                    Classes.open="{Binding #WidthPopup.IsOpen}">
+                <ItemsControl ItemsSource="{Binding WidthOptions, ElementName=WidthPickerDropdownRoot}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="5"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:Int32">
+                            <Button Width="32"
+                                    Height="32"
+                                    Padding="0"
+                                    Classes="picker-item picker-grid"
+                                    Click="OnWidthSelected"
+                                    CommandParameter="{Binding .}"
+                                    ToolTip.Tip="{Binding ., StringFormat={x:Static res:Strings.PropertyPanel_PixelValue}}">
+                                <Grid Width="24" Height="24">
+                                    <Ellipse Width="{Binding .}"
+                                             Height="{Binding .}"
+                                             Fill="{DynamicResource TextSecondaryBrush}"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

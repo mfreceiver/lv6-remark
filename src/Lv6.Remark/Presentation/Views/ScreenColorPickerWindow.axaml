@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        UseLayoutRounding="True"
+        x:Class="Lv6.Remark.Presentation.Views.ScreenColorPickerWindow"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowDecorations="None"
+        Topmost="True"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        FontFamily="{DynamicResource FontFamilyUI}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <!-- The capture surface stays transparent so the target pixels remain visible. -->
+    <Canvas x:Name="PickerSurface"
+            Background="Transparent">
+        <Border x:Name="PickerPreview"
+            Width="128"
+            Height="52"
+            Padding="8"
+            Classes="flyout-surface"
+            IsHitTestVisible="False">
+            <Grid ColumnDefinitions="36,*" ColumnSpacing="8">
+                <Border x:Name="ColorPreview"
+                        Width="36"
+                        Height="36"
+                        CornerRadius="{DynamicResource RadiusM}"
+                        BorderBrush="{DynamicResource BorderDefaultBrush}"
+                        BorderThickness="1"/>
+
+                <TextBlock x:Name="HexText"
+                           Grid.Column="1"
+                           Text="#000000"
+                           Classes="mono"
+                           FontSize="{DynamicResource FontSizeBody}"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Canvas>
+</Window>

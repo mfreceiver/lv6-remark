@@ -1,0 +1,47 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Configurations>Debug;Release</Configurations>
+  </PropertyGroup>
+  <!-- .NET SDK 只允许自包含发布启用 ILLink。CLI 仅在裁剪求值期间临时切换，
+       发布仍按框架依赖输出；退出 PrepareForILLink 后恢复原值。 -->
+  <!-- 共享编辑器与 TIFF 程序集保留原样且不参与 ILLink 分析：它们自身带有大量
+       反射/JSON 路径的裁剪警告，而 CLI 不需要裁剪它们。设计器支持不随 CLI 发布。 -->
+  <Target Name="_Lv6ExcludeUntrimmedAssemblies"
+          AfterTargets="_ComputeAssembliesToPostprocessOnPublish"
+          BeforeTargets="_ComputeManagedAssemblyToLink"
+          Condition="'$(Lv6FrameworkDependentTrim)' == 'true' and '$(PublishTrimmed)' == 'true' and '$(SelfContained)' != 'true'">
+    <ItemGroup>
+      <ResolvedFileToPublish Condition="'%(Filename)' == 'Lv6.Remark' or '%(Filename)' == 'Lv6.Remark.Tiff'">
+        <PostprocessAssembly>false</PostprocessAssembly>
+      </ResolvedFileToPublish>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Filename)' == 'Avalonia.DesignerSupport'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="_Lv6AllowFrameworkDependentTrim"
+          AfterTargets="_ComputeManagedAssemblyToLink"
+          BeforeTargets="PrepareForILLink"
+          Condition="'$(Lv6FrameworkDependentTrim)' == 'true' and '$(PublishTrimmed)' == 'true' and '$(SelfContained)' != 'true'">
+    <PropertyGroup>
+      <_Lv6OriginalSelfContained>$(SelfContained)</_Lv6OriginalSelfContained>
+      <SelfContained>true</SelfContained>
+    </PropertyGroup>
+    <ItemGroup>
+      <ManagedAssemblyToLink Condition="'%(Filename)' != 'lv6-remark-cli' and '%(Filename)' != 'Avalonia.Headless'">
+        <TrimMode>copy</TrimMode>
+      </ManagedAssemblyToLink>
+    </ItemGroup>
+  </Target>
+  <Target Name="_Lv6RestoreFrameworkDependentTrim"
+          AfterTargets="PrepareForILLink"
+          Condition="'$(Lv6FrameworkDependentTrim)' == 'true' and '$(PublishTrimmed)' == 'true' and '$(_Lv6OriginalSelfContained)' != 'true'">
+    <PropertyGroup>
+      <SelfContained>$(_Lv6OriginalSelfContained)</SelfContained>
+    </PropertyGroup>
+  </Target>
+</Project>

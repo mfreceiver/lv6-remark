@@ -1,0 +1,2670 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AnnotationToolbar_DeleteDelete" xml:space="preserve">
+    <value>删除所选标注（Delete）</value>
+  </data>
+  <data name="AnnotationToolbar_RedoCtrlY" xml:space="preserve">
+    <value>重做（Ctrl+Y）</value>
+  </data>
+  <data name="AnnotationToolbar_UndoCtrlZ" xml:space="preserve">
+    <value>撤销（Ctrl+Z）</value>
+  </data>
+  <data name="EditorView_SaveimageasEllipsisCtrlShiftS" xml:space="preserve">
+    <value>另存为…（Ctrl+Shift+S）</value>
+  </data>
+  <data name="EditorView_SaveimageCtrlS" xml:space="preserve">
+    <value>保存（Ctrl+S）</value>
+  </data>
+  <data name="EditorView_ZoomCtrlWheel" xml:space="preserve">
+    <value>缩放（Ctrl + 滚轮）</value>
+  </data>
+  <data name="ZoomPickerDropdown_ZoomtoFit" xml:space="preserve">
+    <value>适应窗口</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Select" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Rectangle" xml:space="preserve">
+    <value>矩形</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Ellipse" xml:space="preserve">
+    <value>椭圆</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Line" xml:space="preserve">
+    <value>直线</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Arrow" xml:space="preserve">
+    <value>箭头</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Freehand" xml:space="preserve">
+    <value>画笔</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Text" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_SpeechBalloon" xml:space="preserve">
+    <value>气泡</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Step" xml:space="preserve">
+    <value>编号</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Highlight" xml:space="preserve">
+    <value>高亮</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Blur" xml:space="preserve">
+    <value>模糊</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Pixelate" xml:space="preserve">
+    <value>马赛克</value>
+  </data>
+  <data name="BorderStyleDisplayConverter_Solid" xml:space="preserve">
+    <value>实线</value>
+  </data>
+  <data name="BorderStyleDisplayConverter_Dash" xml:space="preserve">
+    <value>虚线</value>
+  </data>
+  <data name="BorderStyleDisplayConverter_Dot" xml:space="preserve">
+    <value>点线</value>
+  </data>
+  <data name="BorderStyleDisplayConverter_DashDot" xml:space="preserve">
+    <value>点划线</value>
+  </data>
+  <data name="BorderStyleDisplayConverter_DashDotDot" xml:space="preserve">
+    <value>双点划线</value>
+  </data>
+  <data name="ArrowStyleDisplayNameConverter_Classic" xml:space="preserve">
+    <value>经典</value>
+  </data>
+  <data name="ArrowStyleDisplayNameConverter_Modern" xml:space="preserve">
+    <value>现代</value>
+  </data>
+  <data name="ArrowStyleDisplayNameConverter_Double" xml:space="preserve">
+    <value>双箭头</value>
+  </data>
+  <data name="ArrowStyleDisplayNameConverter_Basic" xml:space="preserve">
+    <value>基本</value>
+  </data>
+  <data name="ArrowStyleDisplayNameConverter_Line" xml:space="preserve">
+    <value>直线</value>
+  </data>
+  <data name="TextHorizontalAlignmentHelper_Left" xml:space="preserve">
+    <value>左对齐</value>
+  </data>
+  <data name="TextHorizontalAlignmentHelper_Center" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="TextHorizontalAlignmentHelper_Right" xml:space="preserve">
+    <value>右对齐</value>
+  </data>
+  <data name="MainViewModel_ImageOpened" xml:space="preserve">
+    <value>已打开图片。</value>
+  </data>
+  <data name="MainViewModel_FilePathFormat" xml:space="preserve">
+    <value>文件路径：{0}</value>
+  </data>
+  <data name="MainViewModel_HideToolbars" xml:space="preserve">
+    <value>隐藏工具栏</value>
+  </data>
+  <data name="MainViewModel_ShowToolbars" xml:space="preserve">
+    <value>显示工具栏</value>
+  </data>
+  <data name="MainViewModel_NoImage" xml:space="preserve">
+    <value>无图片</value>
+  </data>
+  <data name="MainViewModel_ImageCopiedToClipboard" xml:space="preserve">
+    <value>图像已复制到剪贴板。</value>
+  </data>
+  <data name="EditorView_OpenImage" xml:space="preserve">
+    <value>打开图片</value>
+  </data>
+  <data name="Application_Name" xml:space="preserve">
+    <value>六级截图标注工具</value>
+  </data>
+  <data name="BrowserWindow_Title" xml:space="preserve">
+    <value>六级截图标注工具 — 浏览</value>
+  </data>
+  <data name="BrowserWindow_TitleLabel" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="BrowserWindow_TitleWithFolderFormat" xml:space="preserve">
+    <value>六级截图标注工具 — 浏览 — {0}</value>
+  </data>
+  <data name="EditorWindow_ReadOnlySuffix" xml:space="preserve">
+    <value>（只读）</value>
+  </data>
+  <data name="ColorPickerPanel_PickFromScreen" xml:space="preserve">
+    <value>屏幕取色</value>
+  </data>
+  <data name="StepTypeDisplayConverter_Numeric" xml:space="preserve">
+    <value>数字</value>
+  </data>
+  <data name="StepTypeDisplayConverter_UppercaseLetter" xml:space="preserve">
+    <value>大写字母</value>
+  </data>
+  <data name="StepTypeDisplayConverter_LowercaseLetter" xml:space="preserve">
+    <value>小写字母</value>
+  </data>
+  <data name="StepTypeDisplayConverter_UppercaseRoman" xml:space="preserve">
+    <value>大写罗马数字</value>
+  </data>
+  <data name="StepTypeDisplayConverter_LowercaseRoman" xml:space="preserve">
+    <value>小写罗马数字</value>
+  </data>
+  <data name="AnnotationToolbar_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="AnnotationToolbar_SaveAs" xml:space="preserve">
+    <value>另存为…</value>
+  </data>
+  <data name="PropertyPanel_Title" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="PropertyPanel_SelectedCount" xml:space="preserve">
+    <value>已选 {0} 个</value>
+  </data>
+  <data name="PropertyPanel_MultipleSelectionHint" xml:space="preserve">
+    <value>按 Delete 删除所选标注，或按方向键微移。</value>
+  </data>
+  <data name="PropertyPanel_EmptyHint" xml:space="preserve">
+    <value>请选择标注以查看属性</value>
+  </data>
+  <data name="PropertyPanel_TextColor" xml:space="preserve">
+    <value>文字颜色</value>
+  </data>
+  <data name="PropertyPanel_BorderStyle" xml:space="preserve">
+    <value>线型</value>
+  </data>
+  <data name="PropertyPanel_CornerRadius" xml:space="preserve">
+    <value>圆角半径</value>
+  </data>
+  <data name="PropertyPanel_FontFamily" xml:space="preserve">
+    <value>字体</value>
+  </data>
+  <data name="PropertyPanel_TextAlignment" xml:space="preserve">
+    <value>水平对齐</value>
+  </data>
+  <data name="PropertyPanel_ArrowStyle" xml:space="preserve">
+    <value>箭头样式</value>
+  </data>
+  <data name="PropertyPanel_FontSize" xml:space="preserve">
+    <value>字号</value>
+  </data>
+  <data name="PropertyPanel_Bold" xml:space="preserve">
+    <value>加粗</value>
+  </data>
+  <data name="PropertyPanel_StepType" xml:space="preserve">
+    <value>编号样式</value>
+  </data>
+  <data name="PropertyPanel_StepNumberHint" xml:space="preserve">
+    <value>删除编号后，后续编号会依次减一</value>
+  </data>
+  <data name="PropertyPanel_NextNumber" xml:space="preserve">
+    <value>下一编号</value>
+  </data>
+  <data name="PropertyPanel_CurrentNumber" xml:space="preserve">
+    <value>当前编号</value>
+  </data>
+  <data name="EditorView_NumberRangeExhausted" xml:space="preserve">
+    <value>编号已达最大值。请调低下一编号后重试。</value>
+  </data>
+  <data name="EditorView_AnnotationLimitReached" xml:space="preserve">
+    <value>标注数量已达上限，无法复制编号。</value>
+  </data>
+  <data name="PropertyPanel_EffectType" xml:space="preserve">
+    <value>效果类型</value>
+  </data>
+  <data name="PropertyPanel_EffectSampleHint" xml:space="preserve">
+    <value>效果只从底图取样</value>
+  </data>
+  <data name="PropertyPanel_Average" xml:space="preserve">
+    <value>均色</value>
+  </data>
+  <data name="History_AddAverage" xml:space="preserve">
+    <value>添加均色</value>
+  </data>
+  <data name="PropertyPanel_Pixelate" xml:space="preserve">
+    <value>马赛克</value>
+  </data>
+  <data name="PropertyPanel_TextBackgroundColor" xml:space="preserve">
+    <value>底色</value>
+  </data>
+  <data name="PropertyPanel_TextPadding" xml:space="preserve">
+    <value>内边距</value>
+  </data>
+  <data name="PropertyPanel_ShowTextBackgroundBorder" xml:space="preserve">
+    <value>显示底框边框</value>
+  </data>
+  <data name="PropertyPanel_TextBackgroundBorderWidth" xml:space="preserve">
+    <value>边框</value>
+  </data>
+  <data name="PropertyPanel_ShowTail" xml:space="preserve">
+    <value>显示尾部</value>
+  </data>
+  <data name="PropertyPanel_BlockSizeLabel" xml:space="preserve">
+    <value>块大小</value>
+  </data>
+  <data name="PropertyPanel_BlurStrengthLabel" xml:space="preserve">
+    <value>模糊强度</value>
+  </data>
+  <data name="PropertyPanel_GlyphStrokeWidthLabel" xml:space="preserve">
+    <value>字形描边宽度</value>
+  </data>
+  <data name="PropertyPanel_LineWidthLabel" xml:space="preserve">
+    <value>线条</value>
+  </data>
+  <data name="PropertyPanel_TextBorderStrokeColorLabel" xml:space="preserve">
+    <value>边框与描边颜色</value>
+  </data>
+  <data name="PropertyPanel_LineColorLabel" xml:space="preserve">
+    <value>线条颜色</value>
+  </data>
+  <data name="PropertyPanel_BorderColorLabel" xml:space="preserve">
+    <value>边框颜色</value>
+  </data>
+  <data name="PropertyPanel_HighlightColorLabel" xml:space="preserve">
+    <value>高亮颜色</value>
+  </data>
+  <data name="PropertyPanel_FillColorLabel" xml:space="preserve">
+    <value>填充颜色</value>
+  </data>
+  <data name="ContextMenu_Undo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="ContextMenu_Redo" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="ContextMenu_Delete" xml:space="preserve">
+    <value>删除标注</value>
+  </data>
+  <data name="ContextMenu_Cut" xml:space="preserve">
+    <value>剪切标注</value>
+  </data>
+  <data name="ContextMenu_Copy" xml:space="preserve">
+    <value>复制标注</value>
+  </data>
+  <data name="ContextMenu_Paste" xml:space="preserve">
+    <value>粘贴标注</value>
+  </data>
+  <data name="ContextMenu_Duplicate" xml:space="preserve">
+    <value>创建副本</value>
+  </data>
+  <data name="ContextMenu_CopyImage" xml:space="preserve">
+    <value>复制成图</value>
+  </data>
+  <data name="ContextMenu_BringToFront" xml:space="preserve">
+    <value>置于顶层</value>
+  </data>
+  <data name="ContextMenu_BringForward" xml:space="preserve">
+    <value>前移一层</value>
+  </data>
+  <data name="ContextMenu_SendBackward" xml:space="preserve">
+    <value>后移一层</value>
+  </data>
+  <data name="ContextMenu_SendToBack" xml:space="preserve">
+    <value>置于底层</value>
+  </data>
+  <data name="OptionsPanel_Title" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="OptionsPanel_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="OptionsPanel_UseSystemTheme" xml:space="preserve">
+    <value>跟随系统主题</value>
+  </data>
+  <data name="OptionsPanel_Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="OptionsPanel_ThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="OptionsPanel_ThemeLight" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="MainViewModel_ExportedToPathFormat" xml:space="preserve">
+    <value>已导出到 {0}{1}</value>
+  </data>
+  <data name="EditorView_SupportedImagesFilter" xml:space="preserve">
+    <value>支持的图片</value>
+  </data>
+  <data name="EditorView_CommitTextFirst" xml:space="preserve">
+    <value>请先完成文字输入</value>
+  </data>
+  <data name="EditorView_CopyImageFailed" xml:space="preserve">
+    <value>无法复制成图。</value>
+  </data>
+  <data name="EditorView_CopyImageCancelled" xml:space="preserve">
+    <value>复制已取消，剪贴板未更新。</value>
+  </data>
+  <data name="ToolbarCustomizationItemViewModel_Magnify" xml:space="preserve">
+    <value>放大镜</value>
+  </data>
+  <data name="EditorToolbar_ToolTip_Magnify" xml:space="preserve">
+    <value>放大镜 · 拖动区域以放大底图细节</value>
+  </data>
+  <data name="PropertyPanel_MagnifyAmount" xml:space="preserve">
+    <value>放大倍率</value>
+  </data>
+  <data name="PropertyPanel_RegionShape" xml:space="preserve">
+    <value>区域形状</value>
+  </data>
+  <data name="PropertyPanel_DocumentInfo" xml:space="preserve">
+    <value>文档信息</value>
+  </data>
+  <data name="BrowserPreview_CompositeUnreadable" xml:space="preserve">
+    <value>合成图无法预览，打开编辑可尝试恢复。</value>
+  </data>
+  <data name="BrowserPreview_ShowingBaseImage" xml:space="preserve">
+    <value>成图损坏，可进入编辑修复后保存</value>
+  </data>
+  <data name="BrowserPreview_ShowingThumbnail" xml:space="preserve">
+    <value>成图损坏，当前显示缩略图。</value>
+  </data>
+  <data name="BrowserPreview_CompositeAndTraceUnreadable" xml:space="preserve">
+    <value>成图损坏，且本程序无法读取标注轨迹，无法重建成图。</value>
+  </data>
+  <data name="EditorWindow_CompositeRebuilt" xml:space="preserve">
+    <value>合成图已重建。保存工程后将修复文件。</value>
+  </data>
+  <data name="EditorWindow_ReadOnlyFutureContainerVersion" xml:space="preserve">
+    <value>只读（容器版本 {0} 高于本程序支持的 {1}）</value>
+  </data>
+  <data name="EditorWindow_ReadOnlyContainerVersion" xml:space="preserve">
+    <value>只读（容器版本 {0}，本程序支持版本 {1}）</value>
+  </data>
+  <data name="EditorWindow_ReadOnlyUnsupportedVersion" xml:space="preserve">
+    <value>此工程使用不支持的版本。可只读查看合成图。</value>
+  </data>
+  <data name="EditorWindow_ReadOnlyDamagedAnnotations" xml:space="preserve">
+    <value>标注信息已损坏。可只读查看合成图。</value>
+  </data>
+  <data name="Browser_DirectoryTree" xml:space="preserve">
+    <value>目录树</value>
+  </data>
+  <data name="Browser_ResizeDirectoryTree" xml:space="preserve">
+    <value>拖动调整左栏宽度</value>
+  </data>
+  <data name="Browser_DirectoryLoading" xml:space="preserve">
+    <value>正在读取子目录…</value>
+  </data>
+  <data name="Browser_DirectoryUnreadable" xml:space="preserve">
+    <value>无法读取子目录</value>
+  </data>
+  <data name="Confirm_DiscardChanges" xml:space="preserve">
+    <value>放弃修改</value>
+  </data>
+  <data name="Confirm_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="PropertyPanel_Collapse" xml:space="preserve">
+    <value>折叠属性面板</value>
+  </data>
+  <data name="PropertyPanel_Expand" xml:space="preserve">
+    <value>展开属性面板</value>
+  </data>
+  <data name="PropertyPanel_Style" xml:space="preserve">
+    <value>样式</value>
+  </data>
+  <data name="PropertyPanel_BlurOrPixelate" xml:space="preserve">
+    <value>模糊</value>
+  </data>
+  <data name="EditorWindow_ReturnToBrowser" xml:space="preserve">
+    <value>返回浏览</value>
+  </data>
+  <data name="EditorWindow_ReturnToBrowserHint" xml:space="preserve">
+    <value>返回浏览并选中当前文件</value>
+  </data>
+  <data name="NumericUpDown_Decrease" xml:space="preserve">
+    <value>减小数值</value>
+  </data>
+  <data name="NumericUpDown_Increase" xml:space="preserve">
+    <value>增大数值</value>
+  </data>
+  <data name="Browser_Computer" xml:space="preserve">
+    <value>计算机</value>
+  </data>
+  <data name="Browser_DriveLabelFormat" xml:space="preserve">
+    <value>{0}（{1}）</value>
+  </data>
+  <data name="Browser_SelectOrDropDirectory" xml:space="preserve">
+    <value>请在目录树中选择文件夹，或将文件夹拖到窗口。</value>
+  </data>
+  <data name="AnnotationToolbar_OpenImageHint" xml:space="preserve">
+    <value>打开图片（Ctrl+O）</value>
+  </data>
+  <data name="AnnotationToolbar_RecentImages" xml:space="preserve">
+    <value>近期图片</value>
+  </data>
+  <data name="AnnotationToolbar_About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="PropertyPanel_GaussianBlur" xml:space="preserve">
+    <value>高斯模糊</value>
+  </data>
+  <data name="PropertyPanel_NextNumberConflict" xml:space="preserve">
+    <value>编号 {0} 已被占用，下一编号改为 {1}。</value>
+  </data>
+  <data name="ZoomPickerDropdown_Name" xml:space="preserve">
+    <value>缩放</value>
+  </data>
+  <data name="Browser_ThumbnailProgress" xml:space="preserve">
+    <value>缩略图 {0}/{1}</value>
+  </data>
+  <data name="Browser_DriveSkipped" xml:space="preserve">
+    <value>跳过无法读取的驱动器。</value>
+  </data>
+  <data name="PropertyPanel_FontSimHei" xml:space="preserve">
+    <value>黑体</value>
+  </data>
+  <data name="PropertyPanel_FontSimSun" xml:space="preserve">
+    <value>宋体</value>
+  </data>
+  <data name="PropertyPanel_FontFangSong" xml:space="preserve">
+    <value>仿宋</value>
+  </data>
+  <data name="PropertyPanel_FontKaiTi" xml:space="preserve">
+    <value>楷体</value>
+  </data>
+  <data name="PropertyPanel_FontOther" xml:space="preserve">
+    <value>其他：{0}</value>
+  </data>
+  <data name="Browser_Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Browser_RefreshHint" xml:space="preserve">
+    <value>重新读取文件夹（F5）</value>
+  </data>
+  <data name="Browser_Sort" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="Browser_SortName" xml:space="preserve">
+    <value>文件名</value>
+  </data>
+  <data name="Browser_SortModified" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="Browser_ThumbnailSize" xml:space="preserve">
+    <value>缩略图大小</value>
+  </data>
+  <data name="Browser_ThumbnailSmall" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="Browser_ThumbnailMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="Browser_ThumbnailLarge" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="Browser_ThumbnailGrid" xml:space="preserve">
+    <value>图片缩略图</value>
+  </data>
+  <data name="Browser_LoadingThumbnails" xml:space="preserve">
+    <value>正在加载缩略图…</value>
+  </data>
+  <data name="Browser_LoadingThumbnail" xml:space="preserve">
+    <value>正在加载…</value>
+  </data>
+  <data name="Browser_ThumbnailUnreadable" xml:space="preserve">
+    <value>无法读取</value>
+  </data>
+  <data name="Browser_CollapsePreview" xml:space="preserve">
+    <value>收起预览</value>
+  </data>
+  <data name="Browser_ExpandPreview" xml:space="preserve">
+    <value>展开预览</value>
+  </data>
+  <data name="Browser_ResizePreview" xml:space="preserve">
+    <value>拖动调整预览区高度</value>
+  </data>
+  <data name="Browser_ReadOnlyPreview" xml:space="preserve">
+    <value>只读预览</value>
+  </data>
+  <data name="Browser_PreviewTitle" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="Browser_DirectoryAndPreview" xml:space="preserve">
+    <value>目录与预览</value>
+  </data>
+  <data name="Browser_ShowLeftPane" xml:space="preserve">
+    <value>展开目录与预览</value>
+  </data>
+  <data name="Browser_HideLeftPane" xml:space="preserve">
+    <value>收起目录与预览</value>
+  </data>
+  <data name="Browser_AnnotationBadge" xml:space="preserve">
+    <value>{0} 标注</value>
+  </data>
+  <data name="Browser_AnnotationBadgeUnknown" xml:space="preserve">
+    <value>? 标注</value>
+  </data>
+  <data name="Browser_PreviewExpandedState" xml:space="preserve">
+    <value>预览已展开</value>
+  </data>
+  <data name="Browser_SelectionItemStatus" xml:space="preserve">
+    <value>已选择</value>
+  </data>
+  <data name="Browser_PreviewCollapsedState" xml:space="preserve">
+    <value>预览已收起</value>
+  </data>
+  <data name="Browser_PreviewSplitterStatus" xml:space="preserve">
+    <value>水平分隔条。当前预览高 {0}，范围 {1}–{2}</value>
+  </data>
+  <data name="Browser_SelectImage" xml:space="preserve">
+    <value>请选择一张图片</value>
+  </data>
+  <data name="Browser_ZoomOut" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="Browser_ZoomIn" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="Browser_Fit" xml:space="preserve">
+    <value>适应</value>
+  </data>
+  <data name="Browser_FitHint" xml:space="preserve">
+    <value>适应窗口（Ctrl+0）</value>
+  </data>
+  <data name="Browser_ActualSizeHint" xml:space="preserve">
+    <value>实际大小（Ctrl+1）</value>
+  </data>
+  <data name="Browser_Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Browser_RevealInExplorer" xml:space="preserve">
+    <value>在资源管理器中显示</value>
+  </data>
+  <data name="Browser_CopyPath" xml:space="preserve">
+    <value>复制路径</value>
+  </data>
+  <data name="Browser_Export" xml:space="preserve">
+    <value>导出…</value>
+  </data>
+  <data name="Browser_QuickExport" xml:space="preserve">
+    <value>快速导出</value>
+  </data>
+  <data name="Browser_ExportTitle" xml:space="preserve">
+    <value>导出合成图</value>
+  </data>
+  <data name="Browser_ExportTiff" xml:space="preserve">
+    <value>标准 TIFF</value>
+  </data>
+  <data name="Browser_ExportPng" xml:space="preserve">
+    <value>PNG 图片</value>
+  </data>
+  <data name="Browser_ExportJpeg" xml:space="preserve">
+    <value>JPG 图片</value>
+  </data>
+  <data name="Browser_OverwriteTitle" xml:space="preserve">
+    <value>覆盖确认</value>
+  </data>
+  <data name="Browser_OverwriteMessage" xml:space="preserve">
+    <value>文件“{0}”已存在。要覆盖这个文件吗？</value>
+  </data>
+  <data name="Browser_Overwrite" xml:space="preserve">
+    <value>覆盖</value>
+  </data>
+  <data name="Browser_Confirm" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Browser_ChooseLocalFile" xml:space="preserve">
+    <value>请选择本地文件。</value>
+  </data>
+  <data name="Browser_ExportFailedTitle" xml:space="preserve">
+    <value>导出失败</value>
+  </data>
+  <data name="Browser_ExportFailedFormat" xml:space="preserve">
+    <value>无法导出“{0}”：{1}。</value>
+  </data>
+  <data name="Browser_ExportFtifOnly" xml:space="preserve">
+    <value>仅支持导出 FTIF 工程</value>
+  </data>
+  <data name="Browser_ExportExtensionMismatch" xml:space="preserve">
+    <value>文件扩展名与所选格式不符，请修改文件名或重新选择格式</value>
+  </data>
+  <data name="Browser_ExportProtectSource" xml:space="preserve">
+    <value>目标指向原文件，请选择其他文件名</value>
+  </data>
+  <data name="Browser_ExportTargetChanged" xml:space="preserve">
+    <value>目标文件已更改，请重试</value>
+  </data>
+  <data name="Browser_ExportVerifyFailed" xml:space="preserve">
+    <value>导出文件校验失败</value>
+  </data>
+  <data name="Browser_ExportCompositeUnreadable" xml:space="preserve">
+    <value>合成图损坏或不完整</value>
+  </data>
+  <data name="Browser_ExportSourceUnreadable" xml:space="preserve">
+    <value>无法读取源文件</value>
+  </data>
+  <data name="Browser_ExportDirectoryUnwritable" xml:space="preserve">
+    <value>目录不可写</value>
+  </data>
+  <data name="Browser_ExportDirectoryMissing" xml:space="preserve">
+    <value>目标目录不存在</value>
+  </data>
+  <data name="Browser_ExportFileInUse" xml:space="preserve">
+    <value>文件正被占用</value>
+  </data>
+  <data name="Browser_ExportDiskFull" xml:space="preserve">
+    <value>磁盘空间不足</value>
+  </data>
+  <data name="Browser_ExportWriteFailed" xml:space="preserve">
+    <value>无法写入文件</value>
+  </data>
+  <data name="LeaveDocument_Title" xml:space="preserve">
+    <value>未保存的修改</value>
+  </data>
+  <data name="LeaveDocument_Untitled" xml:space="preserve">
+    <value>未命名图片</value>
+  </data>
+  <data name="LeaveDocument_ProjectMessage" xml:space="preserve">
+    <value>“{0}”有未保存的修改。要在{1}前保存吗？放弃后将丢失自上次保存以来的修改。</value>
+  </data>
+  <data name="LeaveDocument_ImportedMessage" xml:space="preserve">
+    <value>“{0}”有未保存的标注。要在{1}前保存吗？放弃后将丢弃本次标注，原图保持不变。</value>
+  </data>
+  <data name="LeaveDocument_Return" xml:space="preserve">
+    <value>返回浏览</value>
+  </data>
+  <data name="LeaveDocument_Folder" xml:space="preserve">
+    <value>打开文件夹</value>
+  </data>
+  <data name="LeaveDocument_Close" xml:space="preserve">
+    <value>关闭窗口</value>
+  </data>
+  <data name="LeaveDocument_Exit" xml:space="preserve">
+    <value>退出应用</value>
+  </data>
+  <data name="LeaveDocument_Switch" xml:space="preserve">
+    <value>切换图片</value>
+  </data>
+  <data name="LeaveDocument_ErrorTitle" xml:space="preserve">
+    <value>无法完成操作</value>
+  </data>
+  <data name="Settings_ThemeSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Settings_ThemeLight" xml:space="preserve">
+    <value>亮色</value>
+  </data>
+  <data name="Settings_ThemeDark" xml:space="preserve">
+    <value>暗色</value>
+  </data>
+  <data name="Settings_JpegQuality" xml:space="preserve">
+    <value>导出 JPEG 质量</value>
+  </data>
+  <data name="Sidebar_Toggle" xml:space="preserve">
+    <value>显示或隐藏右侧栏</value>
+  </data>
+  <data name="AnnotationList_Title" xml:space="preserve">
+    <value>批注</value>
+  </data>
+  <data name="AnnotationList_Show" xml:space="preserve">
+    <value>显示标注</value>
+  </data>
+  <data name="AnnotationList_Hide" xml:space="preserve">
+    <value>隐藏标注</value>
+  </data>
+  <data name="AnnotationList_Lock" xml:space="preserve">
+    <value>锁定标注</value>
+  </data>
+  <data name="AnnotationList_Unlock" xml:space="preserve">
+    <value>解锁标注</value>
+  </data>
+  <data name="AnnotationList_Delete" xml:space="preserve">
+    <value>删除标注</value>
+  </data>
+  <data name="AnnotationList_Resize" xml:space="preserve">
+    <value>调整属性与批注的分隔条</value>
+  </data>
+  <data name="AnnotationList_Size" xml:space="preserve">
+    <value>{0:0} × {1:0}</value>
+  </data>
+  <data name="EditorStatus_Saved" xml:space="preserve">
+    <value>已保存 {0}</value>
+  </data>
+  <data name="EditorStatus_Image" xml:space="preserve">
+    <value>{0} × {1} · {2:0%}</value>
+  </data>
+  <data name="EditorStatus_ZoomIn" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="EditorStatus_ZoomOut" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="ToolTip_TitleWithHotkey" xml:space="preserve">
+    <value>{0}（{1}）</value>
+  </data>
+  <data name="ToolTip_Select_Title" xml:space="preserve">
+    <value>选择工具</value>
+  </data>
+  <data name="ToolTip_Select_Description" xml:space="preserve">
+    <value>选择或移动标注；再单击或按 Tab 选中被遮挡项</value>
+  </data>
+  <data name="ToolTip_Rectangle_Title" xml:space="preserve">
+    <value>矩形工具</value>
+  </data>
+  <data name="ToolTip_Rectangle_Description" xml:space="preserve">
+    <value>拖动绘制矩形</value>
+  </data>
+  <data name="ToolTip_Ellipse_Title" xml:space="preserve">
+    <value>椭圆工具</value>
+  </data>
+  <data name="ToolTip_Ellipse_Description" xml:space="preserve">
+    <value>拖动绘制椭圆</value>
+  </data>
+  <data name="ToolTip_Line_Title" xml:space="preserve">
+    <value>直线工具</value>
+  </data>
+  <data name="ToolTip_Line_Description" xml:space="preserve">
+    <value>从起点拖到终点绘制直线</value>
+  </data>
+  <data name="ToolTip_Arrow_Title" xml:space="preserve">
+    <value>箭头工具</value>
+  </data>
+  <data name="ToolTip_Arrow_Description" xml:space="preserve">
+    <value>从箭尾向目标拖动绘制箭头</value>
+  </data>
+  <data name="ToolTip_Freehand_Title" xml:space="preserve">
+    <value>画笔工具</value>
+  </data>
+  <data name="ToolTip_Freehand_Description" xml:space="preserve">
+    <value>按住并拖动绘制一笔</value>
+  </data>
+  <data name="ToolTip_Text_Title" xml:space="preserve">
+    <value>文字工具</value>
+  </data>
+  <data name="ToolTip_Text_Description" xml:space="preserve">
+    <value>单击输入文字，双击已有文字可编辑</value>
+  </data>
+  <data name="ToolTip_SpeechBalloon_Title" xml:space="preserve">
+    <value>气泡工具</value>
+  </data>
+  <data name="ToolTip_SpeechBalloon_Description" xml:space="preserve">
+    <value>拖动绘制气泡并输入文字</value>
+  </data>
+  <data name="ToolTip_Step_Title" xml:space="preserve">
+    <value>编号工具</value>
+  </data>
+  <data name="ToolTip_Step_Description" xml:space="preserve">
+    <value>单击放置下一个编号</value>
+  </data>
+  <data name="ToolTip_Highlight_Title" xml:space="preserve">
+    <value>高亮工具</value>
+  </data>
+  <data name="ToolTip_Highlight_Description" xml:space="preserve">
+    <value>拖动区域，高亮底图中的内容</value>
+  </data>
+  <data name="ToolTip_Blur_Title" xml:space="preserve">
+    <value>模糊工具</value>
+  </data>
+  <data name="ToolTip_Blur_Description" xml:space="preserve">
+    <value>拖动区域，对底图应用高斯模糊、马赛克或均色</value>
+  </data>
+  <data name="ToolTip_Magnify_Title" xml:space="preserve">
+    <value>放大镜工具</value>
+  </data>
+  <data name="ToolTip_Magnify_Description" xml:space="preserve">
+    <value>拖动区域以放大底图细节</value>
+  </data>
+  <data name="ToolTip_ColorPicker_Title" xml:space="preserve">
+    <value>屏幕取色工具</value>
+  </data>
+  <data name="ToolTip_ColorPicker_Description" xml:space="preserve">
+    <value>单击选择屏幕颜色，按 Esc 取消</value>
+  </data>
+  <data name="Product_SingleImageUsage" xml:space="preserve">
+    <value>请一次打开一张图片。用法：{0} [图片路径]。</value>
+  </data>
+  <data name="Save_CaptureFailed" xml:space="preserve">
+    <value>无法生成完整合成图，请返回编辑后重试。</value>
+  </data>
+  <data name="Save_ActiveEdit" xml:space="preserve">
+    <value>请先完成文字输入。</value>
+  </data>
+  <data name="Save_TraceInvalid" xml:space="preserve">
+    <value>无法保存：{0}请检查相应标注后重试。</value>
+  </data>
+  <data name="Save_ProtectedIdentityUnknown" xml:space="preserve">
+    <value>无法确认目标路径与受保护原文件是否为同一文件，已中止保存。请选择其他路径另存。</value>
+  </data>
+  <data name="Trace_InvalidJson" xml:space="preserve">
+    <value>轨迹中有无法写入的字段。</value>
+  </data>
+  <data name="Trace_InvalidLength" xml:space="preserve">
+    <value>轨迹超过允许的大小或为空。</value>
+  </data>
+  <data name="Trace_InvalidHeader" xml:space="preserve">
+    <value>轨迹版本、画布或来源信息无效。</value>
+  </data>
+  <data name="Trace_MissingAnnotations" xml:space="preserve">
+    <value>标注数组缺失。</value>
+  </data>
+  <data name="Trace_TooManyAnnotations" xml:space="preserve">
+    <value>标注数量超过上限（当前 {0} 个，上限 {1} 个）。</value>
+  </data>
+  <data name="Trace_MissingAnnotationId" xml:space="preserve">
+    <value>标注对象或标注标识缺失。</value>
+  </data>
+  <data name="Trace_DuplicateAnnotationId" xml:space="preserve">
+    <value>标注标识重复。</value>
+  </data>
+  <data name="Trace_InvalidAnnotationType" xml:space="preserve">
+    <value>标注类型无效。</value>
+  </data>
+  <data name="Trace_UnknownAnnotationType" xml:space="preserve">
+    <value>未知类型</value>
+  </data>
+  <data name="Trace_AnnotationError" xml:space="preserve">
+    <value>标注 {0}（{1}）：{2}</value>
+  </data>
+  <data name="Trace_InvalidShadowOpacity" xml:space="preserve">
+    <value>阴影不透明度无效。</value>
+  </data>
+  <data name="Trace_MissingPenPoints" xml:space="preserve">
+    <value>画笔点数组缺失。</value>
+  </data>
+  <data name="Trace_TooManyPenPoints" xml:space="preserve">
+    <value>画笔点总数超过上限（{0} 个）。</value>
+  </data>
+  <data name="Trace_InvalidNumber" xml:space="preserve">
+    <value>标注编号无效（编号 {0}）。</value>
+  </data>
+  <data name="Trace_DuplicateNumber" xml:space="preserve">
+    <value>标注编号重复（编号 {0} 至少出现两次）。</value>
+  </data>
+  <data name="Trace_InvalidMagnify" xml:space="preserve">
+    <value>放大镜倍率或区域形状无效。</value>
+  </data>
+  <data name="Trace_InvalidFontSize" xml:space="preserve">
+    <value>标注字号无效。</value>
+  </data>
+  <data name="Trace_InvalidMeasure" xml:space="preserve">
+    <value>标注坐标或尺寸无效。</value>
+  </data>
+  <data name="Trace_InvalidColor" xml:space="preserve">
+    <value>标注颜色无效。</value>
+  </data>
+  <data name="PropertyPanel_Border" xml:space="preserve">
+    <value>边框</value>
+  </data>
+  <data name="PropertyPanel_GroupAppearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="PropertyPanel_GroupBorder" xml:space="preserve">
+    <value>线条样式</value>
+  </data>
+  <data name="PropertyPanel_GroupText" xml:space="preserve">
+    <value>文字排版</value>
+  </data>
+  <data name="PropertyPanel_GroupTextBackground" xml:space="preserve">
+    <value>文字底框</value>
+  </data>
+  <data name="PropertyPanel_PositionX" xml:space="preserve">
+    <value>X {0:0}</value>
+  </data>
+  <data name="PropertyPanel_PositionY" xml:space="preserve">
+    <value>Y {0:0}</value>
+  </data>
+  <data name="PropertyPanel_PositionWidth" xml:space="preserve">
+    <value>宽 {0:0}</value>
+  </data>
+  <data name="PropertyPanel_PositionHeight" xml:space="preserve">
+    <value>高 {0:0}</value>
+  </data>
+  <data name="AnnotationList_Count" xml:space="preserve">
+    <value>（{0}）</value>
+  </data>
+  <data name="AnnotationList_Reorder" xml:space="preserve">
+    <value>拖动调整叠放顺序，或按 Alt + ↑ / ↓ 移动</value>
+  </data>
+  <data name="AnnotationList_RowHint" xml:space="preserve">
+    <value>{0}
+{1}</value>
+  </data>
+  <data name="EditorStatus_ActualSize" xml:space="preserve">
+    <value>100%</value>
+  </data>
+  <data name="EditorStatus_ActualSizeHint" xml:space="preserve">
+    <value>实际大小（Ctrl + 1）</value>
+  </data>
+  <data name="EditorStatus_Fit" xml:space="preserve">
+    <value>适应</value>
+  </data>
+  <data name="Browser_ThumbnailCycleHint" xml:space="preserve">
+    <value>缩略图：{0}（点击切换）</value>
+  </data>
+  <data name="Browser_ActualSizePercent" xml:space="preserve">
+    <value>100%</value>
+  </data>
+  <data name="Browser_PreviewAnnotationCount" xml:space="preserve">
+    <value>{0} 个标注</value>
+  </data>
+  <data name="Browser_PreviewAnnotationCountUnknown" xml:space="preserve">
+    <value>标注数未知</value>
+  </data>
+  <data name="Browser_FolderImageCount" xml:space="preserve">
+    <value>{0} 张</value>
+  </data>
+  <data name="Browser_ReadFailedStatus" xml:space="preserve">
+    <value>{0} · 无法读取</value>
+  </data>
+  <data name="Browser_SelectedModified" xml:space="preserve">
+    <value>修改时间 {0}</value>
+  </data>
+  <data name="Browser_SelectedMetadata" xml:space="preserve">
+    <value>{0}×{1} 像素 · 修改时间 {2}</value>
+  </data>
+  <data name="Browser_PreviewLoading" xml:space="preserve">
+    <value>正在加载预览…</value>
+  </data>
+  <data name="Browser_PreviewFailed" xml:space="preserve">
+    <value>无法预览此文件
+{0}</value>
+  </data>
+  <data name="Browser_FileChangedRetry" xml:space="preserve">
+    <value>文件已被其他程序修改。按 F5 重试。</value>
+  </data>
+  <data name="Settings_LogLevel" xml:space="preserve">
+    <value>日志等级</value>
+  </data>
+  <data name="Settings_LogError" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Settings_LogInformation" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="Settings_LogDebug" xml:space="preserve">
+    <value>调试</value>
+  </data>
+  <data name="Diagnostics_LogUnavailable" xml:space="preserve">
+    <value>无法写入日志，请检查目录权限。</value>
+  </data>
+  <data name="Diagnostics_BrowserExport" xml:space="preserve">
+    <value>已从浏览窗口导出图片。</value>
+  </data>
+  <data name="Diagnostics_BrowserFullscreenRefit" xml:space="preserve">
+    <value>全屏查看按显示器重新适配：{0}，缩放 {1}，显示器 {2}，逻辑尺寸 {3} → {4}，原生贴齐 {5}。</value>
+  </data>
+  <data name="Diagnostics_BrowserFullscreenRefitScaling" xml:space="preserve">
+    <value>系统缩放变化</value>
+  </data>
+  <data name="Diagnostics_BrowserFullscreenRefitScreens" xml:space="preserve">
+    <value>显示器变化</value>
+  </data>
+  <data name="Diagnostics_BrowserFullscreenRefitMonitor" xml:space="preserve">
+    <value>所属显示器变化</value>
+  </data>
+  <data name="Diagnostics_BrowserFullscreenRefitNativeRequested" xml:space="preserve">
+    <value>已请求 {0}</value>
+  </data>
+  <data name="Diagnostics_BrowserFullscreenRefitNativeSkipped" xml:space="preserve">
+    <value>未调用（无原生句柄）</value>
+  </data>
+  <data name="Diagnostics_BrowserFullscreenRefitNativeFailed" xml:space="preserve">
+    <value>调用失败，系统错误码 {0}</value>
+  </data>
+  <data name="Diagnostics_BrowserFullscreenRefitNativeException" xml:space="preserve">
+    <value>调用异常（{0}）</value>
+  </data>
+  <data name="Diagnostics_BrowserPreviewFailed" xml:space="preserve">
+    <value>无法读取浏览预览。</value>
+  </data>
+  <data name="Diagnostics_ThumbnailDecode" xml:space="preserve">
+    <value>解码缩略图，目标边长 {0} 像素。</value>
+  </data>
+  <data name="Diagnostics_SettingsSaving" xml:space="preserve">
+    <value>正在保存设置。</value>
+  </data>
+  <data name="Diagnostics_BrowserSelection" xml:space="preserve">
+    <value>已选中浏览文件。</value>
+  </data>
+  <data name="Diagnostics_BrowserSelectionCleared" xml:space="preserve">
+    <value>已清除浏览文件选择。</value>
+  </data>
+  <data name="Diagnostics_DocumentSwitched" xml:space="preserve">
+    <value>已切换编辑文档。</value>
+  </data>
+  <data name="Diagnostics_EditorUndo" xml:space="preserve">
+    <value>已撤销，修订 {0}，当前 {1} 个标注。</value>
+  </data>
+  <data name="Diagnostics_EditorRedo" xml:space="preserve">
+    <value>已重做，修订 {0}，当前 {1} 个标注。</value>
+  </data>
+  <data name="Diagnostics_EditorAdd" xml:space="preserve">
+    <value>已添加标注，修订 {0}，当前 {1} 个标注。</value>
+  </data>
+  <data name="Diagnostics_EditorRemove" xml:space="preserve">
+    <value>已删除标注，修订 {0}，当前 {1} 个标注。</value>
+  </data>
+  <data name="Diagnostics_EditorEdit" xml:space="preserve">
+    <value>已修改标注，修订 {0}，当前 {1} 个标注。</value>
+  </data>
+  <data name="Diagnostics_EditorTool" xml:space="preserve">
+    <value>已切换工具为{0}。</value>
+  </data>
+  <data name="Diagnostics_EditorSelected" xml:space="preserve">
+    <value>已选中标注 {0}。</value>
+  </data>
+  <data name="Diagnostics_EditorGroupSelected" xml:space="preserve">
+    <value>已选中 {0} 个标注。</value>
+  </data>
+  <data name="Diagnostics_EditorSelectionCleared" xml:space="preserve">
+    <value>已清除标注选择。</value>
+  </data>
+  <data name="PropertyPanel_PixelValue" xml:space="preserve">
+    <value>{0} 像素</value>
+  </data>
+  <data name="Save_ActiveGesture" xml:space="preserve">
+    <value>请先完成当前的绘制、拖动或平移。</value>
+  </data>
+  <data name="Sidebar_ExpandProperties" xml:space="preserve">
+    <value>展开批注属性</value>
+  </data>
+  <data name="Browser_ExportFormatLabel" xml:space="preserve">
+    <value>输出格式</value>
+  </data>
+  <data name="Browser_ExportPathLabel" xml:space="preserve">
+    <value>保存到</value>
+  </data>
+  <data name="Browser_ExportBrowse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="Browser_ExportAction" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="Settings_AboutSummary" xml:space="preserve">
+    <value>版本 {0}
+许可证 GPL-3.0-only</value>
+  </data>
+  <data name="Settings_ThirdPartyButton" xml:space="preserve">
+    <value>第三方库与上游…</value>
+  </data>
+  <data name="Settings_ThirdPartyTitle" xml:space="preserve">
+    <value>第三方库与上游</value>
+  </data>
+  <data name="Settings_ThirdPartyDetails" xml:space="preserve">
+    <value>基于 ShareX.ImageEditor（上游 GPL-2.0-or-later；本项目整体按 GPL-3.0-only 分发）。
+第三方库包括 Avalonia、SkiaSharp、CommunityToolkit.Mvvm 和 BitMiracle.LibTiff.NET 等，详见 THIRD_PARTY_NOTICES.md。
+构建 {0}
+运行环境 .NET {1} · x64</value>
+  </data>
+  <data name="Settings_QuickExportFormat" xml:space="preserve">
+    <value>快速导出格式</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="BatchConversion_Entry" xml:space="preserve">
+    <value>批量转换…</value>
+  </data>
+  <data name="BatchConversion_Title" xml:space="preserve">
+    <value>批量转换</value>
+  </data>
+  <data name="BatchConversion_FileName" xml:space="preserve">
+    <value>文件名</value>
+  </data>
+  <data name="BatchConversion_Folder" xml:space="preserve">
+    <value>所在文件夹</value>
+  </data>
+  <data name="BatchConversion_Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="BatchConversion_AddFiles" xml:space="preserve">
+    <value>添加文件…</value>
+  </data>
+  <data name="BatchConversion_Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="BatchConversion_Clear" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="BatchConversion_DropFiles" xml:space="preserve">
+    <value>将 FTIF 文件拖到这里。</value>
+  </data>
+  <data name="BatchConversion_Ignored" xml:space="preserve">
+    <value>只支持 FTIF 文件，已忽略 {0} 个。</value>
+  </data>
+  <data name="BatchConversion_Dirty" xml:space="preserve">
+    <value>“{0}”有未保存的修改，转换结果不含这些修改。</value>
+  </data>
+  <data name="BatchConversion_Format" xml:space="preserve">
+    <value>输出格式</value>
+  </data>
+  <data name="BatchConversion_Tiff" xml:space="preserve">
+    <value>标准 TIFF</value>
+  </data>
+  <data name="BatchConversion_Png" xml:space="preserve">
+    <value>PNG 图片</value>
+  </data>
+  <data name="BatchConversion_Jpeg" xml:space="preserve">
+    <value>JPG 图片</value>
+  </data>
+  <data name="BatchConversion_JpegQuality" xml:space="preserve">
+    <value>质量沿用设置（当前 {0}）</value>
+  </data>
+  <data name="BatchConversion_Location" xml:space="preserve">
+    <value>输出位置</value>
+  </data>
+  <data name="BatchConversion_InPlace" xml:space="preserve">
+    <value>原位</value>
+  </data>
+  <data name="BatchConversion_Flatten" xml:space="preserve">
+    <value>指定位置展平</value>
+  </data>
+  <data name="BatchConversion_PreserveStructure" xml:space="preserve">
+    <value>指定位置结构</value>
+  </data>
+  <data name="BatchConversion_Browse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="BatchConversion_OutputDirectory" xml:space="preserve">
+    <value>输出目录</value>
+  </data>
+  <data name="BatchConversion_ChooseDirectory" xml:space="preserve">
+    <value>请选择或填写本地输出目录的完整路径。</value>
+  </data>
+  <data name="BatchConversion_PickFilesFailed" xml:space="preserve">
+    <value>无法打开文件选择器。</value>
+  </data>
+  <data name="BatchConversion_ExistingTarget" xml:space="preserve">
+    <value>目标已存在时</value>
+  </data>
+  <data name="BatchConversion_Ask" xml:space="preserve">
+    <value>每次询问</value>
+  </data>
+  <data name="BatchConversion_ForceOverwrite" xml:space="preserve">
+    <value>强制覆盖</value>
+  </data>
+  <data name="BatchConversion_AddSuffix" xml:space="preserve">
+    <value>增加后缀</value>
+  </data>
+  <data name="BatchConversion_Prechecking" xml:space="preserve">
+    <value>正在预检…</value>
+  </data>
+  <data name="BatchConversion_PreflightSummary" xml:space="preserve">
+    <value>共 {0} 个文件：可转换 {1} · 异常 {2}</value>
+  </data>
+  <data name="BatchConversion_Ready" xml:space="preserve">
+    <value>可转换</value>
+  </data>
+  <data name="BatchConversion_Abnormal" xml:space="preserve">
+    <value>异常（{0}）</value>
+  </data>
+  <data name="BatchConversion_VerifyOnly" xml:space="preserve">
+    <value>仅检查完整性</value>
+  </data>
+  <data name="BatchConversion_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="BatchConversion_Start" xml:space="preserve">
+    <value>开始转换</value>
+  </data>
+  <data name="BatchConversion_Progress" xml:space="preserve">
+    <value>正在转换 {0} / {1} · {2}</value>
+  </data>
+  <data name="BatchConversion_VerifyProgress" xml:space="preserve">
+    <value>正在检查 {0} / {1} · {2}</value>
+  </data>
+  <data name="BatchConversion_Waiting" xml:space="preserve">
+    <value>等待选择：{0}</value>
+  </data>
+  <data name="BatchConversion_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="BatchConversion_ConflictTitle" xml:space="preserve">
+    <value>文件已存在</value>
+  </data>
+  <data name="BatchConversion_ConflictMessage" xml:space="preserve">
+    <value>文件“{0}”已存在。要覆盖这个文件吗？</value>
+  </data>
+  <data name="BatchConversion_Overwrite" xml:space="preserve">
+    <value>覆盖</value>
+  </data>
+  <data name="BatchConversion_Skip" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="BatchConversion_OverwriteAll" xml:space="preserve">
+    <value>全部覆盖</value>
+  </data>
+  <data name="BatchConversion_SkipAll" xml:space="preserve">
+    <value>全部跳过</value>
+  </data>
+  <data name="BatchConversion_Converted" xml:space="preserve">
+    <value>已转换</value>
+  </data>
+  <data name="BatchConversion_Overwritten" xml:space="preserve">
+    <value>已覆盖</value>
+  </data>
+  <data name="BatchConversion_Renamed" xml:space="preserve">
+    <value>已另存为 {0}</value>
+  </data>
+  <data name="BatchConversion_Skipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="BatchConversion_Failed" xml:space="preserve">
+    <value>失败（{0}）</value>
+  </data>
+  <data name="BatchConversion_Stopped" xml:space="preserve">
+    <value>未处理（已停止）</value>
+  </data>
+  <data name="BatchConversion_Verified" xml:space="preserve">
+    <value>校验通过</value>
+  </data>
+  <data name="BatchConversion_VerificationFailed" xml:space="preserve">
+    <value>校验失败（{0}）</value>
+  </data>
+  <data name="BatchConversion_CompositeHash" xml:space="preserve">
+    <value>成图哈希与工程清单不一致</value>
+  </data>
+  <data name="BatchConversion_BaseHash" xml:space="preserve">
+    <value>底图哈希与工程清单不一致</value>
+  </data>
+  <data name="BatchConversion_TraceHash" xml:space="preserve">
+    <value>轨迹哈希与工程清单不一致</value>
+  </data>
+  <data name="BatchConversion_Summary" xml:space="preserve">
+    <value>成功 {0} · 跳过 {1} · 失败 {2} · 未处理 {3}</value>
+  </data>
+  <data name="BatchConversion_VerifySummary" xml:space="preserve">
+    <value>通过 {0} · 失败 {1} · 未处理 {2}</value>
+  </data>
+  <data name="BatchConversion_ReportLine" xml:space="preserve">
+    <value>“{0}”：{1}</value>
+  </data>
+  <data name="BatchConversion_ReportOutputLine" xml:space="preserve">
+    <value>“{0}”：{1} → {2}</value>
+  </data>
+  <data name="BatchConversion_OnlyUnsuccessful" xml:space="preserve">
+    <value>只看未成功</value>
+  </data>
+  <data name="BatchConversion_OpenOutput" xml:space="preserve">
+    <value>打开输出文件夹</value>
+  </data>
+  <data name="BatchConversion_OpenOutputFailed" xml:space="preserve">
+    <value>无法打开输出文件夹。</value>
+  </data>
+  <data name="BatchConversion_CopyReport" xml:space="preserve">
+    <value>复制报告</value>
+  </data>
+  <data name="BatchConversion_CopyReportFailed" xml:space="preserve">
+    <value>无法复制报告。</value>
+  </data>
+  <data name="BatchConversion_ReportCopied" xml:space="preserve">
+    <value>报告已复制。</value>
+  </data>
+  <data name="BatchConversion_Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="BatchConversion_ActionFailed" xml:space="preserve">
+    <value>批量转换无法完成。</value>
+  </data>
+  <data name="BatchConversion_InputFiles" xml:space="preserve">
+    <value>FTIF 工程文件</value>
+  </data>
+  <data name="Browser_SortFormat" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="Browser_SortSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="Browser_SortAscending" xml:space="preserve">
+    <value>升序</value>
+  </data>
+  <data name="Browser_SortDescending" xml:space="preserve">
+    <value>降序</value>
+  </data>
+  <data name="Browser_GroupByFormat" xml:space="preserve">
+    <value>按格式分组</value>
+  </data>
+  <data name="Browser_View" xml:space="preserve">
+    <value>视图</value>
+  </data>
+  <data name="Browser_ViewThumbnails" xml:space="preserve">
+    <value>缩略图</value>
+  </data>
+  <data name="Browser_ViewDetails" xml:space="preserve">
+    <value>详细信息</value>
+  </data>
+  <data name="Browser_SwitchToDetails" xml:space="preserve">
+    <value>切换到详细信息视图</value>
+  </data>
+  <data name="Browser_SwitchToThumbnails" xml:space="preserve">
+    <value>切换到缩略图视图</value>
+  </data>
+  <data name="Browser_ColumnName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Browser_ColumnFormat" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="Browser_ColumnSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="Browser_ColumnResolution" xml:space="preserve">
+    <value>分辨率</value>
+  </data>
+  <data name="Browser_ColumnModified" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="Browser_ColumnAnnotations" xml:space="preserve">
+    <value>标注</value>
+  </data>
+  <data name="Browser_Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Browser_DeleteRecycledTitle" xml:space="preserve">
+    <value>已移到回收站</value>
+  </data>
+  <data name="Browser_DeletePermanentTitle" xml:space="preserve">
+    <value>已永久删除</value>
+  </data>
+  <data name="Browser_DeleteCancelledTitle" xml:space="preserve">
+    <value>已取消删除</value>
+  </data>
+  <data name="Browser_DeleteFailedTitle" xml:space="preserve">
+    <value>删除失败</value>
+  </data>
+  <data name="Browser_DeleteInUse" xml:space="preserve">
+    <value>文件正在编辑器中打开，无法删除。</value>
+  </data>
+  <data name="Browser_DeletePinFailed" xml:space="preserve">
+    <value>无法锁定文件以确认删除身份，未执行永久删除。</value>
+  </data>
+  <data name="Browser_DeleteLinkedFile" xml:space="preserve">
+    <value>这是符号链接，请用资源管理器删除。</value>
+  </data>
+  <data name="Browser_DeleteConfirmTitle" xml:space="preserve">
+    <value>永久删除文件</value>
+  </data>
+  <data name="Browser_DeleteConfirmMessage" xml:space="preserve">
+    <value>无法使用回收站，“{0}”将被永久删除。是否继续？</value>
+  </data>
+  <data name="Browser_DeleteConfirmAction" xml:space="preserve">
+    <value>永久删除</value>
+  </data>
+  <data name="Toolbar_OpenShort" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Toolbar_RecentShort" xml:space="preserve">
+    <value>最近 ▾</value>
+  </data>
+  <data name="Toolbar_ConvertShort" xml:space="preserve">
+    <value>批量转换</value>
+  </data>
+  <data name="Toolbar_SaveShort" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Toolbar_SaveAsShort" xml:space="preserve">
+    <value>另存</value>
+  </data>
+  <data name="Toolbar_ReplaceSourceShort" xml:space="preserve">
+    <value>换图</value>
+  </data>
+  <data name="Toolbar_CopyShort" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Toolbar_UndoShort" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="Toolbar_RedoShort" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="Toolbar_DeleteShort" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Toolbar_SidebarShort" xml:space="preserve">
+    <value>侧栏</value>
+  </data>
+  <data name="EditorWindow_ReturnShort" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Toast_Saved" xml:space="preserve">
+    <value>已保存</value>
+  </data>
+  <data name="Toast_Upgraded" xml:space="preserve">
+    <value>已升级为专有格式</value>
+  </data>
+  <data name="Toast_SavedAs" xml:space="preserve">
+    <value>已另存为</value>
+  </data>
+  <data name="Toast_Exported" xml:space="preserve">
+    <value>已导出</value>
+  </data>
+  <data name="Toast_ExportedUnsavedDetail" xml:space="preserve">
+    <value>标注尚未保存为 .ftif</value>
+  </data>
+  <data name="Recycle_NeedsElevation" xml:space="preserve">
+    <value>需要管理员权限才能删除这个文件</value>
+  </data>
+  <data name="Recycle_AccessDenied" xml:space="preserve">
+    <value>没有权限删除这个文件</value>
+  </data>
+  <data name="Recycle_ReadOnly" xml:space="preserve">
+    <value>文件是只读的</value>
+  </data>
+  <data name="Recycle_PathNotFound" xml:space="preserve">
+    <value>文件已不存在或路径不可用</value>
+  </data>
+  <data name="Recycle_InUse" xml:space="preserve">
+    <value>文件正被其他程序占用</value>
+  </data>
+  <data name="Recycle_TooBig" xml:space="preserve">
+    <value>文件太大，回收站放不下</value>
+  </data>
+  <data name="Recycle_NoBin" xml:space="preserve">
+    <value>这个磁盘没有回收站</value>
+  </data>
+  <data name="Recycle_FailureFormat" xml:space="preserve">
+    <value>{0}（{1}）</value>
+  </data>
+  <data name="Recycle_Unconfirmed" xml:space="preserve">
+    <value>系统没有返回删除结果（{0}），请稍后确认文件是否还在。</value>
+  </data>
+  <data name="Recycle_Aborted" xml:space="preserve">
+    <value>系统中止了这次删除，文件仍在原处（{0}）。</value>
+  </data>
+  <data name="Browser_FolderEmpty" xml:space="preserve">
+    <value>文件夹中没有图片</value>
+  </data>
+  <data name="Browser_FolderUnreadable" xml:space="preserve">
+    <value>文件夹“{0}”不存在或无权访问。请选择其他文件夹。</value>
+  </data>
+  <data name="Browser_DeleteConfirmShortcutMessage" xml:space="preserve">
+    <value>“{0}”将被永久删除，无法恢复。是否继续？</value>
+  </data>
+  <data name="Toast_SaveFailed" xml:space="preserve">
+    <value>保存失败</value>
+  </data>
+  <data name="Transfer_Paste" xml:space="preserve">
+    <value>粘贴</value>
+  </data>
+  <data name="Transfer_Move" xml:space="preserve">
+    <value>移动</value>
+  </data>
+  <data name="Transfer_Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Transfer_KeepBoth" xml:space="preserve">
+    <value>保留两份（自动编号）</value>
+  </data>
+  <data name="Transfer_ConflictMessage" xml:space="preserve">
+    <value>文件“{0}”已存在。请选择如何处理。</value>
+  </data>
+  <data name="Transfer_Replace" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="Transfer_ReplaceAll" xml:space="preserve">
+    <value>全部替换</value>
+  </data>
+  <data name="Transfer_CopySuffix" xml:space="preserve">
+    <value> - 副本</value>
+  </data>
+  <data name="Transfer_Folder" xml:space="preserve">
+    <value>文件夹只用于定位</value>
+  </data>
+  <data name="Transfer_Unsupported" xml:space="preserve">
+    <value>不支持的文件格式或位置</value>
+  </data>
+  <data name="Transfer_InUse" xml:space="preserve">
+    <value>文件已打开或正在打开</value>
+  </data>
+  <data name="Transfer_SameFolder" xml:space="preserve">
+    <value>文件已在目标文件夹</value>
+  </data>
+  <data name="Transfer_ConflictSkipped" xml:space="preserve">
+    <value>已跳过同名文件</value>
+  </data>
+  <data name="Transfer_Summary" xml:space="preserve">
+    <value>完成 {0} 个，跳过 {1} 个</value>
+  </data>
+  <data name="Transfer_LocalTargetRequired" xml:space="preserve">
+    <value>无法确认目标是可安全写入的本地文件夹，请选择其他本地文件夹。</value>
+  </data>
+  <data name="Transfer_SourceUnverified" xml:space="preserve">
+    <value>无法确认源文件身份，未复制</value>
+  </data>
+  <data name="Transfer_InProgress" xml:space="preserve">
+    <value>正在处理上一次文件传输，请稍后再粘贴。</value>
+  </data>
+  <data name="Transfer_ClipboardBusy" xml:space="preserve">
+    <value>剪贴板正忙，请重试。</value>
+  </data>
+  <data name="Transfer_ClipboardListUnreadable" xml:space="preserve">
+    <value>无法读取剪贴板文件清单。</value>
+  </data>
+  <data name="Transfer_ClipboardChanged" xml:space="preserve">
+    <value>剪贴板内容已更改，请重新粘贴。</value>
+  </data>
+  <data name="Transfer_CutUnsupported" xml:space="preserve">
+    <value>此版本不支持剪切粘贴。请在资源管理器中复制文件后再粘贴。</value>
+  </data>
+  <data name="Transfer_CutSequenceUnknown" xml:space="preserve">
+    <value>无法确认剪切批次，请重新剪切后粘贴。</value>
+  </data>
+  <data name="Transfer_ClipboardFailed" xml:space="preserve">
+    <value>文件已移动，未能清除系统剪切状态。</value>
+  </data>
+  <data name="Transfer_EmptyClipboard" xml:space="preserve">
+    <value>剪贴板中没有可粘贴的文件。</value>
+  </data>
+  <data name="Transfer_ReasonCount" xml:space="preserve">
+    <value>{0}（{1} 个）</value>
+  </data>
+  <data name="Transfer_DirectoryChanged" xml:space="preserve">
+    <value>目标文件夹已变化，未提交剩余文件</value>
+  </data>
+  <data name="Transfer_TargetChanged" xml:space="preserve">
+    <value>目标文件在确认期间已变化，未覆盖</value>
+  </data>
+  <data name="Transfer_SourceChanged" xml:space="preserve">
+    <value>源文件在确认期间已变化，未移动</value>
+  </data>
+  <data name="Transfer_CutSourceReplaced" xml:space="preserve">
+    <value>源文件在剪切后已被替换，未移动</value>
+  </data>
+  <data name="Transfer_CopySourceChanged" xml:space="preserve">
+    <value>源文件在确认期间已变化，未复制</value>
+  </data>
+  <data name="Transfer_LeftoverTemp" xml:space="preserve">
+    <value>请清理未写完的临时文件：{0}</value>
+  </data>
+  <data name="Transfer_PartialSummary" xml:space="preserve">
+    <value>完成 {0} 个，源未删除 {1} 个，跳过 {2} 个</value>
+  </data>
+  <data name="Transfer_RetainedDetail" xml:space="preserve">
+    <value>源和目标各有一份完整文件。源：{0}；目标：{1}。未能删除源文件：{2}</value>
+  </data>
+  <data name="Transfer_Permission" xml:space="preserve">
+    <value>没有权限</value>
+  </data>
+  <data name="Transfer_DiskFull" xml:space="preserve">
+    <value>磁盘空间不足</value>
+  </data>
+  <data name="Transfer_Sharing" xml:space="preserve">
+    <value>文件被占用</value>
+  </data>
+  <data name="Transfer_Missing" xml:space="preserve">
+    <value>文件已不存在</value>
+  </data>
+  <data name="Transfer_PathTooLong" xml:space="preserve">
+    <value>路径过长</value>
+  </data>
+  <data name="Transfer_IoFailed" xml:space="preserve">
+    <value>文件读写失败，请检查文件和目标目录后重试</value>
+  </data>
+  <data name="Transfer_ExitPending" xml:space="preserve">
+    <value>文件传输仍在收尾，请稍后再退出。</value>
+  </data>
+  <data name="Transfer_Backup" xml:space="preserve">
+    <value>原文件备份已保留，请核对后处理：{0}</value>
+  </data>
+  <data name="Transfer_Unverified" xml:space="preserve">
+    <value>已保留源文件：{0}。请核对目标：{1}。原因：{2}</value>
+  </data>
+  <data name="Browser_Fullscreen" xml:space="preserve">
+    <value>全屏查看</value>
+  </data>
+  <data name="Browser_ExitFullscreen" xml:space="preserve">
+    <value>退出全屏</value>
+  </data>
+  <data name="Browser_FullscreenIndexPrefix" xml:space="preserve">
+    <value>第 {0}/{1} 个　</value>
+  </data>
+  <data name="Browser_FullscreenBoundaryTitle" xml:space="preserve">
+    <value>已到头</value>
+  </data>
+  <data name="Browser_FullscreenAtFirst" xml:space="preserve">
+    <value>已经是第一张，是否从最后一张开始？</value>
+  </data>
+  <data name="Browser_FullscreenAtLast" xml:space="preserve">
+    <value>已经是最后一张，是否从第一张开始？</value>
+  </data>
+  <data name="Dialog_Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="Dialog_No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Mtif_Menu" xml:space="preserve">
+    <value>批注</value>
+  </data>
+  <data name="Mtif_MenuHint" xml:space="preserve">
+    <value>导入或导出批注迁移文件（.mtif）</value>
+  </data>
+  <data name="Mtif_Import" xml:space="preserve">
+    <value>导入批注…</value>
+  </data>
+  <data name="Mtif_Export" xml:space="preserve">
+    <value>导出批注…</value>
+  </data>
+  <data name="Mtif_FileType" xml:space="preserve">
+    <value>批注文件</value>
+  </data>
+  <data name="Mtif_PickTitle" xml:space="preserve">
+    <value>导入批注</value>
+  </data>
+  <data name="Mtif_OpenImageFirst" xml:space="preserve">
+    <value>请先打开需要导入批注的图片。</value>
+  </data>
+  <data name="Mtif_SingleFileOnly" xml:space="preserve">
+    <value>一次只能导入一个批注文件（.mtif）。</value>
+  </data>
+  <data name="Mtif_MixedDropRejected" xml:space="preserve">
+    <value>请勿将批注文件（.mtif）与图片混合拖入。</value>
+  </data>
+  <data name="Mtif_LocalFileOnly" xml:space="preserve">
+    <value>请选择本地批注文件（.mtif）。</value>
+  </data>
+  <data name="Mtif_SaveFirst" xml:space="preserve">
+    <value>当前文件有未保存的修改，请先保存后再导出批注。</value>
+  </data>
+  <data name="Mtif_NoAnnotations" xml:space="preserve">
+    <value>当前文件没有可导出的批注。</value>
+  </data>
+  <data name="Mtif_EmptyAnnotations" xml:space="preserve">
+    <value>批注文件不包含任何批注。</value>
+  </data>
+  <data name="Mtif_ReadOnly" xml:space="preserve">
+    <value>当前文件以只读方式打开，无法导入或导出批注。</value>
+  </data>
+  <data name="Mtif_ExportFtifOnly" xml:space="preserve">
+    <value>只能从已保存且包含批注的专有工程（.ftif）导出批注。</value>
+  </data>
+  <data name="Mtif_NeedsRebuild" xml:space="preserve">
+    <value>该工程的合成图需要重建，请先打开并保存后再导出批注。</value>
+  </data>
+  <data name="Mtif_SourceChanged" xml:space="preserve">
+    <value>文件已被外部修改，请重新打开后再导出批注。</value>
+  </data>
+  <data name="Mtif_OverwriteFileTitle" xml:space="preserve">
+    <value>覆盖已有批注文件？</value>
+  </data>
+  <data name="Mtif_OverwriteFileMessage" xml:space="preserve">
+    <value>文件“{0}”已存在。覆盖后，原有批注文件将被替换。</value>
+  </data>
+  <data name="Mtif_Overwrite" xml:space="preserve">
+    <value>覆盖</value>
+  </data>
+  <data name="Mtif_FileNameMismatchTitle" xml:space="preserve">
+    <value>批注来源与当前文件的主文件名不同</value>
+  </data>
+  <data name="Mtif_FileNameMismatchMessage" xml:space="preserve">
+    <value>批注来源：{0}
+当前文件：{1}
+分辨率：{2} × {3}
+
+请确认这些批注适用于当前图片。</value>
+  </data>
+  <data name="Mtif_ContinueImport" xml:space="preserve">
+    <value>继续导入</value>
+  </data>
+  <data name="Mtif_ResolutionMismatchTitle" xml:space="preserve">
+    <value>图片分辨率不同，批注位置可能不准确</value>
+  </data>
+  <data name="Mtif_ResolutionMismatchMessage" xml:space="preserve">
+    <value>批注来源：{0}　{1} × {2}
+当前文件：{3}　{4} × {5}
+
+等比缩放将以左上角为基准，按 {6:0.##%} 调整批注的位置和区域。线宽、字号及效果强度保持不变。
+
+原位导入将保留原有坐标和尺寸，部分批注可能超出当前图片。</value>
+  </data>
+  <data name="Mtif_ResolutionMismatchOutOfBounds" xml:space="preserve">
+    <value>部分源批注本身位于源画布之外，缩放后仍可能超出当前图片。</value>
+  </data>
+  <data name="Mtif_ConflictTitle" xml:space="preserve">
+    <value>当前图片已有批注</value>
+  </data>
+  <data name="Mtif_ConflictMessage" xml:space="preserve">
+    <value>当前已有 {0} 条批注，即将导入 {1} 条批注。
+
+覆盖将替换当前全部批注。
+追加将保留当前批注，并将导入的批注放在最上层。
+
+导入后可一次撤销。</value>
+  </data>
+  <data name="Mtif_ScaleToFit" xml:space="preserve">
+    <value>等比缩放导入</value>
+  </data>
+  <data name="Mtif_OriginalPosition" xml:space="preserve">
+    <value>原位导入</value>
+  </data>
+  <data name="Mtif_Append" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Mtif_Replace" xml:space="preserve">
+    <value>覆盖</value>
+  </data>
+  <data name="Mtif_CancelImport" xml:space="preserve">
+    <value>取消导入</value>
+  </data>
+  <data name="Mtif_NumberConflict" xml:space="preserve">
+    <value>追加时，重复的步骤编号将自动调整。</value>
+  </data>
+  <data name="Mtif_InvalidFile" xml:space="preserve">
+    <value>批注文件格式无效或已损坏。</value>
+  </data>
+  <data name="Mtif_UnsupportedVersion" xml:space="preserve">
+    <value>当前版本无法读取此批注文件，请使用较新版本的工具。</value>
+  </data>
+  <data name="Mtif_TooLarge" xml:space="preserve">
+    <value>批注文件超过允许的大小。</value>
+  </data>
+  <data name="Mtif_InvalidTarget" xml:space="preserve">
+    <value>当前图片或批注已发生变化，请重新导入。</value>
+  </data>
+  <data name="Mtif_ImportFailedTitle" xml:space="preserve">
+    <value>导入批注失败</value>
+  </data>
+  <data name="Mtif_ExportFailedTitle" xml:space="preserve">
+    <value>导出批注失败</value>
+  </data>
+  <data name="Mtif_ImportSucceededFormat" xml:space="preserve">
+    <value>已导入 {0} 条批注，可按 Ctrl+Z 撤销。</value>
+  </data>
+  <data name="Mtif_ExportSucceededFormat" xml:space="preserve">
+    <value>批注已导出到 {0}。</value>
+  </data>
+  <data name="Mtif_ExportConflict" xml:space="preserve">
+    <value>目标批注文件已被其他程序修改，已中止覆盖。</value>
+  </data>
+  <data name="Mtif_ExportRevisionChanged" xml:space="preserve">
+    <value>导出期间文档内容已发生变化，已中止导出。</value>
+  </data>
+  <data name="Mtif_ExportWriteFailed" xml:space="preserve">
+    <value>无法写入批注文件，原有文件未被修改。</value>
+  </data>
+  <data name="Mtif_ExportVerifyFailed" xml:space="preserve">
+    <value>批注文件回读校验失败，原有文件未被修改。</value>
+  </data>
+  <data name="Mtif_ExportReadFailed" xml:space="preserve">
+    <value>无法读取源文件的批注信息。</value>
+  </data>
+  <data name="Mtif_ImportPrepareFailed" xml:space="preserve">
+    <value>无法准备导入的批注，当前文档未做任何更改。</value>
+  </data>
+  <data name="Mtif_Busy" xml:space="preserve">
+    <value>正在执行文件操作，请稍后再试。</value>
+  </data>
+  <data name="Diagnostics_MtifExport" xml:space="preserve">
+    <value>批注导出</value>
+  </data>
+  <data name="Diagnostics_MtifImport" xml:space="preserve">
+    <value>批注导入</value>
+  </data>
+  <data name="ReplaceSource_Menu" xml:space="preserve">
+    <value>替换底图…</value>
+  </data>
+  <data name="ReplaceSource_Hint" xml:space="preserve">
+    <value>替换当前底图，保留现有批注</value>
+  </data>
+  <data name="ReplaceSource_PickTitle" xml:space="preserve">
+    <value>选择新底图</value>
+  </data>
+  <data name="ReplaceSource_FileType" xml:space="preserve">
+    <value>支持的图片</value>
+  </data>
+  <data name="ReplaceSource_ResolutionMismatchTitle" xml:space="preserve">
+    <value>新底图与当前画布尺寸不同</value>
+  </data>
+  <data name="ReplaceSource_ResolutionMismatchMessage" xml:space="preserve">
+    <value>当前底图“{0}”为 {1} × {2}，新底图“{3}”为 {4} × {5}。
+
+请选择现有批注的迁移方式（缩放比例 {6:0.####}，仅按左上角等比缩放几何坐标，不改变线宽、字号与效果强度）：</value>
+  </data>
+  <data name="ReplaceSource_ResolutionMismatchOutOfBounds" xml:space="preserve">
+    <value>部分批注可能超出新画布边界，超出部分将按画布裁剪。</value>
+  </data>
+  <data name="ReplaceSource_Cancel" xml:space="preserve">
+    <value>取消替换</value>
+  </data>
+  <data name="ReplaceSource_ScaleToFit" xml:space="preserve">
+    <value>等比缩放</value>
+  </data>
+  <data name="ReplaceSource_OriginalPosition" xml:space="preserve">
+    <value>保留原位</value>
+  </data>
+  <data name="ReplaceSource_ReadOnly" xml:space="preserve">
+    <value>只读工程无法替换底图。</value>
+  </data>
+  <data name="ReplaceSource_OpenImageFirst" xml:space="preserve">
+    <value>请先打开图片后再替换底图。</value>
+  </data>
+  <data name="ReplaceSource_TargetChanged" xml:space="preserve">
+    <value>当前文档已发生变化，已中止替换底图。</value>
+  </data>
+  <data name="ReplaceSource_LocalFileOnly" xml:space="preserve">
+    <value>请选择本地图片文件。</value>
+  </data>
+  <data name="ReplaceSource_DecodeFailed" xml:space="preserve">
+    <value>无法读取所选新底图，当前文档未做任何更改。</value>
+  </data>
+  <data name="ReplaceSource_FtifCompositeUnavailable" xml:space="preserve">
+    <value>所选 FTIF 文件缺少可用的已保存成图，无法作为新底图。</value>
+  </data>
+  <data name="ReplaceSource_MemoryBudgetExceeded" xml:space="preserve">
+    <value>新旧底图占用内存超过历史预算上限，当前文档未做任何更改。</value>
+  </data>
+  <data name="ReplaceSource_EffectBudgetExceeded" xml:space="preserve">
+    <value>替换后的效果位图占用内存超过允许上限，当前文档未做任何更改。</value>
+  </data>
+  <data name="ReplaceSource_EffectPrepareFailed" xml:space="preserve">
+    <value>无法基于新底图重新生成效果标注，当前文档未做任何更改。</value>
+  </data>
+  <data name="ReplaceSource_SucceededFormat" xml:space="preserve">
+    <value>已替换底图“{0}”，可按 Ctrl+Z 撤销。</value>
+  </data>
+  <data name="ReplaceSource_FailedTitle" xml:space="preserve">
+    <value>替换底图失败</value>
+  </data>
+  <data name="ReplaceSource_HistoryLabel" xml:space="preserve">
+    <value>替换底图</value>
+  </data>
+  <data name="ReplaceSource_UndoFailed" xml:space="preserve">
+    <value>无法撤销到上一状态：{0}</value>
+  </data>
+  <data name="ReplaceSource_RedoFailed" xml:space="preserve">
+    <value>无法重做到下一状态：{0}</value>
+  </data>
+  <data name="ReplaceSource_Busy" xml:space="preserve">
+    <value>正在执行文件操作，请稍后再试。</value>
+  </data>
+  <data name="ReplaceSource_SourceFileChanged" xml:space="preserve">
+    <value>所选新底图文件在操作期间发生变化，请重新选择。</value>
+  </data>
+  <data name="ReplaceSource_TargetFileChanged" xml:space="preserve">
+    <value>目标工程文件在打开前已发生变化，已取消替换底图。</value>
+  </data>
+  <data name="ReplaceSource_RestoreEffectBudgetExceeded" xml:space="preserve">
+    <value>恢复目标状态的效果位图超过允许上限，历史未做任何更改。</value>
+  </data>
+  <data name="ReplaceSource_RestoreEffectPrepareFailed" xml:space="preserve">
+    <value>无法为目标底图重新生成效果标注，历史未做任何更改。</value>
+  </data>
+  <data name="ReplaceSource_SameAsTarget" xml:space="preserve">
+    <value>不能将当前工程文件自身作为新底图，请选择其他图片文件。</value>
+  </data>
+  <data name="ReplaceSource_IdentityUnknown" xml:space="preserve">
+    <value>无法确认所选图片与当前工程是否为同一文件，已中止替换底图。</value>
+  </data>
+  <data name="Diagnostics_ReplaceSource" xml:space="preserve">
+    <value>替换底图</value>
+  </data>
+  <data name="History_Undone" xml:space="preserve">
+    <value>已撤销</value>
+  </data>
+  <data name="History_UndoneFormat" xml:space="preserve">
+    <value>已撤销：{0}</value>
+  </data>
+  <data name="History_Redone" xml:space="preserve">
+    <value>已重做</value>
+  </data>
+  <data name="History_RedoneFormat" xml:space="preserve">
+    <value>已重做：{0}</value>
+  </data>
+  <data name="History_AddAnnotation" xml:space="preserve">
+    <value>添加批注</value>
+  </data>
+  <data name="History_AddRectangle" xml:space="preserve">
+    <value>添加矩形</value>
+  </data>
+  <data name="History_AddEllipse" xml:space="preserve">
+    <value>添加椭圆</value>
+  </data>
+  <data name="History_AddLine" xml:space="preserve">
+    <value>添加直线</value>
+  </data>
+  <data name="History_AddArrow" xml:space="preserve">
+    <value>添加箭头</value>
+  </data>
+  <data name="History_AddFreehand" xml:space="preserve">
+    <value>添加画笔</value>
+  </data>
+  <data name="History_AddText" xml:space="preserve">
+    <value>添加文字</value>
+  </data>
+  <data name="History_AddSpeechBalloon" xml:space="preserve">
+    <value>添加气泡</value>
+  </data>
+  <data name="History_AddStep" xml:space="preserve">
+    <value>添加编号</value>
+  </data>
+  <data name="History_AddHighlight" xml:space="preserve">
+    <value>添加高亮</value>
+  </data>
+  <data name="History_AddBlur" xml:space="preserve">
+    <value>添加模糊</value>
+  </data>
+  <data name="History_AddPixelate" xml:space="preserve">
+    <value>添加马赛克</value>
+  </data>
+  <data name="History_AddMagnify" xml:space="preserve">
+    <value>添加放大镜</value>
+  </data>
+  <data name="History_MoveAnnotation" xml:space="preserve">
+    <value>移动批注</value>
+  </data>
+  <data name="History_ResizeAnnotation" xml:space="preserve">
+    <value>调整批注大小</value>
+  </data>
+  <data name="History_RotateAnnotation" xml:space="preserve">
+    <value>旋转批注</value>
+  </data>
+  <data name="History_DeleteAnnotation" xml:space="preserve">
+    <value>删除批注</value>
+  </data>
+  <data name="History_DuplicateAnnotation" xml:space="preserve">
+    <value>复制批注</value>
+  </data>
+  <data name="History_EditStyle" xml:space="preserve">
+    <value>修改批注样式</value>
+  </data>
+  <data name="History_EditText" xml:space="preserve">
+    <value>编辑文字</value>
+  </data>
+  <data name="History_ChangeNumber" xml:space="preserve">
+    <value>修改编号</value>
+  </data>
+  <data name="History_ReorderAnnotation" xml:space="preserve">
+    <value>调整顺序</value>
+  </data>
+  <data name="History_HideAnnotation" xml:space="preserve">
+    <value>隐藏批注</value>
+  </data>
+  <data name="History_ShowAnnotation" xml:space="preserve">
+    <value>显示批注</value>
+  </data>
+  <data name="History_LockAnnotation" xml:space="preserve">
+    <value>锁定批注</value>
+  </data>
+  <data name="History_UnlockAnnotation" xml:space="preserve">
+    <value>解锁批注</value>
+  </data>
+  <data name="History_ImportAnnotationsFormat" xml:space="preserve">
+    <value>导入 {0} 条批注</value>
+  </data>
+  <data name="Browser_FilterPlaceholder" xml:space="preserve">
+    <value>搜索文件名…</value>
+  </data>
+  <data name="Browser_FilterKeywordLabel" xml:space="preserve">
+    <value>筛选文件名</value>
+  </data>
+  <data name="Browser_FilterClearKeyword" xml:space="preserve">
+    <value>清除关键词</value>
+  </data>
+  <data name="Browser_FilterKindAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Browser_FilterKindFtif" xml:space="preserve">
+    <value>仅 .ftif</value>
+  </data>
+  <data name="Browser_FilterKindOriginal" xml:space="preserve">
+    <value>仅未标注原图</value>
+  </data>
+  <data name="Browser_FilterKindOriginalHint" xml:space="preserve">
+    <value>仅显示当前目录支持的非 .ftif 普通图片（不读取文件内部轨迹，也不隐藏旁边有同名 .ftif 的原图）</value>
+  </data>
+  <data name="Browser_FilterEmpty" xml:space="preserve">
+    <value>没有符合筛选条件的图片</value>
+  </data>
+  <data name="Browser_FilterClear" xml:space="preserve">
+    <value>清除筛选</value>
+  </data>
+  <data name="Browser_CopyImage" xml:space="preserve">
+    <value>复制图片</value>
+  </data>
+  <data name="Browser_CopyImageSucceeded" xml:space="preserve">
+    <value>图片已复制到剪贴板</value>
+  </data>
+  <data name="Browser_CopyImageFailed" xml:space="preserve">
+    <value>无法复制图片到剪贴板。</value>
+  </data>
+  <data name="Browser_CopyImageClipboardUnavailable" xml:space="preserve">
+    <value>剪贴板不可用。</value>
+  </data>
+  <data name="Browser_CopyImageEncodeFailed" xml:space="preserve">
+    <value>无法将图片编码为剪贴板格式。</value>
+  </data>
+  <data name="Browser_CopyImageUnreadable" xml:space="preserve">
+    <value>图像数据损坏或不完整。</value>
+  </data>
+  <data name="Browser_CopyImageTooLarge" xml:space="preserve">
+    <value>图像尺寸或内存占用超过允许上限。</value>
+  </data>
+  <data name="Browser_CopyImageFailedFormat" xml:space="preserve">
+    <value>复制图片失败：{0}（{1}）</value>
+  </data>
+  <data name="ShortcutHelp_BrowserTitle" xml:space="preserve">
+    <value>浏览快捷键一览</value>
+  </data>
+  <data name="ShortcutHelp_EditorTitle" xml:space="preserve">
+    <value>编辑快捷键一览</value>
+  </data>
+  <data name="ShortcutHelp_AllButton" xml:space="preserve">
+    <value>全部快捷键</value>
+  </data>
+  <data name="ShortcutHelp_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ShortcutHelp_Footnote_Browser" xml:space="preserve">
+    <value>Ctrl+0 / Ctrl+1 同时支持主键盘与数字小键盘；输入框聚焦时，方向键、Delete、Ctrl+V 等由文本框处理。</value>
+  </data>
+  <data name="ShortcutHelp_Footnote_Editor" xml:space="preserve">
+    <value>现有工具映射没有独立的马赛克字母快捷键；输入框聚焦时，编辑快捷键让位于文字输入。</value>
+  </data>
+  <data name="Shortcut_HintBar_AutomationName" xml:space="preserve">
+    <value>快捷键提示栏</value>
+  </data>
+  <data name="Shortcut_GroupFiles" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Shortcut_GroupFileList" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="Shortcut_GroupPreview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="Shortcut_GroupFullscreen" xml:space="preserve">
+    <value>全屏</value>
+  </data>
+  <data name="Shortcut_GroupDirectoryTree" xml:space="preserve">
+    <value>目录树</value>
+  </data>
+  <data name="Shortcut_GroupPreviewSplitter" xml:space="preserve">
+    <value>预览分隔条</value>
+  </data>
+  <data name="Shortcut_GroupHelp" xml:space="preserve">
+    <value>帮助</value>
+  </data>
+  <data name="Shortcut_GroupEditorFileNavView" xml:space="preserve">
+    <value>文件、导航与显示</value>
+  </data>
+  <data name="Shortcut_GroupEditorActions" xml:space="preserve">
+    <value>编辑操作</value>
+  </data>
+  <data name="Shortcut_GroupTools" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="Shortcut_HintOpen" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Shortcut_HintEdit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Shortcut_HintBrowse" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="Shortcut_HintRefresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Shortcut_HintDelete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Shortcut_HintSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Shortcut_HintUndo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="Shortcut_HintRedo" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="Shortcut_HintCopy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Shortcut_HintSwitchImage" xml:space="preserve">
+    <value>切图</value>
+  </data>
+  <data name="Shortcut_HintAll" xml:space="preserve">
+    <value>全部快捷键</value>
+  </data>
+  <data name="Shortcut_KeyArrows" xml:space="preserve">
+    <value>方向键</value>
+  </data>
+  <data name="Shortcut_KeyShiftArrows" xml:space="preserve">
+    <value>Shift+方向键</value>
+  </data>
+  <data name="Shortcut_KeyNumpadPlusMinus" xml:space="preserve">
+    <value>数字键盘 + / −</value>
+  </data>
+  <data name="Shortcut_KeyNumpadMulDiv" xml:space="preserve">
+    <value>数字键盘 * / ÷</value>
+  </data>
+  <data name="Shortcut_CondCanvasFocus" xml:space="preserve">
+    <value>画布焦点下</value>
+  </data>
+  <data name="Shortcut_CondAnnotationList" xml:space="preserve">
+    <value>批注列表内</value>
+  </data>
+  <data name="Shortcut_CondThumbnails" xml:space="preserve">
+    <value>缩略图视图</value>
+  </data>
+  <data name="Shortcut_CondDetails" xml:space="preserve">
+    <value>详细信息视图</value>
+  </data>
+  <data name="Shortcut_DescOpenImage" xml:space="preserve">
+    <value>打开图片</value>
+  </data>
+  <data name="Shortcut_DescPasteFiles" xml:space="preserve">
+    <value>粘贴文件</value>
+  </data>
+  <data name="Shortcut_DescRefreshFolder" xml:space="preserve">
+    <value>刷新目录</value>
+  </data>
+  <data name="Shortcut_DescEditSelectedImage" xml:space="preserve">
+    <value>编辑选中图片</value>
+  </data>
+  <data name="Shortcut_DescMoveSelection" xml:space="preserve">
+    <value>移动选择</value>
+  </data>
+  <data name="Shortcut_DescMoveToRecycleBin" xml:space="preserve">
+    <value>移入回收站</value>
+  </data>
+  <data name="Shortcut_DescDeletePermanently" xml:space="preserve">
+    <value>确认后彻底删除</value>
+  </data>
+  <data name="Shortcut_DescFitWindow" xml:space="preserve">
+    <value>适应窗口</value>
+  </data>
+  <data name="Shortcut_DescActualSize" xml:space="preserve">
+    <value>原始大小</value>
+  </data>
+  <data name="Shortcut_DescFullscreenPrevNext" xml:space="preserve">
+    <value>上一张、下一张同格式图片</value>
+  </data>
+  <data name="Shortcut_DescExitFullscreen" xml:space="preserve">
+    <value>退出全屏</value>
+  </data>
+  <data name="Shortcut_DescTreePrevNext" xml:space="preserve">
+    <value>上一个、下一个可见目录</value>
+  </data>
+  <data name="Shortcut_DescTreeCollapseExpand" xml:space="preserve">
+    <value>折叠或移至父项、展开或进入子项</value>
+  </data>
+  <data name="Shortcut_DescTreeOpenFolder" xml:space="preserve">
+    <value>打开目录</value>
+  </data>
+  <data name="Shortcut_DescTreeExpandCollapse" xml:space="preserve">
+    <value>展开、折叠</value>
+  </data>
+  <data name="Shortcut_DescTreeRecursiveExpandCollapse" xml:space="preserve">
+    <value>递归展开、折叠</value>
+  </data>
+  <data name="Shortcut_DescTreeRecursiveToggle" xml:space="preserve">
+    <value>递归执行折叠、展开或切换</value>
+  </data>
+  <data name="Shortcut_DescSplitterResize" xml:space="preserve">
+    <value>调整预览高度</value>
+  </data>
+  <data name="Shortcut_DescSplitterCancel" xml:space="preserve">
+    <value>取消当前调整</value>
+  </data>
+  <data name="Shortcut_DescOpenHelp" xml:space="preserve">
+    <value>打开快捷键一览</value>
+  </data>
+  <data name="Shortcut_DescSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Shortcut_DescSaveAs" xml:space="preserve">
+    <value>另存为</value>
+  </data>
+  <data name="Shortcut_DescSwitchImage" xml:space="preserve">
+    <value>切换上一张、下一张</value>
+  </data>
+  <data name="Shortcut_DescRefreshCurrentFolder" xml:space="preserve">
+    <value>刷新所在目录</value>
+  </data>
+  <data name="Shortcut_DescRestoreActualSize" xml:space="preserve">
+    <value>恢复原始大小</value>
+  </data>
+  <data name="Shortcut_DescToggleToolbars" xml:space="preserve">
+    <value>显示或隐藏工具栏</value>
+  </data>
+  <data name="Shortcut_DescUndo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="Shortcut_DescRedo" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="Shortcut_DescCutAnnotation" xml:space="preserve">
+    <value>剪切选中批注</value>
+  </data>
+  <data name="Shortcut_DescCopySmart" xml:space="preserve">
+    <value>优先复制选中批注，否则复制完整图片</value>
+  </data>
+  <data name="Shortcut_DescCopyAnnotation" xml:space="preserve">
+    <value>复制选中批注</value>
+  </data>
+  <data name="Shortcut_DescPasteAnnotation" xml:space="preserve">
+    <value>粘贴批注</value>
+  </data>
+  <data name="Shortcut_DescDuplicateAnnotation" xml:space="preserve">
+    <value>创建选中批注副本</value>
+  </data>
+  <data name="Shortcut_DescDeleteAnnotation" xml:space="preserve">
+    <value>删除选中批注</value>
+  </data>
+  <data name="Shortcut_DescNudge1px" xml:space="preserve">
+    <value>移动选中批注 1 像素</value>
+  </data>
+  <data name="Shortcut_DescNudge10px" xml:space="preserve">
+    <value>移动选中批注 10 像素</value>
+  </data>
+  <data name="Shortcut_DescCycleSelection" xml:space="preserve">
+    <value>循环选择批注</value>
+  </data>
+  <data name="Shortcut_DescBringFrontSendBack" xml:space="preserve">
+    <value>置顶、置底</value>
+  </data>
+  <data name="Shortcut_DescForwardBackward" xml:space="preserve">
+    <value>上移一层、下移一层</value>
+  </data>
+  <data name="Shortcut_DescReorderInList" xml:space="preserve">
+    <value>调整批注顺序</value>
+  </data>
+  <data name="Shortcut_DescTextEditConfirmCancel" xml:space="preserve">
+    <value>文字编辑确认、取消</value>
+  </data>
+  <data name="Shortcut_DescEscapeEditor" xml:space="preserve">
+    <value>取消当前操作、关闭面板、取消选择或请求关闭编辑器</value>
+  </data>
+  <data name="Import_ExtensionMismatch" xml:space="preserve">
+    <value>文件“{0}”的实际格式为 {1}，与扩展名“{2}”不符，建议更名为“{3}”。更名不会改动文件内容。</value>
+  </data>
+  <data name="Import_NoExtension" xml:space="preserve">
+    <value>（无扩展名）</value>
+  </data>
+  <data name="Import_UnsupportedDetectedFormat" xml:space="preserve">
+    <value>无法打开“{0}”。检测到文件实际为 {1} 格式，支持的格式为 FTIF、TIFF、JPG、PNG 和 BMP。</value>
+  </data>
+  <data name="Import_RenameTitle" xml:space="preserve">
+    <value>扩展名与实际格式不符</value>
+  </data>
+  <data name="Import_RenamePrompt" xml:space="preserve">
+    <value>文件“{0}”的扩展名为“{1}”，但按文件头识别，实际格式为 {2}。
+更名将直接修改磁盘上的文件名为“{3}”，不改变文件内容。</value>
+  </data>
+  <data name="Import_RenamePromptConflicted" xml:space="preserve">
+    <value>文件“{0}”的扩展名为“{1}”，但按文件头识别，实际格式为 {2}。
+同名文件已存在，将改用带编号的文件名“{3}”；更名直接修改磁盘上的文件名，不改变文件内容。</value>
+  </data>
+  <data name="Import_RenameNotProject" xml:space="preserve">
+    <value>该文件不是有效的专有批注工程，不含可编辑批注。</value>
+  </data>
+  <data name="Import_RenameAndOpen" xml:space="preserve">
+    <value>更名为“{0}”并打开</value>
+  </data>
+  <data name="Import_RenameAndUse" xml:space="preserve">
+    <value>更名为“{0}”并使用</value>
+  </data>
+  <data name="Import_RenamedAndOpened" xml:space="preserve">
+    <value>已更名为“{0}”并打开。</value>
+  </data>
+  <data name="Import_RenameNoFreeName" xml:space="preserve">
+    <value>无法为“{0}”找到可用的文件名，未能更名。</value>
+  </data>
+  <data name="Import_RenameSourceChanged" xml:space="preserve">
+    <value>文件“{0}”在更名前已被更改或移动，已取消更名。</value>
+  </data>
+  <data name="Import_RenameInUse" xml:space="preserve">
+    <value>文件“{0}”正被其他程序或窗口使用，暂时无法更名。</value>
+  </data>
+  <data name="Import_RenameTargetExists" xml:space="preserve">
+    <value>无法更名：“{0}”已存在。</value>
+  </data>
+  <data name="Import_RenameFailed" xml:space="preserve">
+    <value>无法更改文件名：{0}</value>
+  </data>
+  <data name="Import_RenameInvalidTarget" xml:space="preserve">
+    <value>无法更名：目标文件必须与原文件在同一目录，并使用建议的扩展名。</value>
+  </data>
+  <data name="Import_RenameLinkRefused" xml:space="preserve">
+    <value>无法更名：不支持直接更名符号链接或重解析点。</value>
+  </data>
+  <data name="Import_RenameIdentityUnknown" xml:space="preserve">
+    <value>无法更名：无法确认源文件的完整身份，已取消更名。</value>
+  </data>
+  <data name="Import_RenameUnsupportedPlatform" xml:space="preserve">
+    <value>当前系统无法将更名操作安全绑定到已核验的文件句柄，请在文件管理器中手动更改扩展名。</value>
+  </data>
+  <data name="Import_RenameDirectoryChanged" xml:space="preserve">
+    <value>无法更名：源文件所在文件夹已变更，已取消更名。</value>
+  </data>
+  <data name="Browser_ThumbnailExtensionMismatch" xml:space="preserve">
+    <value>格式不符</value>
+  </data>
+  <data name="Browser_ThumbnailExtensionMismatchTip" xml:space="preserve">
+    <value>{0}
+实际格式为 {1}，与扩展名不符；打开即可按提示更名。</value>
+  </data>
+  <data name="Browser_PreviewExtensionMismatch" xml:space="preserve">
+    <value>检测到文件实际格式为 {0}，与扩展名“{1}”不符。
+在编辑器中打开时可按提示更名。</value>
+  </data>
+  <data name="Association_FtifTypeName" xml:space="preserve">
+    <value>FTIF 标注文件</value>
+  </data>
+  <data name="Association_MtifTypeName" xml:space="preserve">
+    <value>MTIF 批注文件</value>
+  </data>
+  <data name="Association_Description" xml:space="preserve">
+    <value>六级截图标注工具：在截图上添加可编辑标注，并把底图与标注一起保存为 FTIF 文件。</value>
+  </data>
+  <data name="Settings_FileAssociations" xml:space="preserve">
+    <value>文件关联</value>
+  </data>
+  <data name="Settings_FileAssociationsRegister" xml:space="preserve">
+    <value>关联 .ftif 与 .mtif 到本程序</value>
+  </data>
+  <data name="Settings_FileAssociationsUnregister" xml:space="preserve">
+    <value>取消文件关联</value>
+  </data>
+  <data name="Association_StatusOn" xml:space="preserve">
+    <value>已登记：.ftif 与 .mtif 在资源管理器中显示专用图标，并可在「打开方式」里选择本程序。</value>
+  </data>
+  <data name="Association_StatusOnOtherDefault" xml:space="preserve">
+    <value>已登记，但 .ftif 或 .mtif 的默认打开方式属于其他程序；可在资源管理器「打开方式 → 选择其他应用」里改选本程序。</value>
+  </data>
+  <data name="Association_StatusOff" xml:space="preserve">
+    <value>已关闭：不登记文件关联。</value>
+  </data>
+  <data name="Association_StatusPending" xml:space="preserve">
+    <value>正在更新文件关联登记…</value>
+  </data>
+  <data name="Association_StatusFailed" xml:space="preserve">
+    <value>文件关联登记失败：{0}</value>
+  </data>
+  <data name="Association_StatusIncomplete" xml:space="preserve">
+    <value>{0} 的文件关联登记未完成，可重新切换开关再试。</value>
+  </data>
+  <data name="Association_WindowsOnly" xml:space="preserve">
+    <value>文件关联只在 Windows 上可用。</value>
+  </data>
+  <data name="Mtif_OpenFromExplorerHint" xml:space="preserve">
+    <value>批注文件要叠加到原图上：请先打开原图，再用「导入批注」选择它。</value>
+  </data>
+  <data name="He_Browser_CurrentFolder" xml:space="preserve">
+    <value>当前文件夹</value>
+  </data>
+  <data name="He_Browser_NoFolderSelected" xml:space="preserve">
+    <value>未选择文件夹</value>
+  </data>
+  <data name="He_Browser_ChooseFolder" xml:space="preserve">
+    <value>选择文件夹…</value>
+  </data>
+  <data name="He_Browser_ChooseFolderHint" xml:space="preserve">
+    <value>浏览并选择要查看的图片文件夹</value>
+  </data>
+  <data name="He_Browser_LocalFolderOnly" xml:space="preserve">
+    <value>请选择本地文件夹。</value>
+  </data>
+  <data name="He_Browser_FilterResultCount" xml:space="preserve">
+    <value>筛选出 {0} 项</value>
+  </data>
+  <data name="He_Browser_FilterResultZero" xml:space="preserve">
+    <value>未找到匹配的图片</value>
+  </data>
+  <data name="He_AnnotationList_ItemAccessible" xml:space="preserve">
+    <value>第 {0}/{1} 项：{2}</value>
+  </data>
+  <data name="He_AnnotationList_ActionAccessible" xml:space="preserve">
+    <value>{0}（第 {1} 项：{2}）</value>
+  </data>
+  <data name="He_AnnotationList_GripAccessible" xml:space="preserve">
+    <value>拖动调整顺序（第 {0} 项：{1}）</value>
+  </data>
+  <data name="He_ToolRail_ScrollUp" xml:space="preserve">
+    <value>向上滚动工具栏</value>
+  </data>
+  <data name="He_ToolRail_ScrollDown" xml:space="preserve">
+    <value>向下滚动工具栏</value>
+  </data>
+  <data name="Resume_RetryFailed" xml:space="preserve">
+    <value>重试失败项（{0}）</value>
+  </data>
+  <data name="Resume_ContinueUnprocessed" xml:space="preserve">
+    <value>继续未处理项（{0}）</value>
+  </data>
+  <data name="Browser_ExportExtensionExpectedFormat" xml:space="preserve">
+    <value>文件扩展名与所选格式不符：“{0}”应使用 {1}，请修改文件名或重新选择格式</value>
+  </data>
+  <data name="Shortcut_HintCopyAnnotation" xml:space="preserve">
+    <value>复制标注</value>
+  </data>
+  <data name="Shortcut_HintCopyImage" xml:space="preserve">
+    <value>复制成图</value>
+  </data>
+  <data name="Toolbar_CopyImage" xml:space="preserve">
+    <value>复制成图</value>
+  </data>
+  <data name="Toast_LastErrorEntry" xml:space="preserve">
+    <value>最近一次失败：{0}</value>
+  </data>
+  <data name="Toast_LastErrorTitle" xml:space="preserve">
+    <value>最近一次失败</value>
+  </data>
+  <data name="Workflow_QueueProgressFormat" xml:space="preserve">
+    <value>筛选结果 {0} / {1}</value>
+  </data>
+  <data name="Workflow_QueueProgressAnnouncementFormat" xml:space="preserve">
+    <value>筛选结果队列，第 {0} 张，共 {1} 张</value>
+  </data>
+  <data name="Workflow_QueuePrevious" xml:space="preserve">
+    <value>队列上一张</value>
+  </data>
+  <data name="Workflow_QueuePreviousHint" xml:space="preserve">
+    <value>切换到筛选结果队列中的上一张</value>
+  </data>
+  <data name="Workflow_QueueNext" xml:space="preserve">
+    <value>队列下一张</value>
+  </data>
+  <data name="Workflow_QueueNextHint" xml:space="preserve">
+    <value>切换到筛选结果队列中的下一张</value>
+  </data>
+  <data name="Workflow_QueueExit" xml:space="preserve">
+    <value>退出队列</value>
+  </data>
+  <data name="Workflow_QueueExitHint" xml:space="preserve">
+    <value>退出筛选结果队列，保留当前文档，上一张／下一张恢复普通目录导航</value>
+  </data>
+  <data name="Workflow_QueueExited" xml:space="preserve">
+    <value>已退出筛选结果队列，上一张／下一张恢复普通目录导航。</value>
+  </data>
+  <data name="Workflow_QueueExitedIdentity" xml:space="preserve">
+    <value>无法确认当前文件在筛选结果队列中的位置，已退出队列。</value>
+  </data>
+  <data name="Workflow_QueueExitedCrossFolder" xml:space="preserve">
+    <value>文件已另存到其他文件夹，已退出筛选结果队列。</value>
+  </data>
+  <data name="Workflow_QueueExitedDuplicate" xml:space="preserve">
+    <value>目标路径与队列中的其他文件重复，已停止操作并退出筛选结果队列。</value>
+  </data>
+  <data name="Workflow_QueueHeldFormat" xml:space="preserve">
+    <value>队列停在当前文件：未能切换到“{0}”。可点「退出队列」恢复普通导航。</value>
+  </data>
+  <data name="Workflow_ConvertVisible" xml:space="preserve">
+    <value>转换当前可见 FTIF…</value>
+  </data>
+  <data name="Workflow_ConvertVisibleFormat" xml:space="preserve">
+    <value>转换当前可见 FTIF({0})…</value>
+  </data>
+  <data name="Workflow_ConvertVisibleHintFormat" xml:space="preserve">
+    <value>把当前可见顺序里的 {0} 个 FTIF 加入批量转换对话框，确认后才执行</value>
+  </data>
+  <data name="Workflow_ConvertVisibleNone" xml:space="preserve">
+    <value>当前没有可见的 FTIF 文件。</value>
+  </data>
+  <data name="Workflow_ConvertVisibleUnavailable" xml:space="preserve">
+    <value>目录或筛选结果正在更新，暂时不能按当前可见范围转换。</value>
+  </data>
+  <data name="Output_SaveProject" xml:space="preserve">
+    <value>保存工程</value>
+  </data>
+  <data name="Output_SaveAs" xml:space="preserve">
+    <value>另存为</value>
+  </data>
+  <data name="Output_AnnotationsMenu" xml:space="preserve">
+    <value>批注 ▾</value>
+  </data>
+  <data name="Output_ExportImage" xml:space="preserve">
+    <value>导出图片</value>
+  </data>
+  <data name="Output_PreviewComposite" xml:space="preserve">
+    <value>预览成图</value>
+  </data>
+  <data name="Output_PreviewFailed" xml:space="preserve">
+    <value>无法预览成图。</value>
+  </data>
+  <data name="Output_History" xml:space="preserve">
+    <value>上一版批注…</value>
+  </data>
+  <data name="Output_CopyImage" xml:space="preserve">
+    <value>复制成图</value>
+  </data>
+  <data name="Output_CopyAnnotationDone" xml:space="preserve">
+    <value>已复制标注，仅可在编辑器内粘贴。</value>
+  </data>
+  <data name="Output_HiddenEffectsTitle" xml:space="preserve">
+    <value>检查隐藏的区域效果</value>
+  </data>
+  <data name="Output_HiddenEffectsMessage" xml:space="preserve">
+    <value>有 {0} 处区域效果已隐藏，输出中可能露出原图。</value>
+  </data>
+  <data name="Output_ReturnToCheck" xml:space="preserve">
+    <value>返回检查</value>
+  </data>
+  <data name="Output_ContinueOutput" xml:space="preserve">
+    <value>继续输出</value>
+  </data>
+  <data name="Output_UpgradeTitle" xml:space="preserve">
+    <value>保存工程</value>
+  </data>
+  <data name="Output_UpgradeMessage" xml:space="preserve">
+    <value>将标注保存为工程文件“{0}”，之后可继续编辑。</value>
+  </data>
+  <data name="Output_UpgradeAction" xml:space="preserve">
+    <value>保存工程</value>
+  </data>
+  <data name="BatchConversion_IncludePaths" xml:space="preserve">
+    <value>复制含完整路径的详细报告（可能包含敏感信息）</value>
+  </data>
+  <data name="BatchConversion_Round" xml:space="preserve">
+    <value>本轮处理 {0} 项：{1}</value>
+  </data>
+  <data name="BatchConversion_Cumulative" xml:space="preserve">
+    <value>清单累计 {0} 项</value>
+  </data>
+  <data name="BatchConversion_OverwriteRisk" xml:space="preserve">
+    <value>强制覆盖会替换已有输出文件，且不会逐项询问。请先确认输出位置。</value>
+  </data>
+  <data name="BatchConversion_FailureHelp" xml:space="preserve">
+    <value>失败：请检查源文件、输出位置和权限，修正后重试。</value>
+  </data>
+  <data name="BatchConversion_VerifyFailureHelp" xml:space="preserve">
+    <value>校验失败：请检查或重新获取源文件，再重试。</value>
+  </data>
+  <data name="BatchConversion_Details" xml:space="preserve">
+    <value>查看错误详情</value>
+  </data>
+  <data name="BatchConversion_SafeReportLine" xml:space="preserve">
+    <value>第 {0} 项：{1}</value>
+  </data>
+  <data name="BatchConversion_SafeRenamed" xml:space="preserve">
+    <value>成功（已另存新名称）</value>
+  </data>
+  <data name="Settings_RecentFiles" xml:space="preserve">
+    <value>最近文件</value>
+  </data>
+  <data name="Settings_RecentStop" xml:space="preserve">
+    <value>停止记录最近文件</value>
+  </data>
+  <data name="Settings_RecentStart" xml:space="preserve">
+    <value>恢复记录最近文件</value>
+  </data>
+  <data name="Settings_RecentClear" xml:space="preserve">
+    <value>清空最近文件</value>
+  </data>
+  <data name="Settings_RecentRecording" xml:space="preserve">
+    <value>正在记录最近文件。</value>
+  </data>
+  <data name="Settings_RecentStopped" xml:space="preserve">
+    <value>已停止记录；已有列表会保留，直至手动清空。</value>
+  </data>
+  <data name="Settings_JpegLowWarning" xml:space="preserve">
+    <value>质量低于 50 时图片可能出现明显失真；请检查导出结果。</value>
+  </data>
+  <data name="Settings_AssociationFailure" xml:space="preserve">
+    <value>关联失败，请检查权限后重试。</value>
+  </data>
+  <data name="Settings_AssociationDetails" xml:space="preserve">
+    <value>详情（含路径）</value>
+  </data>
+  <data name="Settings_AssociationCopy" xml:space="preserve">
+    <value>复制错误详情</value>
+  </data>
+  <data name="Review_RegionEffects" xml:space="preserve"><value>区域效果</value></data>
+  <data name="Review_EffectExplanation" xml:space="preserve"><value>均色取区域内底图的平均色。移动或缩放后自动重新取色。</value></data>
+  <data name="Review_ActualSize" xml:space="preserve"><value>原大</value></data>
+  <data name="Review_AnnotationEmpty" xml:space="preserve"><value>暂无标注，选择工具后在画布上添加。</value></data>
+  <data name="Review_AnnotationOrder" xml:space="preserve"><value>拖动或按 Alt + ↑ / ↓ 调整顺序</value></data>
+  <data name="Review_AnnotationHidden" xml:space="preserve"><value>已隐藏</value></data>
+  <data name="Review_AnnotationNumber" xml:space="preserve"><value>第 {0} 项 · {1}</value></data>
+  <data name="Review_BrowserNonFtif" xml:space="preserve"><value>普通图片（非 FTIF）</value></data>
+  <data name="Review_FullscreenIndex" xml:space="preserve"><value>同格式 {0}/{1}　</value></data>
+  <data name="Review_FullscreenHelp" xml:space="preserve"><value>长按鼠标或按住空格放大 · 左右切换 · F1 查看提示 · Esc 退出</value></data>
+  <data name="Review_EditorHelpFootnote" xml:space="preserve"><value>现有工具映射没有独立的马赛克字母快捷键；输入框聚焦时，编辑快捷键让位于文字输入。设置位于浏览窗口。</value></data>
+  <data name="Review_PreviewHelp" xml:space="preserve"><value>点击右上角全屏查看；选择原大后可拖动图片查看细节。</value></data>
+  <data name="SavedHistory_Title" xml:space="preserve">
+    <value>上一版标注</value>
+  </data>
+  <data name="SavedHistory_Restore" xml:space="preserve">
+    <value>恢复上一版</value>
+  </data>
+  <data name="SavedHistory_Clear" xml:space="preserve">
+    <value>清除历史并保存</value>
+  </data>
+  <data name="SavedHistory_Restored" xml:space="preserve">
+    <value>已恢复上一版标注。</value>
+  </data>
+  <data name="SavedHistory_Unavailable" xml:space="preserve">
+    <value>没有可用的上一版标注，或历史数据无法读取。</value>
+  </data>
+  <data name="SavedHistory_InvalidClear" xml:space="preserve">
+    <value>上一版标注无法读取或版本不受支持，不能恢复。清除历史会同时保存当前编辑；保存成功后无法从文件恢复上一版。</value>
+  </data>
+  <data name="SavedHistory_OrderChanged" xml:space="preserve">
+    <value>顺序或成员已变化</value>
+  </data>
+  <data name="SavedHistory_OrderSame" xml:space="preserve">
+    <value>顺序相同</value>
+  </data>
+  <data name="SavedHistory_Difference" xml:space="preserve">
+    <value>上一版 {0} 项，当前 {1} 项。
+相对上一版：新增 {2} 项，删除 {3} 项，内容修改 {4} 项；{5}。
+
+恢复会替换当前标注，并可撤销。清除历史会同时保存当前编辑；保存成功后无法从文件恢复上一版。</value>
+  </data>
+  <data name="Output_ExportAnnotationsTitle" xml:space="preserve">
+    <value>导出批注</value>
+  </data>
+  <data name="Output_ExportAnnotationsMessage" xml:space="preserve">
+    <value>MTIF 只包含当前批注，不包含底图或上一版；批注文字仍可读取。它不是脱敏图片。</value>
+  </data>
+  <data name="Output_ExportAnnotationsAction" xml:space="preserve">
+    <value>导出批注</value>
+  </data>
+  <data name="Settings_CopyFailed" xml:space="preserve"><value>无法复制详情，请检查系统剪贴板后重试。</value></data>
+</root>

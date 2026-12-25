@@ -1,0 +1,1330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lv6-remark-cli operations v1",
+  "description": "静态结构校验。引用、锁定、更新目标、资源上限和画布约束请使用 apply --dry-run 校验。",
+  "type": "object",
+  "required": [
+    "version",
+    "operations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/operation"
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "op": {
+      "enum": [
+        "add",
+        "update",
+        "move",
+        "delete",
+        "reorder"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "description": "已有标注的非零 UUID，用 list 查询",
+      "format": "uuid"
+    },
+    "ref": {
+      "type": "string",
+      "description": "新增标注的批内唯一非空名称，后续操作可用它替代 id",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "description": "update 只可在 blur、pixelate、average 之间切换，均色要求矩形",
+      "enum": [
+        "rectangle",
+        "ellipse",
+        "line",
+        "arrow",
+        "freehand",
+        "text",
+        "speechBalloon",
+        "number",
+        "highlight",
+        "blur",
+        "pixelate",
+        "magnify",
+        "average"
+      ]
+    },
+    "x": {
+      "type": "number",
+      "description": "左上角 X，编号用圆心 X"
+    },
+    "y": {
+      "type": "number",
+      "description": "左上角 Y，编号用圆心 Y"
+    },
+    "width": {
+      "type": "number",
+      "description": "宽度，正数",
+      "exclusiveMinimum": 0
+    },
+    "height": {
+      "type": "number",
+      "description": "高度，正数",
+      "exclusiveMinimum": 0
+    },
+    "from": {
+      "$ref": "#/$defs/point",
+      "description": "起点 X,Y，与 to 配对"
+    },
+    "to": {
+      "$ref": "#/$defs/point",
+      "description": "终点 X,Y，与 from 配对"
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 2,
+      "description": "至少两个点的 JSON 数组，例如 '[[1,2],[3,4]]'"
+    },
+    "color": {
+      "type": "string",
+      "description": "描边色，文字、气泡、编号用作文字色"
+    },
+    "fill": {
+      "type": "string",
+      "description": "填充色，线条等开放图形可能无可见填充"
+    },
+    "strokeWidth": {
+      "type": "number",
+      "description": "线宽 ≥ 0，别名 --stroke",
+      "minimum": 0
+    },
+    "rotation": {
+      "type": "number",
+      "description": "旋转角度，单位为度"
+    },
+    "visible": {
+      "type": "boolean",
+      "description": "是否显示，true 或 false"
+    },
+    "locked": {
+      "type": "boolean",
+      "description": "是否锁定，解锁需单独执行 update --locked false"
+    },
+    "ellipse": {
+      "type": "boolean",
+      "description": "是否使用椭圆效果区域"
+    },
+    "amount": {
+      "type": "number",
+      "description": "正数，高斯半径、马赛克块大小或放大倍率（1 至 10）",
+      "exclusiveMinimum": 0
+    },
+    "text": {
+      "type": "string",
+      "description": "文字内容，含空格时用引号包围"
+    },
+    "fontSize": {
+      "type": "number",
+      "description": "字号，正数",
+      "exclusiveMinimum": 0
+    },
+    "number": {
+      "type": "integer",
+      "description": "工程内唯一编号，1 至 2147483646",
+      "minimum": 1,
+      "maximum": 2147483646
+    },
+    "source": {
+      "$ref": "#/$defs/point",
+      "description": "放大镜采样中心 X,Y，默认取区域中心"
+    },
+    "tail": {
+      "$ref": "#/$defs/point",
+      "description": "气泡或编号尾端 X,Y"
+    },
+    "dx": {
+      "type": "number",
+      "description": "水平位移，负数向左"
+    },
+    "dy": {
+      "type": "number",
+      "description": "垂直位移，负数向上"
+    },
+    "position": {
+      "type": "string",
+      "description": "front 顶层、back 底层，或从底层起的零基索引字符串",
+      "pattern": "^(front|back|[0-9]+)$"
+    },
+    "operation": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "$ref": "#/$defs/op"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "x": {
+          "$ref": "#/$defs/x"
+        },
+        "y": {
+          "$ref": "#/$defs/y"
+        },
+        "width": {
+          "$ref": "#/$defs/width"
+        },
+        "height": {
+          "$ref": "#/$defs/height"
+        },
+        "from": {
+          "$ref": "#/$defs/from"
+        },
+        "to": {
+          "$ref": "#/$defs/to"
+        },
+        "points": {
+          "$ref": "#/$defs/points"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "fill": {
+          "$ref": "#/$defs/fill"
+        },
+        "strokeWidth": {
+          "$ref": "#/$defs/strokeWidth"
+        },
+        "rotation": {
+          "$ref": "#/$defs/rotation"
+        },
+        "visible": {
+          "$ref": "#/$defs/visible"
+        },
+        "locked": {
+          "$ref": "#/$defs/locked"
+        },
+        "ellipse": {
+          "$ref": "#/$defs/ellipse"
+        },
+        "amount": {
+          "$ref": "#/$defs/amount"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "fontSize": {
+          "$ref": "#/$defs/fontSize"
+        },
+        "number": {
+          "$ref": "#/$defs/number"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "tail": {
+          "$ref": "#/$defs/tail"
+        },
+        "dx": {
+          "$ref": "#/$defs/dx"
+        },
+        "dy": {
+          "$ref": "#/$defs/dy"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "rectangle"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "color",
+              "fill",
+              "strokeWidth",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "from"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "to"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "from",
+                "to"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "y"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "width"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "height"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "ellipse"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "color",
+              "fill",
+              "strokeWidth",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "from"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "to"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "from",
+                "to"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "y"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "width"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "height"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "line"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "color",
+              "fill",
+              "strokeWidth",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "arrow"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "color",
+              "fill",
+              "strokeWidth",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "freehand"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "points",
+              "rotation",
+              "visible",
+              "locked",
+              "color",
+              "fill",
+              "strokeWidth",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "points"
+              ]
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "text"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "color",
+              "fill",
+              "text",
+              "fontSize",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "x",
+                "y"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "from"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "to"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "from",
+                "to"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "y"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "width"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "height"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "speechBalloon"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "color",
+              "fill",
+              "strokeWidth",
+              "text",
+              "fontSize",
+              "tail",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "from"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "to"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "from",
+                "to"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "y"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "width"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "height"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "number"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "rotation",
+              "visible",
+              "locked",
+              "color",
+              "fill",
+              "number",
+              "fontSize",
+              "tail",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "x",
+                "y"
+              ]
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "highlight"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "ellipse",
+              "fill",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "from"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "to"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "from",
+                "to"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "y"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "width"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "height"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "blur"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "ellipse",
+              "amount",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "from"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "to"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "from",
+                "to"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "y"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "width"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "height"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "pixelate"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "ellipse",
+              "amount",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "from"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "to"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "from",
+                "to"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "y"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "width"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "height"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "magnify"
+            },
+            "amount": {
+              "minimum": 1,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "ellipse",
+              "amount",
+              "source",
+              "color",
+              "strokeWidth",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "from"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "to"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "from",
+                "to"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "y"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "width"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "height"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "add"
+            },
+            "type": {
+              "const": "average"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "op",
+              "type",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "from"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "to"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "from",
+                "to"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "y"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "width"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "height"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "update"
+            },
+            "type": {
+              "enum": [
+                "blur",
+                "pixelate",
+                "average"
+              ]
+            }
+          },
+          "required": [],
+          "propertyNames": {
+            "enum": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "from",
+              "to",
+              "rotation",
+              "visible",
+              "locked",
+              "color",
+              "fill",
+              "strokeWidth",
+              "points",
+              "text",
+              "fontSize",
+              "tail",
+              "number",
+              "ellipse",
+              "amount",
+              "source",
+              "type",
+              "op",
+              "id",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "ref"
+              ]
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "move"
+            }
+          },
+          "required": [
+            "dx",
+            "dy"
+          ],
+          "propertyNames": {
+            "enum": [
+              "dx",
+              "dy",
+              "op",
+              "id",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "ref"
+              ]
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "delete"
+            }
+          },
+          "required": [],
+          "propertyNames": {
+            "enum": [
+              "op",
+              "id",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "ref"
+              ]
+            }
+          ]
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "reorder"
+            }
+          },
+          "required": [
+            "position"
+          ],
+          "propertyNames": {
+            "enum": [
+              "position",
+              "op",
+              "id",
+              "ref"
+            ]
+          },
+          "oneOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "ref"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

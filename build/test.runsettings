@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <RunConfiguration>
+    <TargetPlatform>x64</TargetPlatform>
+    <TreatNoTestsAsError>true</TreatNoTestsAsError>
+    <!-- 区域固定为 C：fontconfig 的回退字体顺序随 LANG/LC_ALL 变化，会使快照基线因终端而异。 -->
+    <EnvironmentVariables>
+      <LC_ALL>C</LC_ALL>
+      <LANG>C</LANG>
+      <LC_CTYPE>C</LC_CTYPE>
+    </EnvironmentVariables>
+  </RunConfiguration>
+</RunSettings>

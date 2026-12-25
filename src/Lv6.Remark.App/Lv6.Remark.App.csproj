@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>lv6-remark</AssemblyName>
+    <RootNamespace>Lv6.Remark.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../assets/icons/app-icon.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <SelfContained>false</SelfContained>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Lv6.Remark/Lv6.Remark.csproj" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <AvaloniaResource Include="Assets/browser-watermark.png" />
+    <EmbeddedResource Include="../../assets/icons/file-ftif.ico" LogicalName="file-ftif.ico" />
+    <EmbeddedResource Include="../../assets/icons/file-mtif.ico" LogicalName="file-mtif.ico" />
+  </ItemGroup>
+</Project>

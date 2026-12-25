@@ -1,0 +1,135 @@
+<Project>
+
+  <!--
+    架构边界门禁钩子（D129）。门禁脚本用全局属性把它挂到本轮每一次构建上：
+      -p:CustomAfterDirectoryBuildTargets=<本文件绝对路径> -p:Lv6AuditNonce=<本轮随机令牌> -p:Lv6AuditDir=<回执与 SARIF 目录>
+    Lv6AuditNonce 与 Lv6AuditDir 缺一即整个文件不生效：手工 dotnet build 的行为与平时完全一样。
+    编译前挂载，编译回调采集消费项，编译后写回执。
+    诊断轮另调用 Lv6DiagnosticFingerprints，从已校验的命中位置计算纯语法站位。基线准入由两个 Python 入口执行。
+  -->
+
+  <PropertyGroup>
+    <!-- Lv6AuditScope=tool 只由「构建工具工程自身」的那次调用给出：被它顺带编出的依赖工程不属于审计对象，钩子对它们不生效。 -->
+    <_Lv6AuditForeign Condition="'$(Lv6AuditScope)' == 'tool' and '$(MSBuildProjectName)' != 'Lv6.Remark.StaticAudit'">true</_Lv6AuditForeign>
+    <!-- 工具误入解决方案时仍由工程登记规则拒绝，不能以 x64 重编覆盖已封存的独立工具回执。 -->
+    <_Lv6AuditForeign Condition="'$(Lv6AuditScope)' == 'solution' and '$(MSBuildProjectName)' == 'Lv6.Remark.StaticAudit'">true</_Lv6AuditForeign>
+    <_Lv6AuditEnabled Condition="'$(_Lv6AuditForeign)' != 'true' and '$(Lv6AuditNonce)' != '' and '$(Lv6AuditDir)' != ''">true</_Lv6AuditEnabled>
+    <Lv6AuditRepositoryRoot Condition="'$(Lv6AuditRepositoryRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../'))</Lv6AuditRepositoryRoot>
+    <Lv6AuditFactRoot Condition="'$(Lv6AuditFactRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../src/Lv6.Remark/'))</Lv6AuditFactRoot>
+    <Lv6AuditPresentationRoot Condition="'$(Lv6AuditPresentationRoot)' == ''">$(Lv6AuditFactRoot)Presentation/</Lv6AuditPresentationRoot>
+    <Lv6AuditAssemblyFile Condition="'$(Lv6AuditAssemblyFile)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)bin/Release/netstandard2.0/Lv6.Remark.StaticAudit.dll'))</Lv6AuditAssemblyFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_Lv6AuditEnabled)' == 'true'">
+    <Lv6AuditMode Condition="'$(Lv6AuditMode)' == ''">strict</Lv6AuditMode>
+    <_Lv6AuditSarif Condition="'$(_Lv6AuditSarif)' == ''">$(Lv6AuditDir)/$(MSBuildProjectName).$(TargetFramework).sarif</_Lv6AuditSarif>
+    <_Lv6AuditConfig Condition="'$(_Lv6AuditConfig)' == ''">$(Lv6AuditDir)/$(MSBuildProjectName).$(TargetFramework).globalconfig</_Lv6AuditConfig>
+    <!-- 工具自身的构建：任务从刚编出来的中间程序集加载，不挂分析器（回执仍然写）。 -->
+    <_Lv6AuditTaskAssembly Condition="'$(MSBuildProjectName)' == 'Lv6.Remark.StaticAudit'">$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', '$(TargetFileName)'))))</_Lv6AuditTaskAssembly>
+    <_Lv6AuditTaskAssembly Condition="'$(_Lv6AuditTaskAssembly)' == ''">$(Lv6AuditAssemblyFile)</_Lv6AuditTaskAssembly>
+    <_Lv6AuditMountsAnalyzer Condition="'$(MSBuildProjectName)' != 'Lv6.Remark.StaticAudit'">true</_Lv6AuditMountsAnalyzer>
+    <!-- 让 Csc 任务回传完整命令行：回执里的编译器输入以它为准，不再靠重放。 -->
+    <ProvideCommandLineArgs>true</ProvideCommandLineArgs>
+  </PropertyGroup>
+
+  <!-- 分析器配置：本轮令牌、工程名与事实根。写成 .globalconfig 并在 CoreCompile 之前交给编译器。 -->
+  <ItemGroup Condition="'$(_Lv6AuditEnabled)' == 'true' and '$(_Lv6AuditMountsAnalyzer)' == 'true'">
+    <_Lv6AuditConfigLines Include="is_global = true" />
+    <_Lv6AuditConfigLines Include="build_property.Lv6AuditNonce = $(Lv6AuditNonce)" />
+    <CompilerVisibleProperty Condition="'$(Lv6AuditMode)' == 'Recommended'" Include="Lv6AuditMode" />
+    <_Lv6AuditConfigLines Include="build_property.Lv6AuditProject = $(MSBuildProjectName)" />
+    <_Lv6AuditConfigLines Include="build_property.Lv6AuditFactRoot = $(Lv6AuditFactRoot)" />
+    <_Lv6AuditConfigLines Include="build_property.Lv6AuditPresentationRoot = $(Lv6AuditPresentationRoot)" />
+  </ItemGroup>
+
+  <UsingTask TaskName="Lv6.Remark.StaticAudit.ManifestTask" AssemblyFile="$(_Lv6AuditTaskAssembly)" Condition="'$(_Lv6AuditEnabled)' == 'true'" />
+
+  <!-- Csc 因无效响应参数而失败时不会写编译后回执，先记录已传入的属性及本轮令牌。 -->
+  <Target Name="_Lv6AuditResponseInput" BeforeTargets="CoreCompile" Condition="'$(_Lv6AuditEnabled)' == 'true' and '$(CompilerResponseFile)' != ''">
+    <Message Importance="High" Text="lv6-audit response: $(Lv6AuditNonce) $(MSBuildProjectName) $(CompilerResponseFile)" />
+  </Target>
+
+  <Target Name="_Lv6AuditRequireAnalyzers" BeforeTargets="CoreCompile" DependsOnTargets="_ComputeSkipAnalyzers" Condition="'$(_Lv6AuditEnabled)' == 'true'">
+    <Error Condition="'$(_SkipAnalyzers)' == 'true' or '$(RunAnalyzers)' == 'false' or '$(RunAnalyzersDuringBuild)' == 'false'" Text="lv6-audit disabled: $(Lv6AuditNonce) $(MSBuildProjectName) SkipAnalyzers RunAnalyzers=$(RunAnalyzers) RunAnalyzersDuringBuild=$(RunAnalyzersDuringBuild)" />
+  </Target>
+
+  <!-- 只挂载，消费项由编译回调采集。 -->
+  <Target Name="_Lv6AuditMount" BeforeTargets="CoreCompile" Condition="'$(_Lv6AuditEnabled)' == 'true' and '$(_Lv6AuditMountsAnalyzer)' == 'true'">
+    <Error Condition="!Exists('$(Lv6AuditAssemblyFile)')" Text="lv6-audit：找不到分析器程序集 $(Lv6AuditAssemblyFile)。请先构建 tools/Lv6.Remark.StaticAudit。" />
+    <MakeDir Directories="$(Lv6AuditDir)" />
+    <WriteLinesToFile File="$(_Lv6AuditConfig)" Lines="@(_Lv6AuditConfigLines)" Overwrite="true" WriteOnlyWhenDifferent="false" />
+    <ItemGroup>
+      <EditorConfigFiles Include="$(_Lv6AuditConfig)" />
+      <Analyzer Include="$(Lv6AuditAssemblyFile)" />
+    </ItemGroup>
+    <PropertyGroup>
+      <ErrorLog>$(_Lv6AuditSarif),version=2.1</ErrorLog>
+    </PropertyGroup>
+  </Target>
+
+  <PropertyGroup Condition="'$(_Lv6AuditEnabled)' == 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <TargetsTriggeredByCompilation>_Lv6CaptureConfigs;$(TargetsTriggeredByCompilation)</TargetsTriggeredByCompilation>
+  </PropertyGroup>
+  <Target Name="_Lv6CaptureConfigs" Condition="'$(_Lv6AuditEnabled)' == 'true'">
+    <ManifestTask Capture="true" Nonce="$(Lv6AuditNonce)" RepositoryRoot="$(Lv6AuditRepositoryRoot)" OutputDirectory="$(Lv6AuditDir)"
+                  ProjectName="$(MSBuildProjectName)" ProjectFullPath="$(MSBuildProjectFullPath)" TargetFramework="$(TargetFramework)"
+                  Configuration="$(Configuration)" Platform="$(Platform)" IntermediateOutputPath="$(IntermediateOutputPath)"
+                  GeneratedMSBuildEditorConfigFile="$(GeneratedMSBuildEditorConfigFile)" AuditMode="$(Lv6AuditMode)"
+                  EditorConfigFiles="@(EditorConfigFiles)" GlobalAnalyzerConfigFiles="@(GlobalAnalyzerConfigFiles)"
+                  NoWarn="$(NoWarn)" AnalysisMode="$(AnalysisMode)" AnalysisLevel="$(AnalysisLevel)" RunAnalyzers="$(RunAnalyzers)"
+                  RunAnalyzersDuringBuild="$(RunAnalyzersDuringBuild)" RunAnalyzersDuringLiveAnalysis="$(RunAnalyzersDuringLiveAnalysis)"
+                  EnforceCodeStyleInBuild="$(EnforceCodeStyleInBuild)" TreatWarningsAsErrors="$(TreatWarningsAsErrors)" WarningsAsErrors="$(WarningsAsErrors)"
+                  WarningsNotAsErrors="$(WarningsNotAsErrors)" CodeAnalysisRuleSet="$(CodeAnalysisRuleSet)"
+                  ResolvedCodeAnalysisRuleSet="$(ResolvedCodeAnalysisRuleSet)" CompilerResponseFile="$(CompilerResponseFile)" Features="$(Features)"
+                  SkipAnalyzers="$(_SkipAnalyzers)" CheckForOverflowUnderflow="$(CheckForOverflowUnderflow)" WarningLevel="$(WarningLevel)"
+                  PlatformName="$(PlatformName)"
+                  BaseIntermediateOutputPath="$(BaseIntermediateOutputPath)"
+                  AppendPlatformToOutputPath="$(AppendPlatformToOutputPath)"
+                  AppendTargetFrameworkToOutputPath="$(AppendTargetFrameworkToOutputPath)"
+                  AppendRuntimeIdentifierToOutputPath="$(AppendRuntimeIdentifierToOutputPath)"
+                  RuntimeIdentifier="$(RuntimeIdentifier)"
+                  ProjectAssetsFile="$(ProjectAssetsFile)"
+                  MSBuildProjectExtensionsPath="$(MSBuildProjectExtensionsPath)"
+                  ArtifactsPath="$(ArtifactsPath)"
+                  UseArtifactsOutput="$(UseArtifactsOutput)"
+                  UseArtifactsIntermediateOutput="$(UseArtifactsIntermediateOutput)"
+                  IncludeProjectNameInArtifactsPaths="$(IncludeProjectNameInArtifactsPaths)"
+                  ArtifactsProjectName="$(ArtifactsProjectName)"
+                  ArtifactsPivots="$(ArtifactsPivots)"
+                  CscToolPath="$(CscToolPath)"
+                  CscToolExe="$(CscToolExe)"
+                  RoslynTargetsPath="$(RoslynTargetsPath)"
+                  CSharpCoreTargetsPath="$(CSharpCoreTargetsPath)"
+                  MSBuildToolsPath="$(MSBuildToolsPath)"
+                  EnableNETAnalyzers="$(EnableNETAnalyzers)" />
+  </Target>
+
+  <!-- 兜底：若其他目标（包括仓内 Directory.Build.targets）在 CoreCompile 之前把分析器从 @(Analyzer) 里移走，CoreCompile 仍会跑，但 SARIF 缺心跳 → 门禁判 2。 -->
+  <Target Name="_Lv6AuditReceipt" AfterTargets="CoreCompile" Condition="'$(_Lv6AuditEnabled)' == 'true'">
+    <Message Importance="High" Text="lv6-audit: nonce=$(Lv6AuditNonce) project=$(MSBuildProjectName) tfm=$(TargetFramework) sarif=$(_Lv6AuditSarif)" />
+    <ManifestTask
+                  Nonce="$(Lv6AuditNonce)" RepositoryRoot="$(Lv6AuditRepositoryRoot)" OutputDirectory="$(Lv6AuditDir)"
+                  SdkRoot="$(NETCoreSdkRoot)" ProjectName="$(MSBuildProjectName)" ProjectFullPath="$(MSBuildProjectFullPath)" ProjectDirectory="$(MSBuildProjectDirectory)"
+                  TargetPath="$(TargetPath)" IntermediateOutputPath="$(IntermediateOutputPath)" OutputType="$(OutputType)" AssemblyName="$(AssemblyName)"
+                  TargetFramework="$(TargetFramework)" LangVersion="$(LangVersion)" DefineConstants="$(DefineConstants)" Nullable="$(Nullable)"
+                  GenerateDocumentationFile="$(GenerateDocumentationFile)" AllowUnsafeBlocks="$(AllowUnsafeBlocks)" IsTestProject="$(IsTestProject)"
+                  SDKVersion="$(NETCoreSdkVersion)" MSBuildVersion="$(MSBuildVersion)" Configuration="$(Configuration)" Platform="$(Platform)"
+                  ErrorLog="$(ErrorLog)"
+                  FactRoot="$(Lv6AuditFactRoot)" PresentationRoot="$(Lv6AuditPresentationRoot)"
+                  AnalyzerAssembly="$(Lv6AuditAssemblyFile)"
+                  CscCommandLineArgs="@(CscCommandLineArgs)"
+                  ProjectReference="@(ProjectReference)" TransitiveProjectReferences="@(_TransitiveProjectReferences)"
+                  ResolvedProjectReferencePaths="@(_ResolvedProjectReferencePaths)" PackageReference="@(PackageReference)" FrameworkReference="@(FrameworkReference)"
+                  Reference="@(Reference)" Using="@(Using)" InternalsVisibleTo="@(InternalsVisibleTo)" Compile="@(Compile)"
+                  ReferencePathWithRefAssemblies="@(ReferencePathWithRefAssemblies)" ReferencePathItems="@(ReferencePath)"
+                  Analyzer="@(Analyzer)"
+                  AdditionalFiles="@(AdditionalFiles)" />
+  </Target>
+
+  <!-- 独立的纯语法任务，读取 Python 已校验的命中位置，不运行 CoreCompile。 -->
+  <UsingTask TaskName="Lv6.Remark.StaticAudit.DiagnosticFingerprintTask" AssemblyFile="$(Lv6FingerprintAssembly)" Condition="'$(Lv6FingerprintAssembly)' != ''" />
+  <Target Name="Lv6DiagnosticFingerprints">
+    <DiagnosticFingerprintTask RequestFile="$(Lv6FingerprintRequest)" OutputFile="$(Lv6FingerprintOutput)" />
+  </Target>
+
+</Project>

@@ -1,0 +1,514 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:data="using:Avalonia.Data.Converters"
+    xmlns:models="clr-namespace:Lv6.Remark.Core.Annotations;assembly=Lv6.Remark"
+    xmlns:abstractions="clr-namespace:Lv6.Remark.Core.Abstractions;assembly=Lv6.Remark"
+    xmlns:converters="clr-namespace:Lv6.Remark.Presentation.Converters;assembly=Lv6.Remark"
+    xmlns:controls="using:Lv6.Remark.Presentation.Controls"
+    xmlns:vm="using:Lv6.Remark.Presentation.ViewModels"
+    xmlns:theming="clr-namespace:Lv6.Remark.Presentation.Theming;assembly=Lv6.Remark"
+    xmlns:res="using:Lv6.Remark.Localization"
+    x:Class="Lv6.Remark.Presentation.Controls.AnnotationToolbar"
+    x:Name="AnnotationToolbarRoot"
+    x:DataType="abstractions:IAnnotationToolbarAdapter">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <converters:EqualsConverter x:Key="EqualsConverter"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="Auto,*,Auto">
+        <Border Grid.ColumnSpan="3"
+            Height="{DynamicResource ToolbarHeight}"
+            Padding="12,4"
+            Background="{DynamicResource ToolbarBackgroundBrush}"
+            BorderBrush="{DynamicResource BorderSubtleBrush}"
+            BorderThickness="{Binding MainToolbarBorderThickness, ElementName=AnnotationToolbarRoot}"
+            CornerRadius="{Binding MainToolbarCornerRadius, ElementName=AnnotationToolbarRoot}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                <ScrollViewer x:Name="PrimaryToolbarScrollViewer"
+                    HorizontalScrollBarVisibility="Auto"
+                    VerticalScrollBarVisibility="Disabled"
+                    AllowAutoHide="False">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <Button x:Name="OpenImageButton"
+                            Content="{x:Static res:Strings.EditorView_OpenImage}"
+                            Command="{Binding OpenImageCommand}" IsVisible="{Binding ShowFileMenu}"
+                            ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_OpenImageHint}"/>
+                        <Button x:Name="RecentImagesButton" Classes="picker-trigger"
+                            Classes.open="{Binding #RecentImagesButton.Flyout.IsOpen}"
+                            IsVisible="{Binding ShowFileMenu}" IsEnabled="{Binding HasRecentImageFiles}"
+                            AutomationProperties.Name="{x:Static res:Strings.AnnotationToolbar_RecentImages}">
+                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <TextBlock Text="{x:Static res:Strings.AnnotationToolbar_RecentImages}"
+                                    FontFamily="{DynamicResource FontFamilyUI}" FontSize="{DynamicResource FontSizeBody}"/>
+                                <theming:AppIcon Classes="small-icon" Data="{DynamicResource Icon_FolderRecent}"
+                                    VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Button.Flyout>
+                                <MenuFlyout Placement="BottomEdgeAlignedLeft" VerticalOffset="4"
+                                    ItemsSource="{Binding #AnnotationToolbarRoot.DataContext.RecentImageMenuItems}"/>
+                            </Button.Flyout>
+                        </Button>
+                        <Button x:Name="SaveImageButton"
+                            Content="{x:Static res:Strings.AnnotationToolbar_Save}" Command="{Binding SaveCommand}"
+                            IsVisible="{Binding #AnnotationToolbarRoot.ShowDocumentActions}"
+                            ToolTip.Tip="{x:Static res:Strings.EditorView_SaveimageCtrlS}"/>
+                        <Button x:Name="SaveImageAsButton"
+                            Content="{x:Static res:Strings.AnnotationToolbar_SaveAs}" Command="{Binding SaveAsCommand}"
+                            IsVisible="{Binding #AnnotationToolbarRoot.ShowDocumentActions}"
+                            ToolTip.Tip="{x:Static res:Strings.EditorView_SaveimageasEllipsisCtrlShiftS}"/>
+
+                        <StackPanel x:Name="EditingActions" Orientation="Horizontal" Spacing="4"
+                            IsVisible="{Binding #AnnotationToolbarRoot.ShowEditingActions}">
+                            <Border Width="1" Background="{DynamicResource BorderSubtleBrush}"/>
+                            <Button Classes="ghost icon-action"
+                                IsEnabled="{Binding CanUndo}"
+                                Click="OnUndoClick"
+                                ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_UndoCtrlZ}"
+                                AutomationProperties.Name="{x:Static res:Strings.AnnotationToolbar_UndoCtrlZ}">
+                                <theming:AppIcon Data="{DynamicResource Icon_Undo}"/>
+                            </Button>
+                            <Button Classes="ghost icon-action"
+                                IsEnabled="{Binding CanRedo}"
+                                Click="OnRedoClick"
+                                ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_RedoCtrlY}"
+                                AutomationProperties.Name="{x:Static res:Strings.AnnotationToolbar_RedoCtrlY}">
+                                <theming:AppIcon Data="{DynamicResource Icon_Redo}"/>
+                            </Button>
+                            <Button x:Name="DeleteSelectionButton" Classes="ghost icon-action danger"
+                                IsEnabled="{Binding HasSelection}"
+                                Click="OnDeleteClick"
+                                ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_DeleteDelete}"
+                                AutomationProperties.Name="{x:Static res:Strings.AnnotationToolbar_DeleteDelete}">
+                                <theming:AppIcon Data="{DynamicResource Icon_Delete}"/>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                    <ContentControl x:Name="MainToolbarActionsHost"
+                        Content="{Binding #AnnotationToolbarRoot.MainToolbarActionsContent}"
+                        IsVisible="{Binding #AnnotationToolbarRoot.MainToolbarActionsContent.IsVisible, FallbackValue=False}"/>
+                    <Panel IsVisible="{Binding #AnnotationToolbarRoot.ShowToolOptionsPanel}">
+                        <Button x:Name="CollapsePropertiesButton" Classes="compact ghost"
+                            IsVisible="{Binding !#AnnotationToolbarRoot.PropertyPanelCollapsed}"
+                            Click="OnTogglePropertiesClick" Width="{DynamicResource ControlHeightS}"
+                            ToolTip.Tip="{x:Static res:Strings.PropertyPanel_Collapse}"
+                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_Collapse}">
+                            <theming:AppIcon Data="{DynamicResource Icon_ChevronLeft}"/>
+                        </Button>
+                        <Button x:Name="ExpandPropertiesButton" Classes="compact ghost"
+                            IsVisible="{Binding #AnnotationToolbarRoot.PropertyPanelCollapsed}"
+                            Click="OnTogglePropertiesClick" Width="{DynamicResource ControlHeightS}"
+                            ToolTip.Tip="{x:Static res:Strings.PropertyPanel_Expand}"
+                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_Expand}">
+                            <theming:AppIcon Data="{DynamicResource Icon_ChevronRight}"/>
+                        </Button>
+                    </Panel>
+                    <ContentControl Content="{Binding #AnnotationToolbarRoot.MainToolbarZoomContent}"
+                        IsVisible="{Binding #AnnotationToolbarRoot.MainToolbarZoomContent, Converter={x:Static data:ObjectConverters.IsNotNull}}"/>
+                    <ContentControl x:Name="MainToolbarTrailingContentHost"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border x:Name="ToolRailSurface" Grid.Row="1" Padding="4,8" Width="{DynamicResource ToolRailWidth}"
+            Background="{DynamicResource ToolbarBackgroundBrush}"
+            BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+            <ScrollViewer x:Name="ToolRailScrollViewer" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="ToolRail" ItemsSource="{Binding ToolItems}" IsEnabled="{Binding CanEditDocument}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="4"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AnnotationToolItem">
+                            <StackPanel Spacing="4">
+                                <Separator IsVisible="{Binding StartsToolGroup}" Margin="4,0"/>
+                                <ToggleButton x:Name="RailTool" Classes="toolbar-tool"
+                                    Tag="{Binding Tool}"
+                                    IsChecked="{Binding IsActive, Mode=OneWay}"
+                                    Click="OnSelectToolClick"
+                                    ToolTip.Placement="Right"
+                                    AutomationProperties.Name="{Binding Title}"
+                                    AutomationProperties.HelpText="{Binding Description}"
+                                    AutomationProperties.AcceleratorKey="{Binding Hotkey, StringFormat='{}{0}'}">
+                                    <ToolTip.Tip>
+                                        <ToolTip Classes="tool-description">
+                                            <controls:ToolDescription Title="{Binding #RailTool.((vm:AnnotationToolItem)DataContext).ToolTipTitle}"
+                                                Description="{Binding #RailTool.((vm:AnnotationToolItem)DataContext).Description}"/>
+                                        </ToolTip>
+                                    </ToolTip.Tip>
+                                    <!-- 快捷键角标不常驻显示：按键只在悬停提示里出现。 -->
+                                    <Grid MaxWidth="{DynamicResource ToolButtonWidth}" MaxHeight="{DynamicResource ToolButtonHeight}">
+                                        <theming:AppIcon x:Name="ToolPath"
+                                            Data="{Binding Icon, Converter={x:Static theming:EditorIcons.GeometryConverter}}"
+                                            AlternateData="{Binding IsMosaic, Converter={x:Static theming:EditorIcons.MosaicAlternateConverter}}"
+                                            AlternateForeground="{DynamicResource BorderStrongBrush}"
+                                            Width="{DynamicResource ToolIconSize}" Height="{DynamicResource ToolIconSize}"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{DynamicResource ToolRailIconMargin}"/>
+                                    </Grid>
+                                </ToggleButton>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Row="1" Grid.Column="2">
+            <Grid.IsVisible>
+                <MultiBinding Converter="{x:Static data:BoolConverters.And}">
+                    <Binding Path="#AnnotationToolbarRoot.ShowToolOptionsPanel"/>
+                    <Binding Path="!#AnnotationToolbarRoot.PropertyPanelCollapsed"/>
+                </MultiBinding>
+            </Grid.IsVisible>
+            <Border x:Name="PropertyPanelSurface" DataContext="{Binding #AnnotationToolbarRoot.DataContext}"
+                Padding="{DynamicResource PaddingPanel}" Width="{DynamicResource EditorSidebarWidth}"
+                VerticalAlignment="Top"
+                Background="{DynamicResource PanelBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="1,0,0,0">
+                <ScrollViewer x:Name="PropertyPanelScroller" HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto" AllowAutoHide="False">
+                    <StackPanel Spacing="{DynamicResource SpacingS}">
+                        <TextBlock x:Name="PropertyPanelTitle" Classes="subtitle"
+                            TextTrimming="CharacterEllipsis" Text="{Binding PropertyPanelTitle, FallbackValue={x:Static res:Strings.PropertyPanel_Title}}"/>
+                        <TextBlock x:Name="MultipleSelectionHint" IsVisible="{Binding ShowMultipleSelectionHint}"
+                            Text="{x:Static res:Strings.PropertyPanel_MultipleSelectionHint}" TextWrapping="Wrap"
+                            Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <Border x:Name="DocumentInfoGroup" Classes="property-group" IsVisible="{Binding ShowEmptyProperties}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
+                                <TextBlock Text="{x:Static res:Strings.PropertyPanel_EmptyHint}"
+                                    Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                                    <TextBlock Text="{x:Static res:Strings.PropertyPanel_DocumentInfo}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding ImageDimensions}" VerticalAlignment="Center"
+                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Spacing="{DynamicResource SpacingS}" IsEnabled="{Binding CanEditDocument}"
+                            IsVisible="{Binding ShowToolOptionsSeparator}">
+                            <Border x:Name="AppearanceGroup" Classes="property-group">
+                                <Border.IsVisible>
+                                    <MultiBinding Converter="{x:Static data:BoolConverters.Or}">
+                                        <Binding Path="ShowStandaloneBorderColor"/>
+                                        <Binding Path="ShowFillColor"/>
+                                    </MultiBinding>
+                                </Border.IsVisible>
+                                <StackPanel Spacing="{DynamicResource SpacingXS}">
+                                    <TextBlock Classes="property-group-title" Text="{x:Static res:Strings.PropertyPanel_GroupAppearance}"/>
+                                    <Grid x:Name="StrokeWidthRow" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource SpacingXS}">
+                                        <Grid.IsVisible>
+                                            <MultiBinding Converter="{x:Static data:BoolConverters.And}">
+                                                <Binding Path="ShowStandaloneBorderColor"/>
+                                                <Binding Path="!ShowStepType"/>
+                                            </MultiBinding>
+                                        </Grid.IsVisible>
+                                        <TextBlock Text="{Binding StrokeWidthLabel}" VerticalAlignment="Center"
+                                            IsVisible="{Binding !ShowTextBackground}"/>
+                                        <TextBlock Text="{Binding StrokeColorLabel}" VerticalAlignment="Center"
+                                            IsVisible="{Binding ShowTextBackground}"/>
+                                        <controls:ColorPickerDropdown x:Name="StrokeColorPicker" Grid.Column="1"
+                                            SelectedColor="{Binding SelectedColorBrush, Mode=TwoWay}" ShowBorderHole="True"
+                                            ToolTip.Tip="{Binding StrokeColorLabel}" AutomationProperties.Name="{Binding StrokeColorLabel}"/>
+                                        <controls:WidthPickerDropdown x:Name="StrokeWidthPicker" Grid.Column="2"
+                                            IsVisible="{Binding ShowThickness}"
+                                            WidthOptions="{Binding WidthOptions}"
+                                            SelectedWidth="{Binding StrokeWidth, Mode=TwoWay}"
+                                            AutomationProperties.Name="{Binding StrokeWidthLabel}"/>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingXS}" IsVisible="{Binding ShowFillToggle}">
+                                        <CheckBox x:Name="FillColorToggle" Content="{x:Static res:Strings.PropertyPanel_FillColorLabel}"
+                                            IsChecked="{Binding FillEnabled, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                        <controls:ColorPickerDropdown x:Name="FillColorPicker" Grid.Column="1"
+                                            SelectedColor="{Binding FillColorBrush, Mode=TwoWay}" IsVisible="{Binding FillEnabled}"
+                                            ToolTip.Tip="{x:Static res:Strings.PropertyPanel_FillColorLabel}"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_FillColorLabel}"/>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                                        <Grid.IsVisible>
+                                            <MultiBinding Converter="{x:Static data:BoolConverters.And}">
+                                                <Binding Path="ShowFillColor"/>
+                                                <Binding Path="!ShowFillToggle"/>
+                                            </MultiBinding>
+                                        </Grid.IsVisible>
+                                        <TextBlock Text="{Binding FillColorLabel}" VerticalAlignment="Center"/>
+                                        <controls:ColorPickerDropdown x:Name="StandaloneFillColorPicker" Grid.Column="1" HorizontalAlignment="Right"
+                                            SelectedColor="{Binding FillColorBrush, Mode=TwoWay}"
+                                            AutomationProperties.Name="{Binding FillColorLabel}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="BorderGroup" Classes="property-group">
+                                <Border.IsVisible>
+                                    <MultiBinding Converter="{x:Static data:BoolConverters.Or}">
+                                        <Binding Path="ShowBorderStyle"/>
+                                        <Binding Path="ShowCornerRadius"/>
+                                        <Binding Path="ShowArrowStyle"/>
+                                    </MultiBinding>
+                                </Border.IsVisible>
+                                <StackPanel Spacing="{DynamicResource SpacingXS}">
+                                    <TextBlock Classes="property-group-title" Text="{x:Static res:Strings.PropertyPanel_GroupBorder}"/>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}" IsVisible="{Binding ShowBorderStyle}">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_BorderStyle}" VerticalAlignment="Center"/>
+                                        <controls:BorderStylePickerDropdown x:Name="BorderStylePicker" Grid.Column="1" HorizontalAlignment="Right"
+                                            BorderStyleOptions="{Binding AvailableBorderStyles}"
+                                            SelectedBorderStyle="{Binding SelectedBorderStyle, Mode=TwoWay}"/>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}" IsVisible="{Binding ShowCornerRadius}">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_CornerRadius}" VerticalAlignment="Center"/>
+                                        <controls:CornerRadiusPickerDropdown x:Name="CornerRadiusPicker" Grid.Column="1"
+                                            SelectedCornerRadius="{Binding CornerRadius, Mode=TwoWay}"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_CornerRadius}"/>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}" IsVisible="{Binding ShowArrowStyle}">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_ArrowStyle}" VerticalAlignment="Center"/>
+                                        <controls:ArrowStylePickerDropdown x:Name="ArrowStylePicker" Grid.Column="1" HorizontalAlignment="Right"
+                                            ArrowStyleOptions="{Binding AvailableArrowStyles}"
+                                            SelectedArrowStyle="{Binding SelectedArrowStyle, Mode=TwoWay}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="TextBackgroundGroup" Classes="property-group" IsVisible="{Binding ShowTextBackground}">
+                                <StackPanel Spacing="{DynamicResource SpacingXS}">
+                                    <TextBlock Classes="property-group-title" Text="{x:Static res:Strings.PropertyPanel_GroupTextBackground}"/>
+                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource SpacingXS}">
+                                        <CheckBox x:Name="TextBackgroundBorderToggle"
+                                            Content="{x:Static res:Strings.PropertyPanel_Border}"
+                                            IsChecked="{Binding TextBackgroundBorder, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                        <controls:ColorPickerDropdown x:Name="TextBackgroundBorderColorPicker" Grid.Column="1"
+                                            IsVisible="{Binding TextBackgroundBorder}" SelectedColor="{Binding SelectedColorBrush, Mode=TwoWay}"
+                                            ToolTip.Tip="{x:Static res:Strings.PropertyPanel_BorderColorLabel}"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_BorderColorLabel}"
+                                            ShowBorderHole="True"/>
+                                        <controls:WidthPickerDropdown x:Name="TextBorderWidthPicker" Grid.Column="2"
+                                            IsVisible="{Binding TextBackgroundBorder}"
+                                            WidthOptions="{Binding WidthOptions}"
+                                            SelectedWidth="{Binding TextBackgroundBorderWidth, Mode=TwoWay}"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_TextBackgroundBorderWidth}"/>
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <CheckBox x:Name="TextBackgroundToggle" Content="{x:Static res:Strings.PropertyPanel_TextBackgroundColor}"
+                                            IsChecked="{ReflectionBinding TextBackgroundEnabled, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                        <controls:ColorPickerDropdown x:Name="TextBackgroundPicker" Grid.Column="1"
+                                            IsVisible="{ReflectionBinding TextBackgroundEnabled}"
+                                            SelectedColorValue="{Binding TextBackgroundColor, Mode=TwoWay}"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_TextBackgroundColor}"/>
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_TextPadding}" VerticalAlignment="Center"/>
+                                        <controls:SteppedNumericInput x:Name="TextPaddingInput" Grid.Column="1"
+                                            Width="{DynamicResource OptionsNumberInputWidth}" Maximum="200"
+                                            Value="{Binding TextBackgroundPadding, Mode=TwoWay}"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_TextPadding}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="TextFormattingGroup" Classes="property-group">
+                                <Border.IsVisible>
+                                    <MultiBinding Converter="{x:Static data:BoolConverters.Or}">
+                                        <Binding Path="ShowFontFamily"/>
+                                        <Binding Path="ShowFontSize"/>
+                                        <Binding Path="ShowTextStyle"/>
+                                        <Binding Path="ShowTextColor"/>
+                                        <Binding Path="ShowTextHorizontalAlignment"/>
+                                    </MultiBinding>
+                                </Border.IsVisible>
+                                <StackPanel Spacing="{DynamicResource SpacingXS}">
+                                    <TextBlock Classes="property-group-title" Text="{x:Static res:Strings.PropertyPanel_GroupText}"/>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}" IsVisible="{Binding ShowFontFamily}">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_FontFamily}" VerticalAlignment="Center"/>
+                                        <controls:FontFamilyPickerDropdown x:Name="FontFamilyPicker" Grid.Column="1" HorizontalAlignment="Right"
+                                            MaxWidth="170"
+                                            SelectedFontFamily="{Binding SelectedFontFamily, Mode=TwoWay}"/>
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}" IsVisible="{Binding ShowFontSize}">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_FontSize}" VerticalAlignment="Center"/>
+                                        <controls:SteppedNumericInput x:Name="FontSizeInput" Grid.Column="1"
+                                            Width="{DynamicResource OptionsNumberInputWidth}" Maximum="500"
+                                            Value="{Binding FontSize, Mode=OneWay}"
+                                            ValueChanged="OnFontSizeChanged"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_FontSize}"/>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                                        <Grid.IsVisible>
+                                            <MultiBinding Converter="{x:Static data:BoolConverters.And}">
+                                                <Binding Path="ShowTextStyle"/>
+                                                <Binding Path="!ShowStepType"/>
+                                            </MultiBinding>
+                                        </Grid.IsVisible>
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_Style}" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" VerticalAlignment="Center">
+                                            <ToggleButton Classes="option-toggle" IsChecked="{Binding TextBold, Mode=OneWay}"
+                                                Click="OnTextBoldClick"
+                                                ToolTip.Tip="{x:Static res:Strings.PropertyPanel_Bold}"
+                                                AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_Bold}">
+                                                <theming:AppIcon Data="{DynamicResource Icon_Bold}"/>
+                                            </ToggleButton>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}" IsVisible="{Binding ShowTextColor}">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_TextColor}" VerticalAlignment="Center"/>
+                                        <controls:ColorPickerDropdown x:Name="TextColorPicker" Grid.Column="1" HorizontalAlignment="Right"
+                                            SelectedColor="{Binding TextColorBrush, Mode=TwoWay}"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_TextColor}" ShowTextLabel="True"/>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}" IsVisible="{Binding ShowTextHorizontalAlignment}">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_TextAlignment}" VerticalAlignment="Center"/>
+                                        <StackPanel x:Name="TextAlignmentChoices" Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
+                                            VerticalAlignment="Center">
+                                            <RadioButton Classes="option-toggle" Tag="{x:Static models:TextHorizontalAlignment.Left}"
+                                                VerticalAlignment="Center" VerticalContentAlignment="Center"
+                                                IsChecked="{Binding SelectedTextHorizontalAlignment, Mode=OneWay, Converter={StaticResource EqualsConverter}, ConverterParameter=Left}"
+                                                Click="OnTextAlignmentClick"
+                                                ToolTip.Tip="{x:Static res:Strings.TextHorizontalAlignmentHelper_Left}"
+                                                AutomationProperties.Name="{x:Static res:Strings.TextHorizontalAlignmentHelper_Left}">
+                                                <theming:AppIcon Data="{DynamicResource Icon_AlignLeft}"/>
+                                            </RadioButton>
+                                            <RadioButton Classes="option-toggle" Tag="{x:Static models:TextHorizontalAlignment.Center}"
+                                                VerticalAlignment="Center" VerticalContentAlignment="Center"
+                                                IsChecked="{Binding SelectedTextHorizontalAlignment, Mode=OneWay, Converter={StaticResource EqualsConverter}, ConverterParameter=Center}"
+                                                Click="OnTextAlignmentClick"
+                                                ToolTip.Tip="{x:Static res:Strings.TextHorizontalAlignmentHelper_Center}"
+                                                AutomationProperties.Name="{x:Static res:Strings.TextHorizontalAlignmentHelper_Center}">
+                                                <theming:AppIcon Data="{DynamicResource Icon_AlignCenter}"/>
+                                            </RadioButton>
+                                            <RadioButton Classes="option-toggle" Tag="{x:Static models:TextHorizontalAlignment.Right}"
+                                                VerticalAlignment="Center" VerticalContentAlignment="Center"
+                                                IsChecked="{Binding SelectedTextHorizontalAlignment, Mode=OneWay, Converter={StaticResource EqualsConverter}, ConverterParameter=Right}"
+                                                Click="OnTextAlignmentClick"
+                                                ToolTip.Tip="{x:Static res:Strings.TextHorizontalAlignmentHelper_Right}"
+                                                AutomationProperties.Name="{x:Static res:Strings.TextHorizontalAlignmentHelper_Right}">
+                                                <theming:AppIcon Data="{DynamicResource Icon_AlignRight}"/>
+                                            </RadioButton>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="NumberGroup" Classes="property-group">
+                                <Border.IsVisible>
+                                    <MultiBinding Converter="{x:Static data:BoolConverters.Or}">
+                                        <Binding Path="ShowStepType"/>
+                                        <Binding Path="HasSelectedNumber"/>
+                                        <Binding Path="ShowStepStartNumber"/>
+                                    </MultiBinding>
+                                </Border.IsVisible>
+                                <StackPanel Spacing="{DynamicResource SpacingXS}">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}" IsVisible="{Binding ShowStepType}">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_StepType}" VerticalAlignment="Center"/>
+                                        <controls:StepTypePickerDropdown x:Name="StepTypePicker" Grid.Column="1" HorizontalAlignment="Right"
+                                            StepTypeOptions="{Binding AvailableStepTypes}"
+                                            SelectedStepType="{Binding SelectedStepType, Mode=TwoWay}"/>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}" IsVisible="{Binding HasSelectedNumber}">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_CurrentNumber}" VerticalAlignment="Center"/>
+                                        <controls:NumberInput x:Name="NumberInput" Grid.Column="1" Maximum="2147483646"
+                                            Width="{DynamicResource OptionsNumberInputWidth}" Value="{Binding SelectedNumber, Mode=OneWay}"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_CurrentNumber}"/>
+                                    </Grid>
+
+                                    <StackPanel Spacing="{DynamicResource SpacingXS}" IsVisible="{Binding ShowStepStartNumber}">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                                            <TextBlock Text="{x:Static res:Strings.PropertyPanel_NextNumber}" VerticalAlignment="Center"/>
+                                            <controls:NumberInput x:Name="NextNumberInput" Grid.Column="1" IsNextNumber="True"
+                                                Maximum="2147483646" Width="{DynamicResource OptionsNumberInputWidth}"
+                                                Value="{Binding NumberCounter, Mode=OneWay}"
+                                                ToolTip.Tip="{x:Static res:Strings.PropertyPanel_StepNumberHint}"
+                                                AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_NextNumber}"/>
+                                        </Grid>
+                                        <TextBlock x:Name="NextNumberConflict" Text="{Binding NextNumberConflict}" TextWrapping="Wrap"
+                                            IsVisible="{Binding NextNumberConflict, Converter={x:Static data:StringConverters.IsNotNullOrEmpty}}"
+                                            Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    </StackPanel>
+
+                                    <Grid x:Name="NumberTailRow" ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}"
+                                          IsVisible="{Binding ShowStepType}">
+                                        <TextBlock Text="{x:Static res:Strings.PropertyPanel_ShowTail}" VerticalAlignment="Center"/>
+                                        <ToggleButton x:Name="NumberTailButton" Grid.Column="1" Classes="option-toggle"
+                                            IsChecked="{Binding SpeechBalloonTail, Mode=OneWay}"
+                                            Click="OnNumberTailClick" ToolTip.Tip="{x:Static res:Strings.PropertyPanel_ShowTail}"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_ShowTail}">
+                                            <theming:AppIcon Data="{DynamicResource Icon_BalloonTail}"/>
+                                        </ToggleButton>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="EffectGroup" Classes="property-group" IsVisible="{Binding ShowStrength}">
+                                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="{DynamicResource SpacingS}" RowSpacing="{DynamicResource SpacingS}">
+                                    <TextBlock Text="{x:Static res:Strings.PropertyPanel_EffectType}" VerticalAlignment="Center"/>
+                                    <UniformGrid x:Name="EffectModeChoices" Grid.Row="1" Grid.ColumnSpan="2" Columns="3" ColumnSpacing="{DynamicResource SpacingXS}"
+                                        ToolTip.Tip="{x:Static res:Strings.PropertyPanel_EffectSampleHint}">
+                                        <RadioButton Classes="option-toggle" Padding="{DynamicResource PaddingControlCompact}" HorizontalAlignment="Stretch" VerticalContentAlignment="Center"
+                                            IsChecked="{Binding EffectModeIndex, Mode=OneWay, Converter={StaticResource EqualsConverter}, ConverterParameter=0}"
+                                            Click="OnEffectModeClick"
+                                            Content="{x:Static res:Strings.PropertyPanel_GaussianBlur}">
+                                            <RadioButton.Tag><x:Int32>0</x:Int32></RadioButton.Tag>
+                                        </RadioButton>
+                                        <RadioButton Classes="option-toggle" Padding="{DynamicResource PaddingControlCompact}" HorizontalAlignment="Stretch" VerticalContentAlignment="Center"
+                                            IsChecked="{Binding EffectModeIndex, Mode=OneWay, Converter={StaticResource EqualsConverter}, ConverterParameter=1}"
+                                            Click="OnEffectModeClick"
+                                            Content="{x:Static res:Strings.PropertyPanel_Pixelate}">
+                                            <RadioButton.Tag><x:Int32>1</x:Int32></RadioButton.Tag>
+                                        </RadioButton>
+                                        <RadioButton Classes="option-toggle" Padding="{DynamicResource PaddingControlCompact}" HorizontalAlignment="Stretch" VerticalContentAlignment="Center"
+                                            IsChecked="{Binding EffectModeIndex, Mode=OneWay, Converter={StaticResource EqualsConverter}, ConverterParameter=2}"
+                                            Click="OnEffectModeClick"
+                                            Content="{x:Static res:Strings.PropertyPanel_Average}">
+                                            <RadioButton.Tag><x:Int32>2</x:Int32></RadioButton.Tag>
+                                        </RadioButton>
+                                    </UniformGrid>
+                                    <TextBlock Grid.Row="3" Grid.ColumnSpan="2" x:Name="EffectExplanation" Text="{x:Static res:Strings.Review_EffectExplanation}" TextWrapping="Wrap" Classes="caption"/>
+                                    <TextBlock Grid.Row="2" Text="{Binding EffectStrengthLabel}" VerticalAlignment="Center" IsVisible="{Binding ShowEffectStrength}"/>
+                                    <controls:StrengthSlider x:Name="EffectStrengthSlider" Grid.Row="2" Grid.Column="1" IsVisible="{Binding ShowEffectStrength}"
+                                        Maximum="{Binding EffectStrengthMaximum}"
+                                        SelectedStrength="{Binding EffectStrength, Mode=TwoWay}"/>
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="MagnifyGroup" Classes="property-group" IsVisible="{Binding ShowMagnify}">
+                                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource SpacingS}" RowSpacing="{DynamicResource SpacingS}">
+                                    <TextBlock Text="{x:Static res:Strings.PropertyPanel_MagnifyAmount}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                    <Grid Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                                        <controls:MagnifyAmountInput x:Name="MagnifyAmountInput"
+                                            Width="{DynamicResource OptionsNumberInputWidth}" HorizontalAlignment="Right"
+                                            AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_MagnifyAmount}"
+                                            Value="{Binding MagnifyAmount, Mode=TwoWay}"/>
+                                        <TextBlock Grid.Column="1" Text="×" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <TextBlock Grid.Row="1" Text="{x:Static res:Strings.PropertyPanel_RegionShape}" VerticalAlignment="Center"/>
+                                    <ComboBox x:Name="MagnifyShapeInput" Grid.Row="1" Grid.Column="1" Width="{DynamicResource OptionsNumberInputWidth}" HorizontalAlignment="Right"
+                                        SelectedIndex="{Binding MagnifyShapeIndex, Mode=TwoWay}"
+                                        AutomationProperties.Name="{x:Static res:Strings.PropertyPanel_RegionShape}"
+                                        ToolTip.Tip="{x:Static res:Strings.PropertyPanel_EffectSampleHint}">
+                                        <ComboBoxItem Content="{x:Static res:Strings.ToolbarCustomizationItemViewModel_Rectangle}"/>
+                                        <ComboBoxItem Content="{x:Static res:Strings.ToolbarCustomizationItemViewModel_Ellipse}"/>
+                                    </ComboBox>
+                                </Grid>
+                            </Border>
+
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

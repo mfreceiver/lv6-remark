@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:converters="using:Lv6.Remark.Presentation.Converters"
+             xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+             x:Class="Lv6.Remark.Presentation.Controls.StepTypePickerDropdown"
+             x:Name="StepTypePickerDropdownRoot"
+             mc:Ignorable="d"
+             d:DesignWidth="140"
+             d:DesignHeight="40">
+    <UserControl.Resources>
+        <converters:StepTypeDisplayConverter x:Key="StepTypeDisplayConverter"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Button x:Name="DropdownButton" Classes="picker-trigger"
+                Classes.open="{Binding #StepTypePopup.IsOpen}"
+                Click="OnDropdownButtonClick"
+                MinWidth="90"
+                HorizontalContentAlignment="Stretch">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0"
+                           Text="{Binding SelectedStepType, ElementName=StepTypePickerDropdownRoot, Converter={StaticResource StepTypeDisplayConverter}}"
+                           FontSize="{DynamicResource FontSizeBody}"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"
+                           Margin="0,0,8,0"/>
+
+                <theming:AppIcon Grid.Column="1"
+                           Classes="dropdown-chevron"
+                           Classes.open="{Binding #StepTypePopup.IsOpen}"
+                           Data="{DynamicResource Icon_ChevronDown}"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Button>
+
+        <Popup WindowManagerAddShadowHint="False" x:Name="StepTypePopup"
+               PlacementTarget="{Binding #DropdownButton}"
+               Placement="Bottom"
+               IsLightDismissEnabled="True"
+               VerticalOffset="4">
+            <Border Classes="flyout-surface popup-surface"
+                    Classes.open="{Binding #StepTypePopup.IsOpen}">
+                <ItemsControl ItemsSource="{Binding StepTypeOptions, ElementName=StepTypePickerDropdownRoot}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button MinWidth="118"
+                                    Padding="8,0"
+                                    Classes="picker-item"
+                                    Click="OnStepTypeSelected"
+                                    CommandParameter="{Binding .}"
+                                    HorizontalContentAlignment="Left"
+                                    VerticalContentAlignment="Center">
+                                <TextBlock Text="{Binding ., Converter={StaticResource StepTypeDisplayConverter}}"/>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

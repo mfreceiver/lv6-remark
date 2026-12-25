@@ -1,0 +1,212 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="using:Lv6.Remark.Localization"
+             xmlns:vm="using:Lv6.Remark.Presentation.ViewModels"
+             xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+             xmlns:controls="using:Lv6.Remark.Presentation.Controls"
+             xmlns:views="using:Lv6.Remark.Presentation.Views"
+             x:Class="Lv6.Remark.Presentation.Views.EditorBuiltInToolbars"
+             x:Name="EditorToolbarsRoot"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Styles>
+        <!-- 内置顶栏由编辑窗口托管。共享工具栏仍提供工具按钮和标注属性。 -->
+        <Style Selector="controls|AnnotationToolbar > Grid > Border:nth-child(1)">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+    </UserControl.Styles>
+    <!-- 顶栏固定在编辑区顶部：左侧留出工具栏宽度，右侧止于属性栏，不覆盖画布。 -->
+    <Border Classes="editor-toolbar-host"
+            Classes.hidden="{Binding AreToolbarsHidden}"
+            HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+            IsHitTestVisible="{Binding ShowToolbars}">
+        <Grid RowDefinitions="Auto,*" ColumnDefinitions="Auto,*">
+            <!-- 左上角补位：与工具栏同底色，分隔线延伸到窗口顶部 -->
+            <Border Width="{DynamicResource ToolRailWidth}"
+                    Background="{DynamicResource ToolbarBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,1"/>
+            <Border Grid.Column="1" Height="{DynamicResource EditorToolbarHeight}" Padding="{DynamicResource PaddingControl}"
+                    Background="{DynamicResource ToolbarBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="0,0,0,1">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingXS}">
+                    <ScrollViewer x:Name="PrimaryToolbarScrollViewer"
+                                  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" IsVisible="{Binding ShowFileMenu}">
+                                <Button x:Name="OpenImageButton" Classes="ghost editor-action document-action"
+                                        Command="{Binding OpenImageCommand}"
+                                        ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_OpenImageHint}"
+                                        AutomationProperties.Name="{x:Static res:Strings.AnnotationToolbar_OpenImageHint}">
+                                    <StackPanel>
+                                        <theming:AppIcon Data="{DynamicResource Icon_FolderOpen}"/>
+                                        <TextBlock Text="{x:Static res:Strings.Toolbar_OpenShort}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="RecentImagesButton" Classes="ghost editor-action document-action"
+                                        IsEnabled="{Binding HasRecentImageFiles}"
+                                        ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_RecentImages}"
+                                        AutomationProperties.Name="{x:Static res:Strings.AnnotationToolbar_RecentImages}">
+                                    <StackPanel>
+                                        <theming:AppIcon Data="{DynamicResource Icon_FolderRecent}"/>
+                                        <TextBlock Text="{x:Static res:Strings.Toolbar_RecentShort}"/>
+                                    </StackPanel>
+                                    <Button.Flyout>
+                                        <MenuFlyout Placement="BottomEdgeAlignedLeft"
+                                                    ItemsSource="{Binding #EditorToolbarsRoot.DataContext.ToolbarAdapter.RecentImageMenuItems}"/>
+                                    </Button.Flyout>
+                                </Button>
+                                <Button x:Name="BatchConversionButton" Classes="ghost editor-action document-action"
+                                        Click="OnBatchConversion"
+                                        ToolTip.Tip="{x:Static res:Strings.BatchConversion_Entry}"
+                                        AutomationProperties.Name="{x:Static res:Strings.BatchConversion_Entry}">
+                                    <StackPanel>
+                                        <theming:AppIcon Data="{DynamicResource Icon_Convert}"/>
+                                        <TextBlock Text="{x:Static res:Strings.Toolbar_ConvertShort}"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                            <Border Width="1" Height="{DynamicResource ToolIconSize}" VerticalAlignment="Center" Background="{DynamicResource BorderSubtleBrush}"/>
+                            <Grid IsVisible="{Binding ShowDocumentActions}">
+                                <Button x:Name="SaveImageButton" Classes="ghost editor-action document-action" Classes.save-dirty="{Binding IsDirty}"
+                                        Command="{Binding SaveCommand}"
+                                        ToolTip.Tip="{x:Static res:Strings.EditorView_SaveimageCtrlS}"
+                                        AutomationProperties.Name="{x:Static res:Strings.EditorView_SaveimageCtrlS}">
+                                    <StackPanel>
+                                        <Panel>
+                                            <theming:AppIcon Data="{DynamicResource Icon_Save}" IsVisible="{Binding !JustSaved}"/>
+                                            <theming:AppIcon Data="{DynamicResource Icon_Success}" Classes="action-success"
+                                                             Classes.active="{Binding JustSaved}"/>
+                                        </Panel>
+                                        <TextBlock Text="{x:Static res:Strings.Output_SaveProject}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Ellipse Classes="dirty-dot" IsVisible="{Binding IsDirty}" IsHitTestVisible="False"
+                                         HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,4,0"/>
+                            </Grid>
+                            <Button x:Name="SaveImageAsButton" Classes="ghost editor-action document-action"
+                                    Command="{Binding SaveAsCommand}" IsVisible="{Binding ShowDocumentActions}"
+                                    ToolTip.Tip="{x:Static res:Strings.EditorView_SaveimageasEllipsisCtrlShiftS}"
+                                    AutomationProperties.Name="{x:Static res:Strings.EditorView_SaveimageasEllipsisCtrlShiftS}">
+                                <StackPanel>
+                                    <theming:AppIcon Data="{DynamicResource Icon_SaveAs}"/>
+                                    <TextBlock Text="{x:Static res:Strings.Output_SaveAs}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="ExportImageButton" Classes="ghost editor-action document-action"
+                                    Command="{Binding ExportImageCommand}" IsVisible="{Binding ShowDocumentActions}"
+                                    ToolTip.Tip="{x:Static res:Strings.Output_ExportImage}"
+                                    AutomationProperties.Name="{x:Static res:Strings.Output_ExportImage}">
+                                <StackPanel>
+                                    <theming:AppIcon Data="{DynamicResource Icon_ExportImage}"/>
+                                    <TextBlock Text="{x:Static res:Strings.Output_ExportImage}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="PreviewCompositeButton" Classes="ghost editor-action document-action"
+                                    Command="{Binding PreviewCompositeCommand}" IsVisible="{Binding ShowDocumentActions}"
+                                    ToolTip.Tip="{x:Static res:Strings.Output_PreviewComposite}"
+                                    AutomationProperties.Name="{x:Static res:Strings.Output_PreviewComposite}">
+                                <StackPanel>
+                                    <theming:AppIcon Data="{DynamicResource Icon_Magnify}"/>
+                                    <TextBlock Text="{x:Static res:Strings.Output_PreviewComposite}"/>
+                                </StackPanel>
+                            </Button>
+                            <Border Width="1" Height="{DynamicResource ToolIconSize}" VerticalAlignment="Center" Background="{DynamicResource BorderSubtleBrush}"/>
+                            <Button x:Name="MtifMenuButton" Classes="ghost editor-action document-action"
+                                    IsVisible="{Binding ShowDocumentActions}"
+                                    ToolTip.Tip="{x:Static res:Strings.Mtif_MenuHint}"
+                                    AutomationProperties.Name="{x:Static res:Strings.Mtif_Menu}">
+                                <StackPanel>
+                                    <theming:AppIcon Data="{DynamicResource Icon_Mtif}"/>
+                                    <TextBlock Text="{x:Static res:Strings.Output_AnnotationsMenu}"/>
+                                </StackPanel>
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                                        <MenuItem x:Name="ImportMtifMenuItem"
+                                                  Header="{x:Static res:Strings.Mtif_Import}"
+                                                  Command="{Binding ImportMtifCommand}"
+                                                  AutomationProperties.Name="{x:Static res:Strings.Mtif_Import}"/>
+                                        <MenuItem x:Name="ExportMtifMenuItem"
+                                                  Header="{x:Static res:Strings.Mtif_Export}"
+                                                  Command="{Binding ExportMtifCommand}"
+                                                  AutomationProperties.Name="{x:Static res:Strings.Mtif_Export}"/>
+                                        <MenuItem x:Name="OpenHistoryMenuItem"
+                                                  Header="{x:Static res:Strings.Output_History}"
+                                                  Command="{Binding OpenHistoryCommand}"
+                                                  AutomationProperties.Name="{x:Static res:Strings.Output_History}"/>
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                            <Button x:Name="ReplaceSourceButton" Classes="ghost editor-action document-action"
+                                    Command="{Binding ReplaceSourceCommand}" IsVisible="{Binding ShowDocumentActions}"
+                                    ToolTip.Tip="{x:Static res:Strings.ReplaceSource_Hint}"
+                                    AutomationProperties.Name="{x:Static res:Strings.ReplaceSource_Menu}">
+                                <StackPanel>
+                                    <theming:AppIcon Data="{DynamicResource Icon_ReplaceSource}"/>
+                                    <TextBlock Text="{x:Static res:Strings.Toolbar_ReplaceSourceShort}"/>
+                                </StackPanel>
+                            </Button>
+                            <Border Width="1" Height="{DynamicResource ToolIconSize}" VerticalAlignment="Center"
+                                    Background="{DynamicResource BorderSubtleBrush}"/>
+                            <Button x:Name="CopyImageButton" Classes="ghost editor-action document-action"
+                                    Command="{Binding CopyCommand}" IsVisible="{Binding ShowDocumentActions}"
+                                    ToolTip.Tip="{x:Static res:Strings.Toolbar_CopyImage}"
+                                    AutomationProperties.Name="{x:Static res:Strings.Toolbar_CopyImage}">
+                                <StackPanel>
+                                    <Panel>
+                                        <theming:AppIcon Data="{DynamicResource Icon_Copy}" IsVisible="{Binding !JustCopied}"/>
+                                        <theming:AppIcon Data="{DynamicResource Icon_Success}" Classes="action-success"
+                                                         Classes.active="{Binding JustCopied}"/>
+                                    </Panel>
+                                    <TextBlock Text="{x:Static res:Strings.Output_CopyImage}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Classes="ghost editor-action document-action" Command="{Binding UndoCommand}"
+                                    ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_UndoCtrlZ}"
+                                    AutomationProperties.Name="{x:Static res:Strings.AnnotationToolbar_UndoCtrlZ}">
+                                <StackPanel>
+                                    <theming:AppIcon Data="{DynamicResource Icon_Undo}"/>
+                                    <TextBlock Text="{x:Static res:Strings.Toolbar_UndoShort}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Classes="ghost editor-action document-action" Command="{Binding RedoCommand}"
+                                    ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_RedoCtrlY}"
+                                    AutomationProperties.Name="{x:Static res:Strings.AnnotationToolbar_RedoCtrlY}">
+                                <StackPanel>
+                                    <theming:AppIcon Data="{DynamicResource Icon_Redo}"/>
+                                    <TextBlock Text="{x:Static res:Strings.Toolbar_RedoShort}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="DeleteSelectionButton" Classes="ghost editor-action danger document-action"
+                                    Command="{Binding DeleteSelectedCommand}"
+                                    ToolTip.Tip="{x:Static res:Strings.AnnotationToolbar_DeleteDelete}"
+                                    AutomationProperties.Name="{x:Static res:Strings.AnnotationToolbar_DeleteDelete}">
+                                <StackPanel>
+                                    <theming:AppIcon Data="{DynamicResource Icon_Delete}"/>
+                                    <TextBlock Text="{x:Static res:Strings.Toolbar_DeleteShort}"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
+                                VerticalAlignment="Center">
+                        <ContentControl x:Name="NavigationHost"/>
+                        <Button x:Name="ToggleSidebarButton" Classes="ghost editor-action"
+                                Click="OnToggleSidebar"
+                                IsEnabled="{Binding !IsOptionsPanelOpen}"
+                                ToolTip.Tip="{x:Static res:Strings.Sidebar_Toggle}"
+                                AutomationProperties.Name="{x:Static res:Strings.Sidebar_Toggle}">
+                            <StackPanel>
+                                <theming:AppIcon Data="{DynamicResource Icon_Sidebar}"/>
+                                <TextBlock Text="{x:Static res:Strings.Toolbar_SidebarShort}"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <controls:AnnotationToolbar Grid.Row="1" Grid.ColumnSpan="2" x:Name="AnnotationToolbarControl"
+                                        DataContext="{Binding ToolbarAdapter}"
+                                        ShowToolOptionsPanel="False"
+                                        HorizontalAlignment="Stretch"
+                                        MaxWidth="{Binding Bounds.Width, RelativeSource={RelativeSource AncestorType=views:EditorBuiltInToolbars}}"/>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,2339 @@
+<!-- 应用主题样式，叠加于 FluentTheme。 -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+        xmlns:res="using:Lv6.Remark.Localization"
+        xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+        xmlns:controls="using:Lv6.Remark.Presentation.Controls"
+        xmlns:color="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.ColorPicker">
+
+    <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
+
+    <Styles.Resources>
+        <ResourceDictionary>
+
+            <Template x:Key="KeyboardFocusRing">
+                <Border Margin="-3" IsHitTestVisible="False" AdornerLayer.IsClipEnabled="False"
+                        BorderThickness="{DynamicResource BorderThicknessFocus}"
+                        BorderBrush="{DynamicResource FocusRingBrush}"
+                        CornerRadius="{DynamicResource RadiusM}" />
+            </Template>
+
+            <Template x:Key="RoundKeyboardFocusRing">
+                <Border Margin="-3" IsHitTestVisible="False" AdornerLayer.IsClipEnabled="False"
+                        BorderThickness="{DynamicResource BorderThicknessFocus}"
+                        BorderBrush="{DynamicResource FocusRingBrush}"
+                        CornerRadius="{DynamicResource RadiusRound}" />
+            </Template>
+
+            <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+                <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            RecognizesAccessKey="True" />
+                    </ControlTemplate>
+                </Setter>
+            </ControlTheme>
+
+            <ControlTheme x:Key="{x:Type ToggleButton}" TargetType="ToggleButton"
+                          BasedOn="{StaticResource {x:Type Button}}" />
+
+            <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
+                <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+                <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+                <Setter Property="FontWeight" Value="{DynamicResource FontWeightNormal}" />
+                <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingS}">
+                                <Border x:Name="Indicator" VerticalAlignment="Center"
+                                        Width="{DynamicResource IconSize}" Height="{DynamicResource IconSize}"
+                                        CornerRadius="{DynamicResource RadiusS}"
+                                        BorderThickness="{DynamicResource BorderThicknessDefault}">
+                                    <Panel>
+                                        <Path x:Name="CheckMark"
+                                              Width="10" Height="8" Stretch="Uniform"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              FlowDirection="LeftToRight"
+                                              Fill="{DynamicResource TextOnAccentBrush}"
+                                              Data="M 0,4 L 1.4,2.6 4,5.2 8.6,0.6 10,2 4,8 Z" />
+                                        <Rectangle x:Name="IndeterminateMark"
+                                                   Width="8" Height="2"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                   Fill="{DynamicResource TextOnAccentBrush}" />
+                                    </Panel>
+                                </Border>
+                                <ContentPresenter x:Name="PART_ContentPresenter" Grid.Column="1"
+                                                  Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                  RecognizesAccessKey="True" TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter>
+                <Style Selector="^ /template/ Border#Indicator">
+                    <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+                </Style>
+                <Style Selector="^:unchecked:pointerover:not(:disabled) /template/ Border#Indicator">
+                    <Setter Property="Background" Value="{DynamicResource ControlBackgroundHoverBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+                </Style>
+                <Style Selector="^:unchecked:pressed:not(:disabled) /template/ Border#Indicator">
+                    <Setter Property="Background" Value="{DynamicResource ControlBackgroundPressedBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+                </Style>
+                <Style Selector="^:not(:checked) /template/ Path#CheckMark,
+                                 ^:not(:indeterminate) /template/ Rectangle#IndeterminateMark">
+                    <Setter Property="IsVisible" Value="False" />
+                </Style>
+                <Style Selector="^:checked /template/ Path#CheckMark">
+                    <Setter Property="IsVisible" Value="True" />
+                </Style>
+                <Style Selector="^:indeterminate /template/ Rectangle#IndeterminateMark">
+                    <Setter Property="IsVisible" Value="True" />
+                </Style>
+                <Style Selector="^:checked /template/ Border#Indicator, ^:indeterminate /template/ Border#Indicator">
+                    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                </Style>
+                <Style Selector="^:checked:pointerover:not(:disabled) /template/ Border#Indicator,
+                                 ^:indeterminate:pointerover:not(:disabled) /template/ Border#Indicator">
+                    <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentHoverBrush}" />
+                </Style>
+                <Style Selector="^:checked:pressed:not(:disabled) /template/ Border#Indicator,
+                                 ^:indeterminate:pressed:not(:disabled) /template/ Border#Indicator">
+                    <Setter Property="Background" Value="{DynamicResource AccentPressedBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentPressedBrush}" />
+                </Style>
+                <Style Selector="^:disabled">
+                    <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+                </Style>
+                <Style Selector="^:disabled /template/ Border#Indicator">
+                    <Setter Property="Opacity" Value="0.45" />
+                </Style>
+                <Style Selector="^:unchecked:disabled /template/ Border#Indicator">
+                    <Setter Property="Background" Value="{DynamicResource ControlBackgroundDisabledBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+                </Style>
+            </ControlTheme>
+
+            <ControlTheme x:Key="HorizontalSpinnerButton" TargetType="RepeatButton">
+                <Setter Property="Width" Value="{DynamicResource HorizontalSpinnerWidth}"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Background="Transparent"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </ControlTemplate>
+                </Setter>
+                <Style Selector="^:pointerover /template/ ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource ControlBackgroundHoverBrush}"/>
+                </Style>
+                <Style Selector="^:pressed /template/ ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource ControlBackgroundPressedBrush}"/>
+                </Style>
+                <Style Selector="^:disabled">
+                    <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}"/>
+                </Style>
+            </ControlTheme>
+
+            <ControlTheme x:Key="HorizontalNumericSpinner" TargetType="ButtonSpinner">
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <RepeatButton x:Name="PART_DecreaseButton" Theme="{StaticResource HorizontalSpinnerButton}"
+                                IsVisible="{TemplateBinding ShowButtonSpinner}" Content="−"
+                                AutomationProperties.Name="{x:Static res:Strings.NumericUpDown_Decrease}"/>
+                            <ContentPresenter x:Name="PART_ContentPresenter" Grid.Column="1"
+                                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                            <RepeatButton x:Name="PART_IncreaseButton" Grid.Column="2" Theme="{StaticResource HorizontalSpinnerButton}"
+                                IsVisible="{TemplateBinding ShowButtonSpinner}" Content="+"
+                                AutomationProperties.Name="{x:Static res:Strings.NumericUpDown_Increase}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter>
+            </ControlTheme>
+
+            <ControlTheme x:Key="{x:Type NumericUpDown}" TargetType="NumericUpDown">
+                <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}"/>
+                <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}"/>
+                <Setter Property="CornerRadius" Value="{DynamicResource RadiusM}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                <Setter Property="PlaceholderForeground" Value="{DynamicResource TextTertiaryBrush}"/>
+                <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <DataValidationErrors>
+                            <Border x:Name="NumericInputBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+                                <ButtonSpinner x:Name="PART_Spinner" Theme="{StaticResource HorizontalNumericSpinner}"
+                                    AllowSpin="{TemplateBinding AllowSpin}"
+                                    ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}"
+                                    IsTabStop="False">
+                                    <controls:NumericInputTextBox x:Name="PART_TextBox" Classes="numeric-input" MinWidth="0" MinHeight="0" Padding="0"
+                                        Background="Transparent" BorderThickness="0"
+                                        Foreground="{TemplateBinding Foreground}"
+                                        PlaceholderText="{TemplateBinding PlaceholderText}"
+                                        PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
+                                        Text="{TemplateBinding Text}"
+                                        TextAlignment="{TemplateBinding TextAlignment}"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        IsReadOnly="{TemplateBinding IsReadOnly}"
+                                        InnerLeftContent="{TemplateBinding InnerLeftContent}"
+                                        InnerRightContent="{TemplateBinding InnerRightContent}"/>
+                                </ButtonSpinner>
+                            </Border>
+                        </DataValidationErrors>
+                    </ControlTemplate>
+                </Setter>
+                <Style Selector="^:pointerover">
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+                </Style>
+                <Style Selector="^:disabled">
+                    <Setter Property="Background" Value="{DynamicResource ControlBackgroundDisabledBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+                </Style>
+            </ControlTheme>
+
+            <!-- ============================================================
+                 一、深浅两套主题资源（ThemeDictionaries：Dark / Light）
+                 ============================================================ -->
+            <ResourceDictionary.ThemeDictionaries>
+
+                <!-- ==================== 深色主题（Dark） ==================== -->
+                <ResourceDictionary x:Key="Dark">
+
+                    <!-- 1. 背景（Color） -->
+                    <Color x:Key="AppBackgroundColor">#181B20</Color>
+                    <Color x:Key="ToolbarBackgroundColor">#282D36</Color>
+                    <Color x:Key="PanelBackgroundColor">#21252C</Color>
+                    <Color x:Key="StatusBarBackgroundColor">#181B20</Color>
+                    <Color x:Key="CanvasBackgroundColor">#111317</Color>
+                    <Color x:Key="CardBackgroundColor">#282D36</Color>
+                    <Color x:Key="ThumbBackgroundColor">#181B20</Color>
+                    <Color x:Key="FlyoutBackgroundColor">#2E343E</Color>
+                    <Color x:Key="DialogBackgroundColor">#2E343E</Color>
+                    <Color x:Key="OverlayBackgroundColor">#99000000</Color> <!-- CSS #00000099 -->
+                    <Color x:Key="CheckerLightColor">#2D323B</Color>
+                    <Color x:Key="CheckerDarkColor">#21252C</Color>
+
+                    <!-- 2. 控件（Color） -->
+                    <Color x:Key="ControlBackgroundColor">#2E343E</Color>
+                    <Color x:Key="ControlBackgroundHoverColor">#3A4049</Color>
+                    <Color x:Key="ControlBackgroundPressedColor">#434953</Color>
+                    <Color x:Key="ControlBackgroundDisabledColor">#282D36</Color>
+                    <Color x:Key="InputBackgroundColor">#181B20</Color>
+                    <Color x:Key="ItemHoverBackgroundColor">#0FFFFFFF</Color> <!-- CSS #FFFFFF0F -->
+
+                    <!-- 3. 边框（Color） -->
+                    <Color x:Key="ItemPressedBackgroundColor">#1AFFFFFF</Color>
+                    <Color x:Key="BadgeBackgroundColor">#2E343E</Color>
+                    <Color x:Key="BadgeBorderColor">#414A58</Color>
+                    <Color x:Key="BorderSubtleColor">#343C49</Color>
+                    <Color x:Key="BorderDefaultColor">#414A58</Color>
+                    <Color x:Key="BorderStrongColor">#647186</Color>
+                    <Color x:Key="FocusRingColor">#80A7F8</Color>
+
+                    <!-- 4. 文字（Color） -->
+                    <Color x:Key="TextPrimaryColor">#ECF0F5</Color>
+                    <Color x:Key="TextSecondaryColor">#B8C2D1</Color>
+                    <Color x:Key="TextTertiaryColor">#A3AFC0</Color>
+                    <Color x:Key="TextDisabledColor">#778394</Color>
+                    <Color x:Key="TextOnAccentColor">#FFFFFF</Color>
+
+                    <!-- 5. 强调（Color） -->
+                    <Color x:Key="AccentColor">#2F6FE4</Color>
+                    <Color x:Key="AccentHoverColor">#2867D7</Color>
+                    <Color x:Key="AccentPressedColor">#2358BC</Color>
+                    <Color x:Key="AccentTextColor">#A0BEFF</Color>
+                    <Color x:Key="AccentSubtleColor">#295B8DF0</Color>
+
+                    <!-- 6. 选中（Color） -->
+                    <Color x:Key="SelectionBackgroundColor">#295B8DF0</Color>
+                    <Color x:Key="SelectionBackgroundHoverColor">#3D5B8DF0</Color>
+                    <Color x:Key="SelectionBackgroundInactiveColor">#14FFFFFF</Color> <!-- CSS #FFFFFF14 -->
+                    <Color x:Key="SelectionBorderColor">#5B8DF0</Color>
+
+                    <!-- 7. 状态（Color） -->
+                    <Color x:Key="DangerColor">#C1353D</Color>
+                    <Color x:Key="DangerHoverColor">#B62F37</Color>
+                    <Color x:Key="DangerPressedColor">#A72930</Color>
+                    <Color x:Key="DangerTextColor">#FFA0A3</Color>
+                    <Color x:Key="DangerSubtleColor">#26EF626A</Color>
+                    <Color x:Key="WarningColor">#D97706</Color>
+                    <SolidColorBrush x:Key="WarningBannerBorderBrush" Color="#59D97706" />
+                    <Color x:Key="WarningTextColor">#F5BE62</Color>
+                    <Color x:Key="WarningSubtleColor">#26D97706</Color>
+                    <Color x:Key="AccentSecondaryColor">#0D9488</Color>
+                    <StaticResource x:Key="SuccessColor" ResourceKey="AccentSecondaryColor" />
+                    <Color x:Key="SuccessTextColor">#8CE5DD</Color>
+                    <Color x:Key="SuccessSubtleColor">#290D9488</Color>
+
+                    <!-- 复合状态颜色 -->
+                    <SolidColorBrush x:Key="AccentDisabledBrush" Color="#732F6FE4" />
+                    <SolidColorBrush x:Key="DangerDisabledBrush" Color="#66C1353D" />
+                    <SolidColorBrush x:Key="TextOnAccentDisabledBrush" Color="#A6FFFFFF" />
+                    <SolidColorBrush x:Key="DangerSubtlePressedBrush" Color="#3CF69F9F" />
+
+                    <SolidColorBrush x:Key="CardBackgroundHoverBrush" Color="#35393F" />
+                    <SolidColorBrush x:Key="CardBackgroundPressedBrush" Color="#3E434A" />
+
+                    <!-- 1-7. 主题画刷（SolidColorBrush） -->
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="{StaticResource AppBackgroundColor}" />
+                    <SolidColorBrush x:Key="ToolbarBackgroundBrush" Color="{StaticResource ToolbarBackgroundColor}" />
+                    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="{StaticResource PanelBackgroundColor}" />
+                    <SolidColorBrush x:Key="StatusBarBackgroundBrush" Color="{StaticResource StatusBarBackgroundColor}" />
+                    <SolidColorBrush x:Key="CanvasBackgroundBrush" Color="{StaticResource CanvasBackgroundColor}" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackgroundColor}" />
+                    <SolidColorBrush x:Key="ThumbBackgroundBrush" Color="{StaticResource ThumbBackgroundColor}" />
+                    <SolidColorBrush x:Key="FlyoutBackgroundBrush" Color="{StaticResource FlyoutBackgroundColor}" />
+                    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="{StaticResource DialogBackgroundColor}" />
+                    <SolidColorBrush x:Key="OverlayBackgroundBrush" Color="{StaticResource OverlayBackgroundColor}" />
+                    <SolidColorBrush x:Key="CheckerLightBrush" Color="{StaticResource CheckerLightColor}" />
+                    <SolidColorBrush x:Key="CheckerDarkBrush" Color="{StaticResource CheckerDarkColor}" />
+
+                    <SolidColorBrush x:Key="ControlBackgroundBrush" Color="{StaticResource ControlBackgroundColor}" />
+                    <SolidColorBrush x:Key="ControlBackgroundHoverBrush" Color="{StaticResource ControlBackgroundHoverColor}" />
+                    <SolidColorBrush x:Key="ControlBackgroundPressedBrush" Color="{StaticResource ControlBackgroundPressedColor}" />
+                    <SolidColorBrush x:Key="ControlBackgroundDisabledBrush" Color="{StaticResource ControlBackgroundDisabledColor}" />
+                    <SolidColorBrush x:Key="InputBackgroundBrush" Color="{StaticResource InputBackgroundColor}" />
+                    <SolidColorBrush x:Key="ItemHoverBackgroundBrush" Color="{StaticResource ItemHoverBackgroundColor}" />
+
+                    <SolidColorBrush x:Key="ItemPressedBackgroundBrush" Color="{StaticResource ItemPressedBackgroundColor}" />
+                    <SolidColorBrush x:Key="BadgeBackgroundBrush" Color="{StaticResource BadgeBackgroundColor}" />
+                    <SolidColorBrush x:Key="BadgeBorderBrush" Color="{StaticResource BadgeBorderColor}" />
+                    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}" />
+                    <SolidColorBrush x:Key="BorderDefaultBrush" Color="{StaticResource BorderDefaultColor}" />
+                    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="FocusRingBrush" Color="{StaticResource FocusRingColor}" />
+
+                    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}" />
+                    <SolidColorBrush x:Key="TextDisabledBrush" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="TextOnAccentBrush" Color="{StaticResource TextOnAccentColor}" />
+                    <!-- 快捷键说明专用：低侵入且在暗背景（#111317 / #181B20）上均 ≥4.5:1（#98A4B5: 7.36 / 6.83；#8C98A9: 6.36 / 5.90） -->
+                    <SolidColorBrush x:Key="ShortcutHintKeyForegroundBrush" Color="#98A4B5" />
+                    <SolidColorBrush x:Key="ShortcutHintTextForegroundBrush" Color="#8C98A9" />
+
+                    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
+                    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}" />
+                    <SolidColorBrush x:Key="AccentTextBrush" Color="{StaticResource AccentTextColor}" />
+                    <SolidColorBrush x:Key="AccentSubtleBrush" Color="{StaticResource AccentSubtleColor}" />
+
+                    <SolidColorBrush x:Key="SelectionBackgroundBrush" Color="{StaticResource SelectionBackgroundColor}" />
+                    <SolidColorBrush x:Key="SelectionBackgroundHoverBrush" Color="{StaticResource SelectionBackgroundHoverColor}" />
+                    <SolidColorBrush x:Key="SelectionBackgroundInactiveBrush" Color="{StaticResource SelectionBackgroundInactiveColor}" />
+                    <SolidColorBrush x:Key="SelectionBorderBrush" Color="{StaticResource SelectionBorderColor}" />
+
+                    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+                    <SolidColorBrush x:Key="DangerHoverBrush" Color="{StaticResource DangerHoverColor}" />
+                    <SolidColorBrush x:Key="DangerPressedBrush" Color="{StaticResource DangerPressedColor}" />
+                    <SolidColorBrush x:Key="DangerTextBrush" Color="{StaticResource DangerTextColor}" />
+                    <SolidColorBrush x:Key="DangerSubtleBrush" Color="{StaticResource DangerSubtleColor}" />
+                    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+                    <SolidColorBrush x:Key="WarningTextBrush" Color="{StaticResource WarningTextColor}" />
+                    <SolidColorBrush x:Key="WarningSubtleBrush" Color="{StaticResource WarningSubtleColor}" />
+                    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource AccentSecondaryColor}" />
+                    <SolidColorBrush x:Key="SuccessTextBrush" Color="{StaticResource SuccessTextColor}" />
+                    <SolidColorBrush x:Key="SuccessSubtleBrush" Color="{StaticResource SuccessSubtleColor}" />
+
+                    <!-- 8. 阴影（BoxShadows） -->
+                    <BoxShadows x:Key="ThumbnailFocusRing">0 0 0 2 #80A7F8</BoxShadows>
+                    <BoxShadows x:Key="ShadowCard">0 2 8 0 #59000000</BoxShadows>
+                    <BoxShadows x:Key="ShadowFlyout">0 8 24 0 #80000000</BoxShadows>
+                    <BoxShadows x:Key="ShadowDialog">0 16 48 0 #9E000000</BoxShadows>
+
+                    <!-- 9. 透明棋盘格（由 CheckerLight / CheckerDark 生成） -->
+                    <DrawingBrush x:Key="CheckerBrush" TileMode="Tile" SourceRect="0,0,16,16" DestinationRect="0,0,16,16">
+                        <DrawingBrush.Drawing>
+                            <DrawingGroup>
+                                <GeometryDrawing Brush="{StaticResource CheckerLightBrush}">
+                                    <GeometryDrawing.Geometry>
+                                        <RectangleGeometry Rect="0,0,16,16" />
+                                    </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                                <GeometryDrawing Brush="{StaticResource CheckerDarkBrush}">
+                                    <GeometryDrawing.Geometry>
+                                        <GeometryGroup>
+                                            <RectangleGeometry Rect="0,0,8,8" />
+                                            <RectangleGeometry Rect="8,8,8,8" />
+                                        </GeometryGroup>
+                                    </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                            </DrawingGroup>
+                        </DrawingBrush.Drawing>
+                    </DrawingBrush>
+
+                    <DrawingBrush x:Key="CheckerSmallBrush" TileMode="Tile" SourceRect="0,0,8,8" DestinationRect="0,0,8,8">
+                        <DrawingBrush.Drawing>
+                            <DrawingGroup>
+                                <GeometryDrawing Brush="{StaticResource CheckerLightBrush}">
+                                    <GeometryDrawing.Geometry>
+                                        <RectangleGeometry Rect="0,0,8,8" />
+                                    </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                                <GeometryDrawing Brush="{StaticResource CheckerDarkBrush}">
+                                    <GeometryDrawing.Geometry>
+                                        <GeometryGroup>
+                                            <RectangleGeometry Rect="0,0,4,4" />
+                                            <RectangleGeometry Rect="4,4,4,4" />
+                                        </GeometryGroup>
+                                    </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                            </DrawingGroup>
+                        </DrawingBrush.Drawing>
+                    </DrawingBrush>
+
+                    <!-- 11. Avalonia 12 FluentTheme 桥接覆盖（对齐内置控件部件） -->
+                    <Color x:Key="SystemAccentColor">#2F6FE4</Color>
+                    <Color x:Key="SystemAccentColorLight1">#2867D7</Color>
+                    <Color x:Key="SystemAccentColorDark1">#2358BC</Color>
+                    <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{StaticResource TextTertiaryColor}" />
+                    <SolidColorBrush x:Key="TextControlPlaceholderForegroundDisabled" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOff" Color="{StaticResource ControlBackgroundColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOff" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOff" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOffPointerOver" Color="{StaticResource ControlBackgroundHoverColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOffPointerOver" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOffPointerOver" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOffPressed" Color="{StaticResource ControlBackgroundPressedColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOffPressed" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOffPressed" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOffDisabled" Color="{StaticResource ControlBackgroundDisabledColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOffDisabled" Color="{StaticResource BorderSubtleColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOffDisabled" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="{StaticResource TextOnAccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="{StaticResource AccentHoverColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver" Color="{StaticResource AccentHoverColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="{StaticResource TextOnAccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="{StaticResource AccentPressedColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed" Color="{StaticResource AccentPressedColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="{StaticResource TextOnAccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnDisabled" Color="{StaticResource ControlBackgroundDisabledColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnDisabled" Color="{StaticResource BorderSubtleColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnDisabled" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{StaticResource FlyoutBackgroundColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{StaticResource BorderDefaultColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="{StaticResource FlyoutBackgroundColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="{StaticResource BorderDefaultColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="{StaticResource ItemHoverBackgroundColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemChevron" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemChevronPointerOver" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemChevronPressed" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemChevronSubMenuOpened" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemChevronDisabled" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutItemForeground" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForeground" Color="{StaticResource TextTertiaryColor}" />
+                    <SolidColorBrush x:Key="ToolTipBackground" Color="{StaticResource FlyoutBackgroundColor}" />
+                    <SolidColorBrush x:Key="ToolTipBorderBrush" Color="{StaticResource BorderDefaultColor}" />
+                    <SolidColorBrush x:Key="ToolTipForeground" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="SliderTrackFill" Color="{StaticResource BorderDefaultColor}" />
+                    <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="SliderTrackFillPressed" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="SliderTrackFillDisabled" Color="{StaticResource BorderSubtleColor}" />
+                    <SolidColorBrush x:Key="SliderTrackValueFillDisabled" Color="{StaticResource BorderSubtleColor}" />
+                    <SolidColorBrush x:Key="SliderTrackValueFill" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="{StaticResource AccentHoverColor}" />
+                    <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="{StaticResource AccentPressedColor}" />
+                    <SolidColorBrush x:Key="SliderThumbBackgroundDisabled" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="SliderThumbBackground" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="{StaticResource AccentHoverColor}" />
+                    <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="{StaticResource AccentPressedColor}" />
+                    <Color x:Key="ScrollBarThumbBackgroundColor">#414A58</Color>
+                    <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="{StaticResource TextTertiaryColor}" />
+                    <SolidColorBrush x:Key="ScrollBarTrackFill" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarBackground" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="#00000000" />
+                    <Color x:Key="GroupBackgroundColor">#282D36</Color>
+                    <SolidColorBrush x:Key="GroupBackgroundBrush" Color="{StaticResource GroupBackgroundColor}" />
+                    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="{StaticResource AccentSecondaryColor}" />
+                    <BoxShadows x:Key="ShadowThumbnail">0 1 3 0 #40000000</BoxShadows>
+                    <BoxShadows x:Key="ShadowThumbnailHover">0 2 6 0 #66000000</BoxShadows>
+                    <StaticResource x:Key="SurfaceL0Color" ResourceKey="CanvasBackgroundColor" />
+                    <SolidColorBrush x:Key="SurfaceL0Brush" Color="{StaticResource SurfaceL0Color}" />
+                    <StaticResource x:Key="SurfaceL1Color" ResourceKey="AppBackgroundColor" />
+                    <SolidColorBrush x:Key="SurfaceL1Brush" Color="{StaticResource SurfaceL1Color}" />
+                    <StaticResource x:Key="SurfaceL2Color" ResourceKey="PanelBackgroundColor" />
+                    <SolidColorBrush x:Key="SurfaceL2Brush" Color="{StaticResource SurfaceL2Color}" />
+                    <StaticResource x:Key="SurfaceL3Color" ResourceKey="GroupBackgroundColor" />
+                    <SolidColorBrush x:Key="SurfaceL3Brush" Color="{StaticResource SurfaceL3Color}" />
+                    <StaticResource x:Key="SurfaceL4Color" ResourceKey="FlyoutBackgroundColor" />
+                    <SolidColorBrush x:Key="SurfaceL4Brush" Color="{StaticResource SurfaceL4Color}" />
+
+                </ResourceDictionary>
+
+                <!-- ==================== 浅色主题（Light） ==================== -->
+                <ResourceDictionary x:Key="Light">
+
+                    <!-- 1. 背景（Color） -->
+                    <Color x:Key="AppBackgroundColor">#F2F4F8</Color>
+                    <Color x:Key="ToolbarBackgroundColor">#F7F9FC</Color>
+                    <Color x:Key="PanelBackgroundColor">#FFFFFF</Color>
+                    <Color x:Key="StatusBarBackgroundColor">#E9EDF3</Color>
+                    <Color x:Key="CanvasBackgroundColor">#E4E8EE</Color>
+                    <Color x:Key="CardBackgroundColor">#FFFFFF</Color>
+                    <Color x:Key="ThumbBackgroundColor">#E4E8EE</Color>
+                    <Color x:Key="FlyoutBackgroundColor">#FFFFFF</Color>
+                    <Color x:Key="DialogBackgroundColor">#FFFFFF</Color>
+                    <Color x:Key="OverlayBackgroundColor">#660F172A</Color> <!-- CSS #0F172A66 -->
+                    <Color x:Key="CheckerLightColor">#FFFFFF</Color>
+                    <Color x:Key="CheckerDarkColor">#E4E8EE</Color>
+
+                    <!-- 2. 控件（Color） -->
+                    <Color x:Key="ControlBackgroundColor">#FFFFFF</Color>
+                    <Color x:Key="ControlBackgroundHoverColor">#F5F5F5</Color>
+                    <Color x:Key="ControlBackgroundPressedColor">#EBEBEB</Color>
+                    <Color x:Key="ControlBackgroundDisabledColor">#F2F4F8</Color>
+                    <Color x:Key="InputBackgroundColor">#FFFFFF</Color>
+                    <Color x:Key="ItemHoverBackgroundColor">#0A000000</Color> <!-- CSS #0000000A -->
+
+                    <!-- 3. 边框（Color） -->
+                    <Color x:Key="ItemPressedBackgroundColor">#14000000</Color>
+                    <Color x:Key="BadgeBackgroundColor">#E9EDF3</Color>
+                    <Color x:Key="BadgeBorderColor">#C5CDD8</Color>
+                    <Color x:Key="BorderSubtleColor">#DCE1E8</Color>
+                    <Color x:Key="BorderDefaultColor">#C5CDD8</Color>
+                    <Color x:Key="BorderStrongColor">#8794A6</Color>
+                    <Color x:Key="FocusRingColor">#2F6FE4</Color>
+
+                    <!-- 4. 文字（Color） -->
+                    <Color x:Key="TextPrimaryColor">#18202B</Color>
+                    <Color x:Key="TextSecondaryColor">#465264</Color>
+                    <Color x:Key="TextTertiaryColor">#5F6B7A</Color>
+                    <Color x:Key="TextDisabledColor">#818A97</Color>
+                    <Color x:Key="TextOnAccentColor">#FFFFFF</Color>
+
+                    <!-- 5. 强调（Color） -->
+                    <Color x:Key="AccentColor">#2F6FE4</Color>
+                    <Color x:Key="AccentHoverColor">#255EC7</Color>
+                    <Color x:Key="AccentPressedColor">#1D4FAE</Color>
+                    <Color x:Key="AccentTextColor">#2458BD</Color>
+                    <Color x:Key="AccentSubtleColor">#1F2F6FE4</Color>
+
+                    <!-- 6. 选中（Color） -->
+                    <Color x:Key="SelectionBackgroundColor">#1F2F6FE4</Color>
+                    <Color x:Key="SelectionBackgroundHoverColor">#2E2F6FE4</Color>
+                    <Color x:Key="SelectionBackgroundInactiveColor">#0F000000</Color> <!-- CSS #0000000F -->
+                    <Color x:Key="SelectionBorderColor">#2F6FE4</Color>
+
+                    <!-- 7. 状态（Color） -->
+                    <Color x:Key="DangerColor">#DC2626</Color>
+                    <Color x:Key="DangerHoverColor">#C81E1E</Color>
+                    <Color x:Key="DangerPressedColor">#B91C1C</Color>
+                    <Color x:Key="DangerTextColor">#B91C1C</Color>
+                    <Color x:Key="DangerSubtleColor">#1ADC2626</Color>
+                    <Color x:Key="WarningColor">#D97706</Color>
+                    <SolidColorBrush x:Key="WarningBannerBorderBrush" Color="#59D97706" />
+                    <Color x:Key="WarningTextColor">#A14607</Color>
+                    <Color x:Key="WarningSubtleColor">#1FD97706</Color>
+                    <Color x:Key="AccentSecondaryColor">#0D9488</Color>
+                    <StaticResource x:Key="SuccessColor" ResourceKey="AccentSecondaryColor" />
+                    <Color x:Key="SuccessTextColor">#075A53</Color>
+                    <Color x:Key="SuccessSubtleColor">#1F0D9488</Color>
+
+                    <!-- 复合状态颜色 -->
+                    <SolidColorBrush x:Key="AccentDisabledBrush" Color="#732F6FE4" />
+                    <SolidColorBrush x:Key="DangerDisabledBrush" Color="#66DC2626" />
+                    <SolidColorBrush x:Key="TextOnAccentDisabledBrush" Color="#A6FFFFFF" />
+                    <SolidColorBrush x:Key="DangerSubtlePressedBrush" Color="#2C781515" />
+
+                    <SolidColorBrush x:Key="CardBackgroundHoverBrush" Color="#F5F5F5" />
+                    <SolidColorBrush x:Key="CardBackgroundPressedBrush" Color="#EBEBEB" />
+
+                    <!-- 1-7. 主题画刷（SolidColorBrush） -->
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="{StaticResource AppBackgroundColor}" />
+                    <SolidColorBrush x:Key="ToolbarBackgroundBrush" Color="{StaticResource ToolbarBackgroundColor}" />
+                    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="{StaticResource PanelBackgroundColor}" />
+                    <SolidColorBrush x:Key="StatusBarBackgroundBrush" Color="{StaticResource StatusBarBackgroundColor}" />
+                    <SolidColorBrush x:Key="CanvasBackgroundBrush" Color="{StaticResource CanvasBackgroundColor}" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackgroundColor}" />
+                    <SolidColorBrush x:Key="ThumbBackgroundBrush" Color="{StaticResource ThumbBackgroundColor}" />
+                    <SolidColorBrush x:Key="FlyoutBackgroundBrush" Color="{StaticResource FlyoutBackgroundColor}" />
+                    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="{StaticResource DialogBackgroundColor}" />
+                    <SolidColorBrush x:Key="OverlayBackgroundBrush" Color="{StaticResource OverlayBackgroundColor}" />
+                    <SolidColorBrush x:Key="CheckerLightBrush" Color="{StaticResource CheckerLightColor}" />
+                    <SolidColorBrush x:Key="CheckerDarkBrush" Color="{StaticResource CheckerDarkColor}" />
+
+                    <SolidColorBrush x:Key="ControlBackgroundBrush" Color="{StaticResource ControlBackgroundColor}" />
+                    <SolidColorBrush x:Key="ControlBackgroundHoverBrush" Color="{StaticResource ControlBackgroundHoverColor}" />
+                    <SolidColorBrush x:Key="ControlBackgroundPressedBrush" Color="{StaticResource ControlBackgroundPressedColor}" />
+                    <SolidColorBrush x:Key="ControlBackgroundDisabledBrush" Color="{StaticResource ControlBackgroundDisabledColor}" />
+                    <SolidColorBrush x:Key="InputBackgroundBrush" Color="{StaticResource InputBackgroundColor}" />
+                    <SolidColorBrush x:Key="ItemHoverBackgroundBrush" Color="{StaticResource ItemHoverBackgroundColor}" />
+
+                    <SolidColorBrush x:Key="ItemPressedBackgroundBrush" Color="{StaticResource ItemPressedBackgroundColor}" />
+                    <SolidColorBrush x:Key="BadgeBackgroundBrush" Color="{StaticResource BadgeBackgroundColor}" />
+                    <SolidColorBrush x:Key="BadgeBorderBrush" Color="{StaticResource BadgeBorderColor}" />
+                    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}" />
+                    <SolidColorBrush x:Key="BorderDefaultBrush" Color="{StaticResource BorderDefaultColor}" />
+                    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="FocusRingBrush" Color="{StaticResource FocusRingColor}" />
+
+                    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}" />
+                    <SolidColorBrush x:Key="TextDisabledBrush" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="TextOnAccentBrush" Color="{StaticResource TextOnAccentColor}" />
+                    <!-- 快捷键说明专用：低侵入且在浅背景（#E4E8EE / #F2F4F8）上均 ≥4.5:1（#4D596A: 5.78 / 6.46；#586576: 4.83 / 5.39） -->
+                    <SolidColorBrush x:Key="ShortcutHintKeyForegroundBrush" Color="#4D596A" />
+                    <SolidColorBrush x:Key="ShortcutHintTextForegroundBrush" Color="#586576" />
+
+                    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
+                    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}" />
+                    <SolidColorBrush x:Key="AccentTextBrush" Color="{StaticResource AccentTextColor}" />
+                    <SolidColorBrush x:Key="AccentSubtleBrush" Color="{StaticResource AccentSubtleColor}" />
+
+                    <SolidColorBrush x:Key="SelectionBackgroundBrush" Color="{StaticResource SelectionBackgroundColor}" />
+                    <SolidColorBrush x:Key="SelectionBackgroundHoverBrush" Color="{StaticResource SelectionBackgroundHoverColor}" />
+                    <SolidColorBrush x:Key="SelectionBackgroundInactiveBrush" Color="{StaticResource SelectionBackgroundInactiveColor}" />
+                    <SolidColorBrush x:Key="SelectionBorderBrush" Color="{StaticResource SelectionBorderColor}" />
+
+                    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+                    <SolidColorBrush x:Key="DangerHoverBrush" Color="{StaticResource DangerHoverColor}" />
+                    <SolidColorBrush x:Key="DangerPressedBrush" Color="{StaticResource DangerPressedColor}" />
+                    <SolidColorBrush x:Key="DangerTextBrush" Color="{StaticResource DangerTextColor}" />
+                    <SolidColorBrush x:Key="DangerSubtleBrush" Color="{StaticResource DangerSubtleColor}" />
+                    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+                    <SolidColorBrush x:Key="WarningTextBrush" Color="{StaticResource WarningTextColor}" />
+                    <SolidColorBrush x:Key="WarningSubtleBrush" Color="{StaticResource WarningSubtleColor}" />
+                    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource AccentSecondaryColor}" />
+                    <SolidColorBrush x:Key="SuccessTextBrush" Color="{StaticResource SuccessTextColor}" />
+                    <SolidColorBrush x:Key="SuccessSubtleBrush" Color="{StaticResource SuccessSubtleColor}" />
+
+                    <!-- 8. 阴影（BoxShadows） -->
+                    <BoxShadows x:Key="ThumbnailFocusRing">0 0 0 2 #2F6FE4</BoxShadows>
+                    <BoxShadows x:Key="ShadowCard">0 2 8 0 #1F0F172A</BoxShadows>
+                    <BoxShadows x:Key="ShadowFlyout">0 8 24 0 #290F172A</BoxShadows>
+                    <BoxShadows x:Key="ShadowDialog">0 16 48 0 #3D0F172A</BoxShadows>
+
+                    <!-- 9. 透明棋盘格（由 CheckerLight / CheckerDark 生成） -->
+                    <DrawingBrush x:Key="CheckerBrush" TileMode="Tile" SourceRect="0,0,16,16" DestinationRect="0,0,16,16">
+                        <DrawingBrush.Drawing>
+                            <DrawingGroup>
+                                <GeometryDrawing Brush="{StaticResource CheckerLightBrush}">
+                                    <GeometryDrawing.Geometry>
+                                        <RectangleGeometry Rect="0,0,16,16" />
+                                    </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                                <GeometryDrawing Brush="{StaticResource CheckerDarkBrush}">
+                                    <GeometryDrawing.Geometry>
+                                        <GeometryGroup>
+                                            <RectangleGeometry Rect="0,0,8,8" />
+                                            <RectangleGeometry Rect="8,8,8,8" />
+                                        </GeometryGroup>
+                                    </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                            </DrawingGroup>
+                        </DrawingBrush.Drawing>
+                    </DrawingBrush>
+
+                    <DrawingBrush x:Key="CheckerSmallBrush" TileMode="Tile" SourceRect="0,0,8,8" DestinationRect="0,0,8,8">
+                        <DrawingBrush.Drawing>
+                            <DrawingGroup>
+                                <GeometryDrawing Brush="{StaticResource CheckerLightBrush}">
+                                    <GeometryDrawing.Geometry>
+                                        <RectangleGeometry Rect="0,0,8,8" />
+                                    </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                                <GeometryDrawing Brush="{StaticResource CheckerDarkBrush}">
+                                    <GeometryDrawing.Geometry>
+                                        <GeometryGroup>
+                                            <RectangleGeometry Rect="0,0,4,4" />
+                                            <RectangleGeometry Rect="4,4,4,4" />
+                                        </GeometryGroup>
+                                    </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                            </DrawingGroup>
+                        </DrawingBrush.Drawing>
+                    </DrawingBrush>
+
+                    <!-- 11. Avalonia 12 FluentTheme 桥接覆盖 -->
+                    <Color x:Key="SystemAccentColor">#2F6FE4</Color>
+                    <Color x:Key="SystemAccentColorLight1">#255EC7</Color>
+                    <Color x:Key="SystemAccentColorDark1">#1D4FAE</Color>
+                    <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{StaticResource TextTertiaryColor}" />
+                    <SolidColorBrush x:Key="TextControlPlaceholderForegroundDisabled" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOff" Color="{StaticResource ControlBackgroundColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOff" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOff" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOffPointerOver" Color="{StaticResource ControlBackgroundHoverColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOffPointerOver" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOffPointerOver" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOffPressed" Color="{StaticResource ControlBackgroundPressedColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOffPressed" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOffPressed" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOffDisabled" Color="{StaticResource ControlBackgroundDisabledColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOffDisabled" Color="{StaticResource BorderSubtleColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOffDisabled" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="{StaticResource TextOnAccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="{StaticResource AccentHoverColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver" Color="{StaticResource AccentHoverColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="{StaticResource TextOnAccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="{StaticResource AccentPressedColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed" Color="{StaticResource AccentPressedColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="{StaticResource TextOnAccentColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnDisabled" Color="{StaticResource ControlBackgroundDisabledColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchStrokeOnDisabled" Color="{StaticResource BorderSubtleColor}" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnDisabled" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{StaticResource FlyoutBackgroundColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{StaticResource BorderDefaultColor}" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="{StaticResource FlyoutBackgroundColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="{StaticResource BorderDefaultColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="{StaticResource ItemHoverBackgroundColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemChevron" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemChevronPointerOver" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemChevronPressed" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemChevronSubMenuOpened" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutSubItemChevronDisabled" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutItemForeground" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForeground" Color="{StaticResource TextTertiaryColor}" />
+                    <SolidColorBrush x:Key="ToolTipBackground" Color="{StaticResource FlyoutBackgroundColor}" />
+                    <SolidColorBrush x:Key="ToolTipBorderBrush" Color="{StaticResource BorderDefaultColor}" />
+                    <SolidColorBrush x:Key="ToolTipForeground" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="SliderTrackFill" Color="{StaticResource BorderDefaultColor}" />
+                    <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="SliderTrackFillPressed" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="SliderTrackFillDisabled" Color="{StaticResource BorderSubtleColor}" />
+                    <SolidColorBrush x:Key="SliderTrackValueFillDisabled" Color="{StaticResource BorderSubtleColor}" />
+                    <SolidColorBrush x:Key="SliderTrackValueFill" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="{StaticResource AccentHoverColor}" />
+                    <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="{StaticResource AccentPressedColor}" />
+                    <SolidColorBrush x:Key="SliderThumbBackgroundDisabled" Color="{StaticResource TextDisabledColor}" />
+                    <SolidColorBrush x:Key="SliderThumbBackground" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="{StaticResource AccentHoverColor}" />
+                    <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="{StaticResource AccentPressedColor}" />
+                    <Color x:Key="ScrollBarThumbBackgroundColor">#C5CDD8</Color>
+                    <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="{StaticResource BorderStrongColor}" />
+                    <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="{StaticResource TextTertiaryColor}" />
+                    <SolidColorBrush x:Key="ScrollBarTrackFill" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarBackground" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="#00000000" />
+                    <Color x:Key="GroupBackgroundColor">#F7F9FC</Color>
+                    <SolidColorBrush x:Key="GroupBackgroundBrush" Color="{StaticResource GroupBackgroundColor}" />
+                    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="{StaticResource AccentSecondaryColor}" />
+                    <BoxShadows x:Key="ShadowThumbnail">0 1 3 0 #140F172A</BoxShadows>
+                    <BoxShadows x:Key="ShadowThumbnailHover">0 2 6 0 #240F172A</BoxShadows>
+                    <StaticResource x:Key="SurfaceL0Color" ResourceKey="CanvasBackgroundColor" />
+                    <SolidColorBrush x:Key="SurfaceL0Brush" Color="{StaticResource SurfaceL0Color}" />
+                    <StaticResource x:Key="SurfaceL1Color" ResourceKey="AppBackgroundColor" />
+                    <SolidColorBrush x:Key="SurfaceL1Brush" Color="{StaticResource SurfaceL1Color}" />
+                    <StaticResource x:Key="SurfaceL2Color" ResourceKey="PanelBackgroundColor" />
+                    <SolidColorBrush x:Key="SurfaceL2Brush" Color="{StaticResource SurfaceL2Color}" />
+                    <StaticResource x:Key="SurfaceL3Color" ResourceKey="GroupBackgroundColor" />
+                    <SolidColorBrush x:Key="SurfaceL3Brush" Color="{StaticResource SurfaceL3Color}" />
+                    <StaticResource x:Key="SurfaceL4Color" ResourceKey="FlyoutBackgroundColor" />
+                    <SolidColorBrush x:Key="SurfaceL4Brush" Color="{StaticResource SurfaceL4Color}" />
+
+                </ResourceDictionary>
+
+            </ResourceDictionary.ThemeDictionaries>
+
+            <!-- ============================================================
+                 二、与主题无关的顶层资源（字体 / 字号 / 间距 / 圆角 / 尺寸 / 动效 / 固定色）
+                 ============================================================ -->
+
+            <!-- 字体（FontFamily） -->
+            <FontFamily x:Key="FontFamilyUI">Segoe UI, Microsoft YaHei UI, SimHei, Noto Sans CJK SC, Inter</FontFamily>
+            <FontFamily x:Key="FontFamilyMono">Cascadia Mono, Consolas, Microsoft YaHei UI, SimHei, Noto Sans CJK SC, monospace</FontFamily>
+
+            <!-- 字号与字重（Double / FontWeight） -->
+            <x:Double x:Key="FontSizeCaption">12</x:Double>
+            <x:Double x:Key="FontSizeBody">13</x:Double>
+            <x:Double x:Key="FontSizeSubtitle">15</x:Double>
+            <x:Double x:Key="FontSizeTitle">18</x:Double>
+            <x:Double x:Key="FontSizeDialogTitle">16</x:Double>
+            <x:Double x:Key="FontSizeBadge">10</x:Double>
+            <x:Double x:Key="LineHeightBadge">14</x:Double>
+            <x:Double x:Key="LineHeightCaption">16</x:Double>
+            <x:Double x:Key="LineHeightSubtitle">22</x:Double>
+            <x:Double x:Key="LineHeightTitle">24</x:Double>
+            <x:Double x:Key="LineHeightBody">20</x:Double>
+            <FontWeight x:Key="FontWeightNormal">Normal</FontWeight>
+            <FontWeight x:Key="FontWeightStrong">Bold</FontWeight>
+
+            <!-- 间距（4px 栅格，Double） -->
+            <x:Double x:Key="SpacingXXS">2</x:Double>
+            <x:Double x:Key="SpacingXS">4</x:Double>
+            <x:Double x:Key="SpacingS">8</x:Double>
+            <x:Double x:Key="SpacingM">12</x:Double>
+            <x:Double x:Key="SpacingL">16</x:Double>
+            <x:Double x:Key="SpacingXL">24</x:Double>
+            <x:Double x:Key="SpacingXXL">32</x:Double>
+
+            <!-- 派生边框与间距（Thickness） -->
+            <Thickness x:Key="BorderThicknessDefault">1</Thickness>
+            <Thickness x:Key="BorderThicknessFocus">2</Thickness>
+            <Thickness x:Key="BorderThicknessSelection">2</Thickness>
+            <Thickness x:Key="PaddingControl">10,0</Thickness>
+            <Thickness x:Key="PaddingControlCompact">6,0</Thickness>
+            <Thickness x:Key="ToolRailIconMargin">0</Thickness>
+            <Thickness x:Key="PaddingInput">8,0</Thickness>
+            <Thickness x:Key="PaddingPanel">12</Thickness>
+            <Thickness x:Key="PaddingDialog">16</Thickness>
+            <Thickness x:Key="PaddingDialogHeading">16,16,16,0</Thickness>
+            <Thickness x:Key="PaddingMenuItem">8,4</Thickness>
+            <Thickness x:Key="PaddingToolTip">8,5</Thickness>
+            <Thickness x:Key="ComboBoxDropdownContentMargin">4</Thickness>
+            <Thickness x:Key="MenuFlyoutScrollerMargin">4</Thickness>
+            <Thickness x:Key="MenuFlyoutPresenterThemePadding">0</Thickness>
+            <Thickness x:Key="ToggleSwitchOuterBorderStrokeThickness">1</Thickness>
+
+            <!-- 圆角（CornerRadius） -->
+            <CornerRadius x:Key="RadiusS">4</CornerRadius>
+            <CornerRadius x:Key="RadiusM">6</CornerRadius>
+            <CornerRadius x:Key="RadiusL">8</CornerRadius>
+            <CornerRadius x:Key="RadiusXL">10</CornerRadius>
+            <CornerRadius x:Key="RadiusRound">999</CornerRadius>
+
+            <!-- 控件与布局尺寸（Double） -->
+            <x:Double x:Key="ControlHeightS">24</x:Double>
+            <x:Double x:Key="ControlHeight">28</x:Double>
+            <x:Double x:Key="ControlHeightL">36</x:Double>
+            <x:Double x:Key="ToolButtonWidth">36</x:Double>
+            <x:Double x:Key="ToolButtonHeight">36</x:Double>
+            <x:Double x:Key="IconSizeS">14</x:Double>
+            <x:Double x:Key="IconSize">16</x:Double>
+            <x:Double x:Key="IconSizeL">20</x:Double>
+            <x:Double x:Key="BorderWidth">1</x:Double>
+            <x:Double x:Key="FocusRingWidth">2</x:Double>
+            <x:Double x:Key="SelectionBorderWidth">2</x:Double>
+            <x:Double x:Key="TitleBarHeight">32</x:Double>
+            <x:Double x:Key="ToolbarHeight">48</x:Double>
+            <x:Double x:Key="StatusBarHeight">28</x:Double>
+            <x:Double x:Key="PreviewPaneWidth">420</x:Double>
+            <x:Double x:Key="PreviewPaneMinWidth">280</x:Double>
+            <x:Double x:Key="EditorSidebarWidth">252</x:Double>
+            <x:Double x:Key="PropertyPanelCollapsedWidth">32</x:Double>
+            <x:Double x:Key="PropertyLabelWidth">88</x:Double>
+            <x:Double x:Key="ToolRailWidth">48</x:Double>
+            <x:Double x:Key="SelectionHandleSize">8</x:Double>
+            <x:Double x:Key="ThumbSizeS">120</x:Double>
+            <x:Double x:Key="ThumbSizeM">168</x:Double>
+            <x:Double x:Key="ThumbSizeL">232</x:Double>
+            <!-- 缩略图磁贴文件名区固定两行 -->
+            <x:Double x:Key="ThumbCaptionHeight">32</x:Double>
+            <!-- 编辑器：左侧工具栏与顶栏共用的图标边长，以及顶栏按钮（24 图标 + 两字操作名）与顶栏高度 -->
+            <x:Double x:Key="ToolIconSize">24</x:Double>
+            <x:Double x:Key="EditorActionWidth">40</x:Double>
+            <x:Double x:Key="EditorActionHeight">46</x:Double>
+            <x:Double x:Key="EditorToolbarHeight">48</x:Double>
+            <!-- 编辑区让位给工具栏与顶栏的留白：左 = ToolRailWidth，上 = EditorToolbarHeight -->
+            <Thickness x:Key="EditorWorkspaceMargin">48,48,8,8</Thickness>
+            <x:Double x:Key="DialogWidth">440</x:Double>
+            <x:Double x:Key="DialogMinWidth">360</x:Double>
+            <x:Double x:Key="DialogMaxWidth">520</x:Double>
+            <x:Double x:Key="DialogBodyMaxHeight">420</x:Double>
+            <x:Double x:Key="DialogActionMinWidth">72</x:Double>
+            <x:Double x:Key="DialogWidthWide">560</x:Double>
+            <x:Double x:Key="SettingsWindowWidth">720</x:Double>
+            <x:Double x:Key="SettingsNavWidth">168</x:Double>
+
+            <x:Double x:Key="HorizontalSpinnerWidth">24</x:Double>
+            <x:Double x:Key="OptionsNumberInputWidth">96</x:Double>
+            <x:Double x:Key="SplitterHitSize">6</x:Double>
+            <x:Double x:Key="InsertionIndicatorHeight">2</x:Double>
+            <x:Double x:Key="DirtyDotSize">6</x:Double>
+            <x:Double x:Key="ZoomReadoutWidth">48</x:Double>
+            <Thickness x:Key="PropertyGroupPadding">12,8</Thickness>
+            <CubicEaseOut x:Key="EaseBrush" />
+
+            <!-- FluentTheme 顶层尺寸与圆角覆写 -->
+            <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+            <CornerRadius x:Key="OverlayCornerRadius">8</CornerRadius>
+            <CornerRadius x:Key="SliderThumbCornerRadius">7</CornerRadius>
+            <GridLength x:Key="SliderPreContentMargin">*</GridLength>
+            <GridLength x:Key="SliderPostContentMargin">*</GridLength>
+            <x:Double x:Key="SliderHorizontalHeight">28</x:Double>
+            <x:Double x:Key="SliderTrackThemeHeight">4</x:Double>
+            <x:Double x:Key="SliderHorizontalThumbWidth">14</x:Double>
+            <x:Double x:Key="SliderHorizontalThumbHeight">14</x:Double>
+            <x:Double x:Key="ScrollBarSize">8</x:Double>
+            <x:Double x:Key="ToolTipContentThemeFontSize">12</x:Double>
+            <Thickness x:Key="ToolTipBorderThemeThickness">1</Thickness>
+            <Thickness x:Key="ToolTipBorderThemePadding">8,5</Thickness>
+
+            <!-- 动效（System.TimeSpan） -->
+            <sys:TimeSpan x:Key="DurationPress">0:0:0.060</sys:TimeSpan>
+            <sys:TimeSpan x:Key="DurationHover">0:0:0.120</sys:TimeSpan>
+
+
+            <sys:TimeSpan x:Key="DurationDrag">0:0:0.100</sys:TimeSpan>
+            <x:Double x:Key="AnnotationDragOpacity">0.55</x:Double>
+            <x:Double x:Key="MotionOpacityHidden">0</x:Double>
+            <x:Double x:Key="MotionOpacityVisible">1</x:Double>
+            <sys:TimeSpan x:Key="DurationFast">0:0:0.120</sys:TimeSpan>
+            <sys:TimeSpan x:Key="DurationNormal">0:0:0.16</sys:TimeSpan>
+
+            <!-- 标注默认色（画布内容，不随主题变化） -->
+            <Color x:Key="AnnotationRedColor">#EF4444</Color>
+            <SolidColorBrush x:Key="AnnotationRedBrush" Color="{StaticResource AnnotationRedColor}" />
+            <Color x:Key="AnnotationTextBackgroundColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="AnnotationTextBackgroundBrush" Color="{StaticResource AnnotationTextBackgroundColor}" />
+
+            <!-- 画布交互层（屏幕像素绘制，深浅主题共用） -->
+            <BoxShadows x:Key="SelectionHandleShadow">0 1 4 0 #66000000</BoxShadows>
+            <Color x:Key="SwatchForegroundOnLightColor">#1C1F23</Color>
+            <SolidColorBrush x:Key="SwatchForegroundOnLightBrush" Color="{StaticResource SwatchForegroundOnLightColor}" />
+            <Color x:Key="SwatchForegroundOnDarkColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="SwatchForegroundOnDarkBrush" Color="{StaticResource SwatchForegroundOnDarkColor}" />
+            <Color x:Key="SelectionHandleFillColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="SelectionHandleFillBrush" Color="{StaticResource SelectionHandleFillColor}" />
+            <SolidColorBrush x:Key="SelectionOutlineDarkBrush" Color="#000000"/>
+            <SolidColorBrush x:Key="SelectionOutlineLightBrush" Color="#FFFFFF"/>
+
+            <!-- 格式角标色（叠在图像上，深浅主题共用）：FTIF 红、TIF 紫、PNG 蓝、JPG 橙 -->
+
+            <Color x:Key="FormatFtifBackgroundColor">#DC2626</Color>
+            <SolidColorBrush x:Key="FormatFtifBackgroundBrush" Color="{StaticResource FormatFtifBackgroundColor}" />
+            <Color x:Key="FormatFtifForegroundColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="FormatFtifForegroundBrush" Color="{StaticResource FormatFtifForegroundColor}" />
+
+            <Color x:Key="FormatTifBackgroundColor">#7C3AED</Color>
+            <SolidColorBrush x:Key="FormatTifBackgroundBrush" Color="{StaticResource FormatTifBackgroundColor}" />
+            <Color x:Key="FormatTifForegroundColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="FormatTifForegroundBrush" Color="{StaticResource FormatTifForegroundColor}" />
+
+            <Color x:Key="FormatPngBackgroundColor">#2563EB</Color>
+            <SolidColorBrush x:Key="FormatPngBackgroundBrush" Color="{StaticResource FormatPngBackgroundColor}" />
+            <Color x:Key="FormatPngForegroundColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="FormatPngForegroundBrush" Color="{StaticResource FormatPngForegroundColor}" />
+
+            <Color x:Key="FormatJpgBackgroundColor">#F5A524</Color>
+            <SolidColorBrush x:Key="FormatJpgBackgroundBrush" Color="{StaticResource FormatJpgBackgroundColor}" />
+            <Color x:Key="FormatJpgForegroundColor">#2A1A00</Color>
+            <SolidColorBrush x:Key="FormatJpgForegroundBrush" Color="{StaticResource FormatJpgForegroundColor}" />
+
+            <Color x:Key="FormatBmpBackgroundColor">#5B6472</Color>
+            <SolidColorBrush x:Key="FormatBmpBackgroundBrush" Color="{StaticResource FormatBmpBackgroundColor}" />
+            <Color x:Key="FormatBmpForegroundColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="FormatBmpForegroundBrush" Color="{StaticResource FormatBmpForegroundColor}" />
+
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- ====================================================================
+         三、常用控件隐式样式（叠加于 FluentTheme 之上）
+         ==================================================================== -->
+
+    <!-- 1. Window 背景与默认字体继承 -->
+    <Style Selector="Window">
+        <Setter Property="Background" Value="{DynamicResource AppBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+    </Style>
+
+    <!-- 2. TextBlock 排版与语义文字层级（不硬写默认 Foreground，保留控件继承） -->
+    <Style Selector="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightNormal}" />
+        <Setter Property="LineHeight" Value="{DynamicResource LineHeightBody}" />
+    </Style>
+    <Style Selector="TextBlock.primary">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.secondary">
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.tertiary">
+        <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.caption">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="LineHeight" Value="{DynamicResource LineHeightCaption}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.subtitle">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSubtitle}" />
+        <Setter Property="LineHeight" Value="{DynamicResource LineHeightSubtitle}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightStrong}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.title">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeTitle}" />
+        <Setter Property="LineHeight" Value="{DynamicResource LineHeightTitle}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightStrong}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.mono">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyMono}" />
+    </Style>
+    <Style Selector="TextBlock.accent">
+        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+    </Style>
+    <Style Selector="TextBlock.danger">
+        <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
+    </Style>
+    <Style Selector="TextBlock.warning">
+        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
+    </Style>
+    <Style Selector="TextBlock.success">
+        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
+    </Style>
+
+    <Style Selector="GridSplitter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}">
+                    <Border x:Name="SplitterLine" Background="{DynamicResource BorderSubtleBrush}"
+                            IsHitTestVisible="False" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^[ResizeDirection=Columns]">
+            <Setter Property="Width" Value="{DynamicResource SplitterHitSize}" />
+            <Setter Property="Cursor" Value="SizeWestEast" />
+            <Style Selector="^ /template/ Border#SplitterLine">
+                <Setter Property="Width" Value="{DynamicResource BorderWidth}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#SplitterLine">
+                <Setter Property="Width" Value="{DynamicResource FocusRingWidth}" />
+            </Style>
+        </Style>
+        <Style Selector="^[ResizeDirection=Rows]">
+            <Setter Property="Height" Value="{DynamicResource SplitterHitSize}" />
+            <Setter Property="Cursor" Value="SizeNorthSouth" />
+            <Style Selector="^ /template/ Border#SplitterLine">
+                <Setter Property="Height" Value="{DynamicResource BorderWidth}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#SplitterLine">
+                <Setter Property="Height" Value="{DynamicResource FocusRingWidth}" />
+            </Style>
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#SplitterLine">
+            <Setter Property="Background" Value="{DynamicResource BorderStrongBrush}" />
+        </Style>
+    </Style>
+
+    <Style Selector="Border.property-group">
+        <Setter Property="Background" Value="{DynamicResource SurfaceL3Brush}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusL}" />
+        <Setter Property="Padding" Value="{DynamicResource PropertyGroupPadding}" />
+    </Style>
+    <Style Selector="TextBlock.property-group-title">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="LineHeight" Value="{DynamicResource LineHeightCaption}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightStrong}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="Button.zoom-readout">
+        <Setter Property="MinWidth" Value="{DynamicResource ZoomReadoutWidth}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyMono}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.zoom-readout">
+        <Setter Property="MinWidth" Value="{DynamicResource ZoomReadoutWidth}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyMono}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="Ellipse.dirty-dot">
+        <Setter Property="Width" Value="{DynamicResource DirtyDotSize}" />
+        <Setter Property="Height" Value="{DynamicResource DirtyDotSize}" />
+        <Setter Property="Fill" Value="{DynamicResource WarningBrush}" />
+    </Style>
+
+    <!-- 动作按钮、选项切换与下拉触发器 -->
+    <Style Selector="Button, ToggleButton.option-toggle, RadioButton.option-toggle, ToggleButton.toolbar-tool, ToggleButton.setting-toggle-row">
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusM}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightNormal}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="{DynamicResource DurationHover}" Easing="{StaticResource EaseBrush}" />
+                <BrushTransition Property="BorderBrush" Duration="{DynamicResource DurationHover}" Easing="{StaticResource EaseBrush}" />
+                <BrushTransition Property="Foreground" Duration="{DynamicResource DurationHover}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button, ToggleButton.option-toggle, RadioButton.option-toggle, ToggleButton.toolbar-tool">
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button">
+        <Setter Property="Padding" Value="{DynamicResource PaddingControl}" />
+    </Style>
+    <Style Selector="Button, ToggleButton.option-toggle, RadioButton.option-toggle">
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="Height" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundPressedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundDisabledBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </Style>
+    <Style Selector="Button:pressed, ToggleButton.option-toggle:pressed, RadioButton.option-toggle:pressed, ToggleButton.toolbar-tool:pressed, ToggleButton.setting-toggle-row:pressed">
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="{DynamicResource DurationPress}" Easing="{StaticResource EaseBrush}" />
+                <BrushTransition Property="BorderBrush" Duration="{DynamicResource DurationPress}" Easing="{StaticResource EaseBrush}" />
+                <BrushTransition Property="Foreground" Duration="{DynamicResource DurationPress}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <Style Selector="RadioButton.option-toggle">
+        <Setter Property="Theme" Value="{StaticResource {x:Type ToggleButton}}" />
+    </Style>
+    <Style Selector="ToggleButton.option-toggle, RadioButton.option-toggle">
+        <Setter Property="MinWidth" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="Padding" Value="8,0" />
+        <Style Selector="^:checked:not(:disabled)">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+
+        <Style Selector="^:checked:not(:disabled):pointerover, ^:checked:not(:disabled):pressed">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+    </Style>
+
+    <Style Selector="ToggleButton.toolbar-tool">
+        <Setter Property="Width" Value="{DynamicResource ToolButtonWidth}" />
+        <Setter Property="MinWidth" Value="{DynamicResource ToolButtonWidth}" />
+        <Setter Property="Height" Value="{DynamicResource ToolButtonHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ToolButtonHeight}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Style Selector="^:pointerover:not(:disabled), ^:pressed:not(:disabled), ^:checked:not(:disabled)">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:checked:not(:disabled)">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+
+        <Style Selector="^:checked:not(:disabled):pointerover, ^:checked:not(:disabled):pressed">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </Style>
+
+    <Style Selector="Button.picker-trigger.open:not(:disabled)">
+        <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+    </Style>
+
+    <Style Selector="Button.ghost, Button.icon-action">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </Style>
+    <Style Selector="Button.icon-action">
+        <Setter Property="Width" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontSize" Value="{DynamicResource IconSize}" />
+    </Style>
+    <!-- 编辑顶栏动作：统一 24 图标，长操作名按内容扩宽（内容为纵向 StackPanel：AppIcon + TextBlock） -->
+    <Style Selector="Button.editor-action">
+        <Setter Property="Width" Value="{DynamicResource EditorActionWidth}" />
+        <Setter Property="MinWidth" Value="{DynamicResource EditorActionWidth}" />
+        <Setter Property="Height" Value="{DynamicResource EditorActionHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource EditorActionHeight}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.editor-action.document-action">
+        <Setter Property="Width" Value="NaN" />
+        <Setter Property="Padding" Value="4,0" />
+    </Style>
+    <Style Selector="Button.editor-action > StackPanel">
+        <Setter Property="Orientation" Value="Vertical" />
+        <Setter Property="Spacing" Value="0" />
+    </Style>
+    <Style Selector="Button.editor-action theming|AppIcon">
+        <Setter Property="Width" Value="{DynamicResource ToolIconSize}" />
+        <Setter Property="Height" Value="{DynamicResource ToolIconSize}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.editor-action > StackPanel > TextBlock">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="LineHeight" Value="{DynamicResource LineHeightCaption}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <!-- 操作名跟随按钮前景：默认次要文字色，悬停/按下随图标一起变主文字色 -->
+        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+    </Style>
+    <!-- 图标与操作名共用的占位：换肤时成功图标替换原图标，需叠放在同一格。
+         只匹配按钮内容里的那一层，不能用后代选择器，否则会连带“最近”弹出菜单里的菜单项模板。 -->
+    <Style Selector="Button.editor-action > StackPanel > Panel">
+        <Setter Property="Height" Value="{DynamicResource ToolIconSize}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.compact">
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeightS}" />
+        <Setter Property="Height" Value="{DynamicResource ControlHeightS}" />
+        <Setter Property="Padding" Value="{DynamicResource PaddingControlCompact}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+    </Style>
+    <Style Selector="RadioButton.option-toggle.compact">
+        <Setter Property="Height" Value="{DynamicResource ControlHeightS}"/>
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeightS}"/>
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}"/>
+    </Style>
+
+    <Style Selector="Button.icon-action.compact">
+        <Setter Property="MinWidth" Value="{DynamicResource ControlHeightS}" />
+        <Setter Property="Width" Value="{DynamicResource ControlHeightS}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontSize" Value="{DynamicResource IconSizeS}" />
+    </Style>
+    <Style Selector="Button.floating-icon-action">
+        <Setter Property="Background" Value="{DynamicResource FlyoutBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundPressedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+    </Style>
+    <Style Selector="Border.zoom-stepper, Border.zoom-stepper-outline">
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}" />
+    </Style>
+    <Style Selector="Border.zoom-stepper">
+        <Setter Property="Height" Value="{DynamicResource ControlHeightS}" />
+        <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}" />
+    </Style>
+    <Style Selector="Border.zoom-stepper-outline">
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+    </Style>
+    <Style Selector="Button.large">
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeightL}" />
+        <Setter Property="Height" Value="{DynamicResource ControlHeightL}" />
+        <Setter Property="Padding" Value="16,0" />
+    </Style>
+
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentBrush}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightStrong}" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentHoverBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource AccentPressedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentPressedBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="{DynamicResource AccentDisabledBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextOnAccentDisabledBrush}" />
+        </Style>
+    </Style>
+
+    <Style Selector="Button.ghost.save-dirty:not(:disabled)">
+        <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        <Style Selector="^:pointerover, ^:pressed">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}" />
+        </Style>
+    </Style>
+
+    <Style Selector="Button.danger:not(.ghost)">
+        <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentBrush}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightStrong}" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DangerHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource DangerHoverBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource DangerPressedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource DangerPressedBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="{DynamicResource DangerDisabledBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextOnAccentDisabledBrush}" />
+        </Style>
+    </Style>
+
+    <Style Selector="Button.ghost.danger">
+        <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DangerSubtleBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource DangerSubtlePressedBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </Style>
+
+    <!-- 5. TextBox（凹陷输入底 + 2px 焦点环 + Avalonia 12 PlaceholderForeground） -->
+    <Style Selector="TextBox">
+        <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource PaddingInput}" />
+        <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource AccentTextBrush}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource SelectionBackgroundBrush}" />
+        <Setter Property="SelectionForegroundBrush" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="PlaceholderForeground" Value="{DynamicResource TextTertiaryBrush}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusM}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+
+        <Style Selector="^ /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusM}" />
+        </Style>
+
+        <Style Selector="^:pointerover:not(:error) /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        </Style>
+
+        <Style Selector="^:focus:not(:error) /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundDisabledBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ TextPresenter#PART_TextPresenter">
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </Style>
+
+    <Style Selector="TextBox.numeric-input /template/ Border#PART_BorderElement,
+                     TextBox.numeric-input:pointerover:not(:error) /template/ Border#PART_BorderElement,
+                     TextBox.numeric-input:focus:not(:error) /template/ Border#PART_BorderElement,
+                     TextBox.numeric-input:disabled /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <!-- 6. ComboBox & ComboBoxItem -->
+    <Style Selector="ComboBox">
+        <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="Height" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusM}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+
+        <Style Selector="^ /template/ Border#Background">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusM}" />
+        </Style>
+
+        <Style Selector="^:pointerover:not(:error) /template/ Border#Background">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed:not(:error) /template/ Border#Background">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundPressedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        </Style>
+
+        <Style Selector="^[IsDropDownOpen=True]:not(:disabled):not(:error) /template/ Border#Background">
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+
+        <Style Selector="^:focus-visible /template/ Border#HighlightBackground">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^ /template/ ContentControl#ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^ /template/ PathIcon#DropDownGlyph">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+            <Setter Property="Width" Value="{DynamicResource IconSizeS}" />
+            <Setter Property="Height" Value="{DynamicResource IconSizeS}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ ContentControl#ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ PathIcon#DropDownGlyph">
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ Border#Background">
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundDisabledBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        </Style>
+
+        <Style Selector="^ /template/ Border#PopupBorder">
+            <Setter Property="Background" Value="{DynamicResource FlyoutBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusL}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowFlyout}" />
+        </Style>
+    </Style>
+
+    <Style Selector="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightNormal}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource PaddingMenuItem}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}" />
+        </Style>
+
+        <Style Selector="^:pointerover:not(:selected):not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed:not(:selected):not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:selected:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:selected:pointerover:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter, ^:selected:pressed:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </Style>
+
+    <!-- 7. Slider（水平滑块：JPG 质量 / 模糊强度 / 线宽等） -->
+    <Style Selector="Slider:horizontal">
+        <Setter Property="FocusAdorner" Value="{StaticResource RoundKeyboardFocusRing}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="Background" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+
+        <Style Selector="^ /template/ Thumb">
+            <Setter Property="Width" Value="{DynamicResource IconSizeS}" />
+            <Setter Property="TemplatedControl.IsTemplateFocusTarget" Value="True" />
+            <Setter Property="Height" Value="{DynamicResource IconSizeS}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusRound}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PanelBackgroundBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.45" />
+        </Style>
+    </Style>
+
+    <!-- 取色盘色块保留拉伸布局，数据颜色由 ColorView 提供。 -->
+    <Style Selector="color|ColorView.editor-color-view ListBoxItem">
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+
+    <Style Selector="color|ColorView.editor-color-view /template/ Border#TabBackgroundBorder,
+                     color|ColorView.editor-color-view /template/ Border#ContentBackgroundBorder">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    </Style>
+
+    <Style Selector="color|ColorView.editor-color-view /template/ TabItem">
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusM}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightNormal}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+
+        <Style Selector="^:selected /template/ Border#PART_SelectedPipe">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}" />
+        </Style>
+        <Style Selector="^:selected /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+        <Style Selector="^:selected:pointerover /template/ Border#PART_LayoutRoot,
+                         ^:selected:pressed /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </Style>
+
+    <!-- 9. ToggleSwitch（属性面板阴影开关 / 设置窗关闭提示开关） -->
+    <Style Selector="ToggleSwitch">
+        <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightNormal}" />
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+            <Setter Property="Opacity" Value="0.45" />
+        </Style>
+    </Style>
+
+    <Style Selector="ToggleSwitch /template/ Border#OuterBorder,
+                     TreeViewItem /template/ Border#PART_LayoutRoot,
+                     MenuItem /template/ Border#PART_LayoutRoot,
+                     :is(Border).browser-thumb, Border.thumbnail-outline">
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="{DynamicResource DurationHover}" Easing="{StaticResource EaseBrush}" />
+                <BrushTransition Property="BorderBrush" Duration="{DynamicResource DurationHover}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.annotation-row">
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="{DynamicResource DurationHover}" Easing="{StaticResource EaseBrush}" />
+                <BrushTransition Property="BorderBrush" Duration="{DynamicResource DurationHover}" Easing="{StaticResource EaseBrush}" />
+                <DoubleTransition Property="Opacity" Duration="{DynamicResource DurationDrag}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+        <Style Selector="^.dragging">
+            <Setter Property="Opacity" Value="{DynamicResource AnnotationDragOpacity}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowThumbnail}" />
+        </Style>
+    </Style>
+    <Style Selector="Border.annotation-insertion">
+        <Setter Property="Height" Value="{DynamicResource InsertionIndicatorHeight}" />
+        <Setter Property="Background" Value="{DynamicResource SelectionBorderBrush}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}" />
+        <Setter Property="Opacity" Value="{DynamicResource MotionOpacityHidden}" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Opacity" Duration="{DynamicResource DurationDrag}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+        <Style Selector="^.active">
+            <Setter Property="Opacity" Value="{DynamicResource MotionOpacityVisible}" />
+        </Style>
+    </Style>
+    <Style Selector="ToggleSwitch:pressed /template/ Border#OuterBorder,
+                     TreeViewItem:pressed /template/ Border#PART_LayoutRoot,
+                     MenuItem:pressed /template/ Border#PART_LayoutRoot,
+                     :is(Border).browser-thumb.pressed,
+                     :is(Border).browser-thumb.pressed Border.thumbnail-outline">
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="{DynamicResource DurationPress}" Easing="{StaticResource EaseBrush}" />
+                <BrushTransition Property="BorderBrush" Duration="{DynamicResource DurationPress}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="ListBoxItem /template/ ContentPresenter#PART_ContentPresenter,
+                     ComboBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="{DynamicResource DurationHover}" Easing="{StaticResource EaseBrush}" />
+                <BrushTransition Property="BorderBrush" Duration="{DynamicResource DurationHover}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter,
+                     ComboBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="{DynamicResource DurationPress}" Easing="{StaticResource EaseBrush}" />
+                <BrushTransition Property="BorderBrush" Duration="{DynamicResource DurationPress}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="TreeViewItem /template/ Border#PART_LayoutRoot, MenuItem /template/ Border#PART_LayoutRoot">
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <!-- 列表与目录树 -->
+    <Style Selector="ListBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightNormal}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}" />
+        </Style>
+
+        <Style Selector="^:pointerover:not(:selected):not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed:not(:selected):not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:selected:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:selected:pointerover:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter, ^:selected:pressed:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </Style>
+    <Style Selector="Window[IsActive=False] ListBoxItem:selected:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SelectionBackgroundInactiveBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+    </Style>
+    <Style Selector="TreeViewItem">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightNormal}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+        <Style Selector="^ /template/ Border#PART_LayoutRoot">
+            <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+        </Style>
+
+        <Style Selector="^:not(:selected):not(:disabled) /template/ Border#PART_LayoutRoot:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^:pressed:not(:selected):not(:disabled) /template/ Border#PART_LayoutRoot:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^:selected:not(:disabled) /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+
+        <Style Selector="^:selected:not(:disabled) /template/ Border#PART_LayoutRoot:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </Style>
+    <Style Selector="Window[IsActive=False] TreeViewItem:selected:not(:disabled) /template/ Border#PART_LayoutRoot">
+        <Setter Property="Background" Value="{DynamicResource SelectionBackgroundInactiveBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+    </Style>
+    <Style Selector="Window[IsActive=False] TreeViewItem:selected:not(:disabled) /template/ ContentPresenter#PART_HeaderPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- 11. ContextMenu / MenuFlyoutPresenter / MenuItem -->
+    <Style Selector="ContextMenu">
+        <Setter Property="Background" Value="{DynamicResource FlyoutBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusL}" />
+
+        <Style Selector="^ /template/ Border">
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowFlyout}" />
+        </Style>
+    </Style>
+
+    <Style Selector="MenuFlyoutPresenter">
+        <Setter Property="Background" Value="{DynamicResource FlyoutBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusL}" />
+        <Style Selector="^ /template/ Border#LayoutRoot">
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowFlyout}" />
+            </Style>
+    </Style>
+
+    <!-- 菜单项与自定义下拉项 -->
+    <Style Selector="MenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightNormal}" />
+        <Setter Property="Padding" Value="{DynamicResource PaddingMenuItem}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocusRing}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Style Selector="^ /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}" />
+        </Style>
+
+        <Style Selector="^:pointerover:not(:checked):not(:open):not(:disabled) /template/ Border#PART_LayoutRoot,
+                         ^:selected:not(:checked):not(:open):not(:disabled) /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed:not(:checked):not(:open):not(:disabled) /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:checked:not(:disabled) /template/ Border#PART_LayoutRoot, ^:open:not(:disabled) /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+
+        <Style Selector="^:checked:pointerover:not(:disabled) /template/ Border#PART_LayoutRoot, ^:open:pointerover:not(:disabled) /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+
+        <Style Selector="^.danger:pointerover:not(:disabled) /template/ Border#PART_LayoutRoot,
+                         ^.danger:selected:not(:disabled) /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource DangerSubtleBrush}" />
+        </Style>
+
+        <Style Selector="^.danger:pressed:not(:disabled) /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource DangerSubtlePressedBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^.primary /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+        </Style>
+
+        <Style Selector="^.danger /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+
+        <Style Selector="^ /template/ TextBlock#PART_InputGestureText">
+            <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ TextBlock#PART_InputGestureText">
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+
+        <Style Selector="^ /template/ Popup#PART_Popup > Border">
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowFlyout}" />
+        </Style>
+    </Style>
+
+    <Style Selector="Button.picker-item">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusS}" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^.selected:not(:disabled)">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^.selected:not(:disabled):pointerover, ^.selected:not(:disabled):pressed">
+            <Setter Property="Background" Value="{DynamicResource SelectionBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+        </Style>
+
+        <Style Selector="^.picker-grid.selected:not(:disabled)">
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+        </Style>
+    </Style>
+
+    <Style Selector="ContextMenu Separator, MenuFlyoutPresenter Separator, MenuItem Separator">
+        <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="Margin" Value="8,4" />
+        <Setter Property="Height" Value="1" />
+    </Style>
+
+    <!-- 12. ToolTip -->
+    <Style Selector="ToolTip">
+        <Setter Property="Background" Value="{DynamicResource FlyoutBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusM}" />
+        <Setter Property="Padding" Value="{DynamicResource PaddingToolTip}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Style Selector="^ /template/ Border">
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowFlyout}" />
+        </Style>
+    </Style>
+    <Style Selector="ToolTip.tool-description">
+        <Setter Property="MaxWidth" Value="280" />
+    </Style>
+    <Style Selector="TextBlock.tool-description-title">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightStrong}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.tool-description-detail">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- 13. ScrollBar 细样式（8px，隐藏微调箭头，圆角滑块） -->
+    <Style Selector="ScrollBar">
+        <Setter Property="AllowAutoHide" Value="True" />
+        <Setter Property="Background" Value="Transparent" />
+
+        <Style Selector="^:vertical">
+            <Setter Property="Width" Value="{DynamicResource ScrollBarSize}" />
+            <Setter Property="MinWidth" Value="{DynamicResource ScrollBarSize}" />
+        </Style>
+
+        <Style Selector="^:horizontal">
+            <Setter Property="Height" Value="{DynamicResource ScrollBarSize}" />
+            <Setter Property="MinHeight" Value="{DynamicResource ScrollBarSize}" />
+        </Style>
+
+        <Style Selector="^ /template/ RepeatButton#PART_LineUpButton">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^ /template/ RepeatButton#PART_LineDownButton">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^ /template/ Thumb#thumb">
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusRound}" />
+            <Setter Property="Background" Value="{DynamicResource BorderDefaultBrush}" />
+            <Setter Property="Opacity" Value="0.72" />
+        </Style>
+
+        <Style Selector="^ /template/ Thumb#thumb:pointerover">
+            <Setter Property="Background" Value="{DynamicResource BorderStrongBrush}" />
+            <Setter Property="Opacity" Value="0.92" />
+        </Style>
+
+        <Style Selector="^ /template/ Thumb#thumb:pressed">
+            <Setter Property="Background" Value="{DynamicResource TextTertiaryBrush}" />
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </Style>
+
+    <!-- 14. Separator 分隔线（默认水平 1px + .vertical 竖向 1px×20px） -->
+    <Style Selector="Separator">
+        <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+
+        <Style Selector="^ /template/ Border">
+            <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        </Style>
+
+        <Style Selector="^.vertical">
+            <Setter Property="Width" Value="1" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="Margin" Value="4,0" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Style>
+
+    <!-- 15. 常用表面容器辅助类（承载 BoxShadow 与层级表面） -->
+    <Style Selector="Border.panel-surface">
+        <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+    </Style>
+
+    <Style Selector="Border.card-surface">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusL}" />
+    </Style>
+
+    <Style Selector="Border.thumb-surface">
+        <Setter Property="Background" Value="{DynamicResource ThumbBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusM}" />
+    </Style>
+
+    <Style Selector="Border.flyout-surface">
+        <Setter Property="Background" Value="{DynamicResource FlyoutBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusL}" />
+        <Setter Property="BoxShadow" Value="{DynamicResource ShadowFlyout}" />
+        <Setter Property="Padding" Value="4" />
+    </Style>
+
+    <Style Selector="Border.dialog-surface">
+        <Setter Property="Background" Value="{DynamicResource DialogBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusXL}" />
+        <Setter Property="BoxShadow" Value="{DynamicResource ShadowDialog}" />
+        <Setter Property="Padding" Value="{DynamicResource PaddingDialog}" />
+    </Style>
+
+    <Style Selector="TextBlock.dialog-title">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeDialogTitle}" />
+        <Setter Property="LineHeight" Value="{DynamicResource LineHeightTitle}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeightStrong}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Border.dialog-icon">
+        <Setter Property="Width" Value="{DynamicResource SpacingXXL}" />
+        <Setter Property="Height" Value="{DynamicResource SpacingXXL}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusL}" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="theming|AppIcon.dialog-icon">
+        <Setter Property="Width" Value="{DynamicResource IconSizeL}" />
+        <Setter Property="Height" Value="{DynamicResource IconSizeL}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.dialog-heading, Border.dialog-body, Border.dialog-actions, Border.settings-heading">
+        <Setter Property="Padding" Value="{DynamicResource PaddingDialog}" />
+    </Style>
+    <Style Selector="Border.dialog-heading">
+        <Setter Property="Padding" Value="{DynamicResource PaddingDialogHeading}" />
+    </Style>
+    <Style Selector="ScrollViewer#DialogBody">
+        <Setter Property="MaxHeight" Value="{DynamicResource DialogBodyMaxHeight}" />
+    </Style>
+    <Style Selector="Border.dialog-actions">
+        <Setter Property="Background" Value="{DynamicResource SurfaceL3Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+    </Style>
+    <Style Selector="Border.settings-heading">
+        <Setter Property="Background" Value="{DynamicResource SurfaceL3Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+    <Style Selector="Button.dialog-action">
+        <Setter Property="MinWidth" Value="{DynamicResource DialogActionMinWidth}" />
+    </Style>
+
+    <Style Selector="Border.warning-banner">
+        <Setter Property="Background" Value="{DynamicResource WarningSubtleBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource WarningBannerBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource BorderThicknessDefault}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusM}" />
+        <Setter Property="Padding" Value="8,4" />
+
+        <Style Selector="^ TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
+        </Style>
+    </Style>
+
+    <Style Selector="Border.modal-scrim">
+        <Setter Property="Background" Value="{DynamicResource OverlayBackgroundBrush}" />
+    </Style>
+
+
+    <!-- 浏览缩略图、徽标、状态栏与弹出层 -->
+    <Style Selector="TextBlock.thumb-caption">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="LineHeight" Value="{DynamicResource LineHeightCaption}" />
+    </Style>
+    <!-- 快捷键键帽角标已移除：工具快捷键只在悬停提示中出现。 -->
+    <Style Selector="Border.format-badge">
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusRound}" />
+        <Setter Property="Padding" Value="4,2" />
+        <Style Selector="^ TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBadge}" />
+            <Setter Property="LineHeight" Value="{DynamicResource LineHeightBadge}" />
+            <Setter Property="FontWeight" Value="{DynamicResource FontWeightStrong}" />
+        </Style>
+    </Style>
+    <Style Selector="Border.status-bar">
+        <Setter Property="Background" Value="{DynamicResource StatusBarBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Height" Value="{DynamicResource StatusBarHeight}" />
+        <Style Selector="^ TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+            <Setter Property="LineHeight" Value="{DynamicResource LineHeightCaption}" />
+        </Style>
+    </Style>
+    <Style Selector="Border.popup-surface">
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Opacity" Duration="{DynamicResource DurationNormal}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+
+        <Style Selector="^.open">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </Style>
+    <Style Selector="Border.toast-surface">
+        <Setter Property="Padding" Value="12,8" />
+        <Style Selector="^:pointerover">
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        </Style>
+
+        <Style Selector="^ theming|AppIcon.toast-icon">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        </Style>
+
+        <Style Selector="^.success theming|AppIcon.toast-icon">
+            <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
+        </Style>
+
+        <Style Selector="^.warning theming|AppIcon.toast-icon">
+            <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+        </Style>
+
+        <Style Selector="^.danger theming|AppIcon.toast-icon">
+            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+        </Style>
+    </Style>
+    <Style Selector="theming|AppIcon">
+        <Setter Property="Width" Value="{DynamicResource IconSize}" />
+        <Setter Property="Height" Value="{DynamicResource IconSize}" />
+    </Style>
+    <Style Selector="theming|AppIcon.small-icon, theming|AppIcon.dropdown-chevron, Button.compact theming|AppIcon">
+        <Setter Property="Width" Value="{DynamicResource IconSizeS}" />
+        <Setter Property="Height" Value="{DynamicResource IconSizeS}" />
+    </Style>
+    <Style Selector="theming|AppIcon.action-success">
+        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
+        <Setter Property="Opacity" Value="{DynamicResource MotionOpacityHidden}" />
+        <Setter Property="RenderTransform" Value="{x:Static theming:Motion.ActionSuccessScale}" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Opacity" Duration="{DynamicResource DurationNormal}" Easing="{StaticResource EaseBrush}" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="{DynamicResource DurationNormal}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+        <Style Selector="^.active">
+            <Setter Property="Opacity" Value="{DynamicResource MotionOpacityVisible}" />
+            <Setter Property="RenderTransform" Value="{x:Static theming:Motion.Identity}" />
+        </Style>
+    </Style>
+    <Style Selector="theming|AppIcon.dropdown-chevron">
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="{DynamicResource DurationNormal}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+        <Style Selector="^.open">
+            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+        </Style>
+    </Style>
+
+    <Style Selector="Border.editor-sidebar">
+        <Setter Property="Width" Value="0" />
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="1,0,0,0" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Style Selector="^.open">
+            <Setter Property="Width" Value="{DynamicResource EditorSidebarWidth}" />
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </Style>
+
+    <Style Selector="Border.editor-sidebar.icon-only">
+        <Setter Property="Width" Value="{DynamicResource PropertyPanelCollapsedWidth}" />
+        <Setter Property="Opacity" Value="1" />
+    </Style>
+
+    <Style Selector="Border.editor-toolbar-host">
+        <Setter Property="Opacity" Value="1" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Opacity" Duration="{DynamicResource DurationNormal}" Easing="{StaticResource EaseBrush}" />
+            </Transitions>
+        </Setter>
+        <Style Selector="^.hidden">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+    </Style>
+
+    <Style Selector="ToggleSwitch.setting-toggle-proxy">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ItemHoverBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource ItemPressedBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+            <Setter Property="Opacity" Value="0.55" />
+        </Style>
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row:pointerover:not(:disabled) ToggleSwitch.setting-toggle-proxy /template/ Border#OuterBorder">
+        <Setter Property="Background" Value="{DynamicResource ControlBackgroundHoverBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row:pointerover:not(:disabled) ToggleSwitch.setting-toggle-proxy /template/ Ellipse#SwitchKnobOff">
+        <Setter Property="Fill" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row:pointerover:not(:disabled) ToggleSwitch.setting-toggle-proxy:checked /template/ Border#SwitchKnobBounds">
+        <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentHoverBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row:pointerover:not(:disabled) ToggleSwitch.setting-toggle-proxy:checked /template/ Ellipse#SwitchKnobOn">
+        <Setter Property="Fill" Value="{DynamicResource TextOnAccentBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row:pointerover:not(:disabled) ToggleSwitch.setting-toggle-proxy /template/ Grid#SwitchAreaGrid">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row:pressed:not(:disabled) ToggleSwitch.setting-toggle-proxy /template/ Border#OuterBorder">
+        <Setter Property="Background" Value="{DynamicResource ControlBackgroundPressedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row:pressed:not(:disabled) ToggleSwitch.setting-toggle-proxy /template/ Ellipse#SwitchKnobOff">
+        <Setter Property="Fill" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row:pressed:not(:disabled) ToggleSwitch.setting-toggle-proxy:checked /template/ Border#SwitchKnobBounds">
+        <Setter Property="Background" Value="{DynamicResource AccentPressedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentPressedBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row:pressed:not(:disabled) ToggleSwitch.setting-toggle-proxy:checked /template/ Ellipse#SwitchKnobOn">
+        <Setter Property="Fill" Value="{DynamicResource TextOnAccentBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.setting-toggle-row:pressed:not(:disabled) ToggleSwitch.setting-toggle-proxy /template/ Grid#SwitchAreaGrid">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+</Styles>

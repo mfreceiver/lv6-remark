@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Lv6.Remark" />
+    <PackageReference Include="BitMiracle.LibTiff.NET" />
+  </ItemGroup>
+</Project>

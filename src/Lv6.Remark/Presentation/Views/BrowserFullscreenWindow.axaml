@@ -1,0 +1,53 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Lv6.Remark.Presentation.Controls"
+        xmlns:theming="using:Lv6.Remark.Presentation.Theming"
+        xmlns:res="using:Lv6.Remark.Localization"
+        x:Class="Lv6.Remark.Presentation.Views.BrowserFullscreenWindow"
+        x:ClassModifier="internal"
+        Title="{x:Static res:Strings.Browser_Fullscreen}"
+        UseLayoutRounding="True"
+        WindowDecorations="None"
+        ShowInTaskbar="False"
+        Background="{DynamicResource CanvasBackgroundBrush}">
+    <Grid>
+        <controls:BrowserFullscreenCanvas x:Name="FullscreenCanvas"/>
+        <Border x:Name="FullscreenNoticeBanner"
+                Classes="warning-banner"
+                IsVisible="False"
+                IsHitTestVisible="False"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                MaxWidth="640"
+                Margin="64,16,64,0"
+                ZIndex="28">
+            <TextBlock x:Name="FullscreenNotice"
+                       IsVisible="False"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"/>
+        </Border>
+        <TextBlock x:Name="FullscreenMessage"
+                   IsVisible="False"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center"
+                   Margin="24"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   IsHitTestVisible="False"/>
+        <Button x:Name="ExitFullscreenButton"
+                Classes="icon-action floating-icon-action"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="16"
+                Click="OnExitClick"
+                ToolTip.Tip="{x:Static res:Strings.Browser_ExitFullscreen}"
+                AutomationProperties.Name="{x:Static res:Strings.Browser_ExitFullscreen}">
+            <theming:AppIcon Data="{DynamicResource Icon_ExitFullscreen}"/>
+        </Button>
+        <controls:ToastHost x:Name="FullscreenToastHost"
+                            MaxSurfaceWidth="640"
+                            ZIndex="28"
+                            IsHitTestVisible="False"/>
+    </Grid>
+</Window>
